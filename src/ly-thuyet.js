@@ -111,7 +111,7 @@ const LY_THUYET = {
       'Ban đầu ghi theo giá gốc. Sau đó tăng, giảm theo phần lãi, lỗ của nhà đầu tư trong kết quả của liên kết.',
       'Cổ tức nhận từ liên kết làm giảm giá trị khoản đầu tư, không ghi vào thu nhập.',
       'Lãi chưa thực hiện từ giao dịch với liên kết chỉ loại theo tỷ lệ phần sở hữu của nhà đầu tư, không loại toàn bộ.',
-      'Khi phần lỗ làm khoản đầu tư về 0 thì dừng ghi lỗ; phần lỗ chưa ghi theo dõi ngoài sổ và phải bù hết trước khi ghi lãi trở lại. Nếu nhà đầu tư có nghĩa vụ trả thay, phần lỗ vượt giá trị đầu tư ghi là chi phí phải trả.',
+      'Khi phần lỗ làm khoản đầu tư về 0 thì dừng ghi lỗ; phần lỗ chưa ghi theo dõi ngoài sổ và phải bù hết trước khi ghi lãi trở lại. Nếu nhà đầu tư trả nợ thay: đã cam kết gánh lỗ hoặc không đòi lại thì ghi chi phí; liên kết cam kết hoàn trả thì ghi phải thu và xét dự phòng (TT202 Điều 66, TT43/2026 sửa).',
       'Phần lãi, lỗ trong liên kết trình bày thành một dòng riêng trên báo cáo kết quả kinh doanh hợp nhất.',
     ],
     b: [
@@ -119,7 +119,7 @@ const LY_THUYET = {
       'Ghi phần lãi các năm trước: Nợ 222 / Có 421',
       'Cổ tức từ liên kết: Nợ 515 / Có 222',
     ],
-    c: 'VAS 07 đoạn 03, 06, 09, 17, 22; Thông tư 202/2014/TT-BTC Điều 62 khoản 1, 2, khoản 3 điểm a, khoản 8; Điều 65.',
+    c: 'VAS 07 đoạn 03, 06, 09, 17, 22; Thông tư 202/2014/TT-BTC Điều 62 khoản 1, 2, khoản 3 điểm a, khoản 8; Điều 65, Điều 66; Thông tư 43/2026/TT-BTC Điều 1 khoản 11.',
   },
   'Thực hành bảng hợp nhất': {
     y: 'Bảng hợp nhất = số cộng ngang + các bút toán điều chỉnh. Mỗi bút toán phải cân Nợ, Có; sau điều chỉnh, tổng tài sản phải bằng tổng nguồn vốn.',
@@ -139,7 +139,7 @@ const LY_THUYET = {
       'Lợi thế thương mại và khoản đầu tư vào liên kết theo phương pháp vốn chủ là những dòng chỉ có trên báo cáo hợp nhất.',
       'Số cuối kỳ được chốt làm số đầu kỳ của năm sau.',
     ],
-    c: 'VAS 21 đoạn 07, 25, 26; VAS 25 đoạn 12; Thông tư 202/2014/TT-BTC Điều 11 khoản 7, Điều 13.',
+    c: 'VAS 21 đoạn 07, 25, 26; VAS 25 đoạn 12; Thông tư 202/2014/TT-BTC Điều 11 khoản 7, Điều 13; Thông tư 43/2026/TT-BTC Điều 1 khoản 5, Phụ lục I.',
   },
   'Phạm vi và tỷ lệ': {
     y: 'Phạm vi hợp nhất gồm công ty mẹ và mọi công ty con. Có hai loại tỷ lệ, mỗi loại dùng vào một việc.',
@@ -292,12 +292,12 @@ const LY_THUYET = {
   'Chuyển đổi ngoại tệ': {
     y: 'Công ty con lập báo cáo bằng ngoại tệ phải chuyển đổi sang đồng tiền báo cáo của tập đoàn trước khi cộng ngang.',
     n: [
-      'Tài sản và nợ phải trả dùng tỷ giá cuối kỳ.',
-      'Doanh thu, chi phí dùng tỷ giá thực tế; được dùng tỷ giá bình quân kỳ nếu lệch không quá 2% (TT202 Điều 58).',
+      'Tài sản và nợ phải trả dùng tỷ giá mua bán chuyển khoản trung bình cuối kỳ.',
+      'Doanh thu, chi phí dùng tỷ giá thực tế; được dùng tỷ giá bình quân kỳ nếu chênh lệch không vượt biên độ tỷ giá giao ngay của NHNN (TT202 Điều 58, TT43/2026 sửa).',
       'Vốn góp dùng tỷ giá lịch sử tại ngày góp.',
       'Phần lệch do dùng các tỷ giá khác nhau là chênh lệch quy đổi, nằm trong vốn chủ. Phần của cổ đông không kiểm soát được chia theo tỷ lệ của họ.',
     ],
-    c: 'VAS 10 đoạn 24, 27, 30; Thông tư 202/2014/TT-BTC Điều 10 khoản 15, Điều 57 đến Điều 59.',
+    c: 'VAS 10 đoạn 24, 27, 30; Thông tư 202/2014/TT-BTC Điều 10 khoản 15, Điều 57 đến Điều 59; Thông tư 43/2026/TT-BTC Điều 1 khoản 10, Điều 2 khoản 1.',
   },
   'Chuẩn hóa số liệu': {
     y: 'Trước khi cộng ngang, số liệu của mọi đơn vị phải cùng mẫu và cùng chính sách kế toán với công ty mẹ.',

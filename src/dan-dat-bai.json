@@ -2,8 +2,8 @@
  "_ghi": "v59b (Ngo Ba Hung 2026-12-03): loi dan dat cho but toan trong cac bai tinh huong rieng. Khoa: ten bai > tieu de but toan. t = tinh huong, v = vi sao, c = cach ra but toan, n = neu bo sot.",
  "Đầu tư và LTTM": {
   "Ghi hết LTTM còn lại": {
-   "t": "Công ty con không còn hoạt động liên tục, ví dụ sắp giải thể. LTTM gốc 1.000, đã phân bổ 600, trên hợp nhất còn 400.",
-   "v": "TT99 Điều 24 khoản 8: khi không còn hoạt động liên tục, công ty mẹ dừng ghi nhận LTTM trên BCTC hợp nhất, phần chưa phân bổ hết tính ngay vào chi phí quản lý doanh nghiệp, không phân bổ tiếp.",
+   "t": "Chỉ công ty con A không còn hoạt động liên tục, sắp giải thể; đánh giá LTTM của A tổn thất hết. LTTM gốc 1.000, đã phân bổ 600, trên hợp nhất còn 400.",
+   "v": "TT202 Điều 10 khoản 9 điểm a: công ty con có nguy cơ giải thể, phá sản là bằng chứng LTTM bị tổn thất. Số tổn thất lớn hơn mức phân bổ năm thì ghi theo số tổn thất ngay trong kỳ. Nếu chính công ty mẹ không hoạt động liên tục thì ghi hết LTTM của mọi công ty con (TT99 Điều 24 khoản 8).",
    "c": "Phần còn lại = gốc − đã phân bổ = 1.000 − 600 = 400. Ghi Nợ 642 (chi phí kỳ này), Có 279 (xóa hết LTTM).",
    "n": "Báo cáo tình hình tài chính giữ một tài sản không còn giá trị; chi phí kỳ này thấp hơn thực tế."
   }
@@ -274,7 +274,7 @@
   "Loại doanh thu và chi phí bảo hành": {
    "t": "Đơn vị A thuê đơn vị B trong tập đoàn bảo hành sản phẩm A đã bán, phí 50. B ghi doanh thu (511) 50, A ghi chi phí bảo hành vào chi phí bán hàng (641) 50.",
    "v": "TT202 Điều 40 khoản 3: thuê một đơn vị trong tập đoàn bảo hành thì doanh thu bên làm và chi phí bên thuê là nội bộ, phải loại trừ. Khoản 4: không ghi thuế hoãn lại cho khoản dự phòng bảo hành.",
-   "c": "Bước 1: Nợ 511 50. Bước 2: Có 641 50 (bảo hành công trình xây dựng thì Có 632). Bước 3: nếu bảo hành xảy ra ở kỳ sau kỳ đã trích dự phòng, chi phí thuộc kết quả năm trước nên Có 421 (TT202 Điều 41). Không ghi thuế hoãn lại.",
+   "c": "Bước 1: Nợ 511 50. Bước 2: Có 641 50 (bảo hành công trình xây dựng cũng Có 641, TT43/2026 sửa TT202 Điều 41). Bước 3: nếu bảo hành xảy ra ở kỳ sau kỳ đã trích dự phòng, chi phí thuộc kết quả năm trước nên Có 421 (TT202 Điều 41). Không ghi thuế hoãn lại.",
    "n": "Doanh thu và chi phí bán hàng hợp nhất cùng cao 50."
   }
  },
