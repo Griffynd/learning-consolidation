@@ -846,7 +846,6 @@ const bqTiemNang = () => `<h4>Quyền biểu quyết tiềm năng</h4>
   <p style="margin-top:10px"><b>Căn cứ:</b> TT202 Điều 8 khoản 2, Điều 9 khoản 3.</p>`;
 // v52 2026-12-03 (Ngo Ba Hung): bai theo Phu luc 3 TT202; but toan don vi ty dong cho Vi du 3
 // v52b 2026-12-03 (Ngo Ba Hung): bang anh huong BS, PL trong tung bai Phu luc 3, chi dung so cua vi du, khong vao so final
-// v53b: so lieu chuyen sang src/anh-huong.json (bien AH, build.py chen vao) de slide dung chung
 const btTy =(title, why, lines) => `<div class="entry"><h3>${title}</h3>${danDatBai(title)}${whyHtml(why)}${table(['Tài khoản, tỷ đồng', 'Nợ', 'Có'], lines)}</div>`;
 const ADV = [
   { g: 'Nâng cao: đầu tư và vốn', t: 'Phạm vi và tỷ lệ', r: () => `<div class="card"><h2>Phạm vi hợp nhất và hai loại tỷ lệ</h2>${CASE}

@@ -29,7 +29,6 @@ Sửa nội dung trong `src/`, không sửa trực tiếp các file HTML ở th�
 | `src/bai-hoc.js` | Nội dung các bài, trắc nghiệm, bảng luyện tập |
 | `src/ly-thuyet.js` | Khung lý thuyết từng bài |
 | `src/dan-dat.json`, `src/dan-dat-bai.json` | Lời dẫn dắt cho từng bút toán |
-| `src/anh-huong.json` | Bảng ảnh hưởng tới báo cáo hợp nhất |
 | `src/slide.json` | Slide tổng quan |
 | `src/index.html`, `src/trang.html`, `src/slide.html` | Khung các trang |
 

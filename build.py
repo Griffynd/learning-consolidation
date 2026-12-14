@@ -16,7 +16,6 @@ def doc(ten):
 def build():
     du_lieu = json.loads(doc('du-lieu.json'))
     js = 'const D = ' + json.dumps(du_lieu, ensure_ascii=False) + ';\n' + doc('ly-thuyet.js') + doc('nguon.js') + doc('nguon-nang-cao.js') + doc('bai-hoc.js')  # v41: them ly thuyet co ban
-    js = 'const AH = ' + json.dumps(json.loads(doc('anh-huong.json')), ensure_ascii=False) + ';\n' + js  # v53b (Ngo Ba Hung): bang anh huong BS, PL bai Phu luc 3
     js = 'const DD = ' + json.dumps(json.loads(doc('dan-dat.json')), ensure_ascii=False) + ';\n' + js  # v59 (Ngo Ba Hung 2026-12-03): loi dan dat but toan
     js = 'const DDB = ' + json.dumps(json.loads(doc('dan-dat-bai.json')), ensure_ascii=False) + ';\n' + js  # v59b: loi dan dat but toan bai tinh huong rieng
     trang = doc('trang.html').replace('{{CSS}}', doc('giao-dien.css'), 1).replace('{{JS}}', js, 1)
@@ -44,7 +43,6 @@ def slide_bai():
     bh = doc('bai-hoc.js')
     MCQ = json.loads(re.search(r'^const MCQ = (\{.*\});$', bh, re.M).group(1))
     ten_tk = {a['ma']: a['ten'] for a in json.loads(doc('du-lieu.json'))['tai_khoan']}
-    AH = json.loads(doc('anh-huong.json'))  # v53b
     THEM = json.loads(doc('slide-them.json'))  # v121 (Ngo Ba Hung 2026-12-14): slide vi du rieng tung bai, khoa la ten bai
     ds, nhom = [], 'Phần cơ bản'
     for g, t in re.findall(r"^  \{ (?:g: '([^']*)', )?t: '([^']+)'", bh[bh.index('const LESSONS = ['):], re.M):
@@ -58,11 +56,6 @@ def slide_bai():
             s.append({'t': 'Nguyên tắc' + (' (tiếp)' if i else ''), 'y': nt[i:i + k]})
         if x.get('b'):
             s.append({'t': 'Bút toán khung', 'bt': [but_toan(b, ten_tk) for b in x['b']]})
-        # Sua boi Ngo Ba Hung - Ngay: 2026-12-03 (v53b): them 2 slide bang anh huong BS, PL neu bai co
-        if t in AH:
-            for g in AH[t]['bang']:
-                s.append({'t': g['slide'], 'bang': {'cot': g['cot'], 'dong': [[o if j == 0 else so_vn(o) for j, o in enumerate(d)] for d in g['dong']]}})
-        #--- Ket thuc sua Ngo Ba Hung 2026-12-03 (v53b) ---*
         s += THEM.pop(t, [])  # v121
         q = MCQ.get(t, [])
         if q:
