@@ -119,7 +119,7 @@ const xongBai = i => {
 };
 function lkDauBai(main) {
   const t = LESSONS[lesson].t, nut = (i, ve, moTa) => {
-    const mo = xongBai(ve) && xongBai(i); // v65/v66 (Ngo Ba Hung 2026-12-03): ca hai bai phai hoan thanh
+    const mo = laAdmin() || xongBai(ve) && xongBai(i); // v65/v66 (Ngo Ba Hung 2026-12-03): ca hai bai phai hoan thanh
     const can = xongBai(ve) ? i : ve;
     return `<li><button type="button" class="lk-bai" data-lk="${i}" ${mo ? '' : `aria-disabled="true" title="Hoàn thành bài ${can + 1} ${LESSONS[can].t} (học bài và trả lời đúng hết câu trắc nghiệm) để mở liên kết"`}>${mo ? '' : '🔒 '}Bài ${i + 1}. ${LESSONS[i].t}</button> <span class="small">${moTa}</span></li>`;
   };
@@ -267,11 +267,11 @@ const keyNums = b => [-b['511'], -PL_AC.reduce((t, a) => t + b[a], 0), ASSET_AC.
 const entrySum = (y, ids) => D.but_toan_hop_nhat[y].filter(e => idIn(e.id, ids)).reduce((t, e) => t + e.dong.reduce((u, l) => u + l.no, 0), 0);
 function overview() {
   const tb = D.tb[year], num = e => keyNums(tb[e]), sum = [0, 1, 2].map(i => CONSOL.reduce((t, e) => t + num(e)[i], 0));
-  const YS = YEARS.filter(y => chot || y === 2026);
+  const YS = YEARS.filter(y => moNam27() || y === 2026);
   const per = (label, f) => [label, ...YS.map(f)];
   
   return `<div class="card" data-ghi="tomtat"><h3>Tóm tắt bộ dữ liệu năm ${year}</h3>
-    <p>Đây là số liệu giả lập, đơn vị triệu VND, ${chot ? 'gồm hai năm ' + YEARS.join(' và ') : 'bắt đầu với năm 2026; năm 2027 mở sau khi chốt số'}. Hợp nhất nhỏ hơn cộng ngang vì đã loại các quan hệ nội bộ.</p>
+    <p>Đây là số liệu giả lập, đơn vị triệu VND, ${moNam27() ? 'gồm hai năm ' + YEARS.join(' và ') : 'bắt đầu với năm 2026; năm 2027 mở sau khi chốt số'}. Hợp nhất nhỏ hơn cộng ngang vì đã loại các quan hệ nội bộ.</p>
     ${table(['Đơn vị', 'Doanh thu', 'Lợi nhuận sau thuế', 'Tổng tài sản'], [...CONSOL.map(e => [short(e), ...num(e)]), ['Cộng ngang', ...sum], ['Hợp nhất', ...keyNums(D.hop_nhat[year])]], true)}
     <h3 style="margin-top:14px">Công ty liên kết, không nằm trong cộng ngang</h3>${table(['Đơn vị', 'Doanh thu', 'Lợi nhuận sau thuế', 'Tổng tài sản', 'Tỷ lệ'], ASSOC.map(e => [short(e), ...num(e), pcVN(D.lien_ket[e].ty_le)]))}<p style="margin-top:10px">Tập đoàn chỉ ghi phần lãi theo tỷ lệ sở hữu của từng công ty liên kết.</p></div>
     <div class="card" data-ghi="quanhe"><h3>Quan hệ nội bộ cần xử lý</h3>
@@ -338,8 +338,9 @@ const basicEnd = () => LESSONS.findIndex(l => l.t === BASIC_LAST);
 const seenKey = (i, y) => i > 0 && i <= basicEnd() ? y + '-' + i : String(i);
 const needKeys = () => LESSONS.flatMap((l, i) => i > 0 && i <= basicEnd() ? YEARS.map(y => seenKey(i, y)) : [seenKey(i)]);
 const allDone = () => chot && needKeys().every(k => seen.has(k));
+const moNam27 = () => chot || laAdmin(), moBai1 = () => pl1Done() || laAdmin(); // v116 (Ngo Ba Hung 2026-12-14): admin xem duoc het, khong can lam bai
 function excelBox() {
-  if (allDone()) return `<div class="card"><h3>File Excel luyện tập</h3><p>Bạn đã học xong ${LESSONS.length} bài, phần cơ bản đủ cả hai năm. Giờ tự làm lại toàn bộ trên Excel: phân loại 17 công ty, ghi bút toán hợp nhất năm 2026 rồi năm 2027, có cột kiểm tra và sheet đáp án. Đơn vị: triệu VND.</p><a class="btn" href="Luyen-tap-co-ban_V5.xlsx" download>Tải file Excel luyện tập</a></div>`;
+  if (allDone() || laAdmin()) return `<div class="card"><h3>File Excel luyện tập</h3><p>${allDone() ? `Bạn đã học xong ${LESSONS.length} bài, phần cơ bản đủ cả hai năm.` : 'Tài khoản admin tải được file mà không cần học xong.'} Giờ tự làm lại toàn bộ trên Excel: phân loại 17 công ty, ghi bút toán hợp nhất năm 2026 rồi năm 2027, có cột kiểm tra và sheet đáp án. Đơn vị: triệu VND.</p><a class="btn" href="Luyen-tap-co-ban_V5.xlsx" download>Tải file Excel luyện tập</a></div>`;
   const be = basicEnd(), cnt = y => LESSONS.filter((l, i) => i > 0 && i <= be && seen.has(seenKey(i, y))).length;
   const other = LESSONS.filter((l, i) => (i === 0 || i > be) && seen.has(seenKey(i))).length;
   return `<div class="card"><h3>File Excel luyện tập</h3><p>File gồm cả năm 2026 và năm 2027, nên chỉ mở khi bạn học xong tất cả bài và làm phần cơ bản đủ hai năm.</p>
@@ -423,8 +424,8 @@ const LESSONS = [
   { t: 'Tập đoàn mẫu', r: () => `<div class="card"><h2>Tập đoàn mẫu</h2>
       <div class="flow"><strong>Bắt đầu từ đây.</strong><ol class="start-steps"><li>Học bài 1 đến bài 11 với năm 2026, năm đầu tiên sau ngày mua.</li><li>Ở bài 11, xem báo cáo cuối cùng rồi bấm chốt số 2026.</li><li>Học lại từ bài 2 với năm 2027: đầu kỳ chính là số vừa chốt, có thêm các bút toán mang sang.</li><li>Xong hai năm, học phần nâng cao và chuyên đề. Các bài đó dùng tình huống riêng, không phụ thuộc năm.</li></ol></div>
       <p>Hợp nhất là trình bày cả tập đoàn như <strong>một doanh nghiệp duy nhất</strong>. Mọi quan hệ bên trong tập đoàn phải được loại bỏ (TT202 Điều 11 khoản 5). Ngày mua của các khoản đầu tư là 31/12/2025.</p>
-      ${pl1Done() ? groupTree() : plainTree()}</div>
-      ${pl1Done() ? overview() : plExercise()}<div class="card"><h3>Lộ trình</h3><p>Cộng ngang BCTC riêng → ghi bút toán hợp nhất → ra số hợp nhất → đối chiếu. Làm năm 2026 trước, chốt số rồi mang sang năm 2027. Đơn vị: triệu VND.</p><p>Mỗi bút toán có nhãn WP là chỉ mục hồ sơ làm việc; bấm vào nhãn để tải file WP mẫu của năm đang học (${year}). Danh sách đủ các WP: <a href="${wpUrl('00000')}" download>danh mục WP</a>, bảng tổng <a href="${wpUrl('RPT-001')}" download>RPT-001</a>.</p></div>${excelBox()}` }, /* v55 (Ngo Ba Hung): link bo WP mau */
+      ${moBai1() ? groupTree() : plainTree()}</div>
+      ${pl1Done() ? '' : plExercise()}${moBai1() ? overview() : ''}<div class="card"><h3>Lộ trình</h3><p>Cộng ngang BCTC riêng → ghi bút toán hợp nhất → ra số hợp nhất → đối chiếu. Làm năm 2026 trước, chốt số rồi mang sang năm 2027. Đơn vị: triệu VND.</p><p>Mỗi bút toán có nhãn WP là chỉ mục hồ sơ làm việc; bấm vào nhãn để tải file WP mẫu của năm đang học (${year}). Danh sách đủ các WP: <a href="${wpUrl('00000')}" download>danh mục WP</a>, bảng tổng <a href="${wpUrl('RPT-001')}" download>RPT-001</a>.</p></div>${excelBox()}` }, /* v55 (Ngo Ba Hung): link bo WP mau */
   { t: 'Cộng ngang', r: () => {
       const tb = D.tb[year];
       const rows = D.tai_khoan.filter(a => CONSOL.some(e => tb[e][a.ma])).map(a => [`${a.ma} – ${a.ten}`, ...CONSOL.map(e => tb[e][a.ma]), CONSOL.reduce((s, e) => s + tb[e][a.ma], 0)]);
@@ -872,7 +873,7 @@ function mcqOne(id, q) {
 function mcqHtml() {
   const t = LESSONS[lesson].t;
   const basic = lesson <= LESSONS.findIndex(l => l.t === BASIC_LAST);
-  if (lesson === 0 && !pl1Done()) return '';
+  if (lesson === 0 && !moBai1()) return '';
   const list = (MCQ[t] || []).map((q, i) => basic && (year === 2026 && /2027/.test(q.q) || /^Năm 2026/.test(q.q) && year !== 2026) ? '' : mcqOne(lesson + '-' + i, q)).join(''); // v97: cau mo dau 'Nam 2026' chi hien o nam 2026 (so lieu nguon chi co o nam do)  // v90 (Ngo Ba Hung): bai khong co trac nghiem (Chuan hoa so lieu tu v88) thi khong loi
   return list ? box('Câu hỏi trắc nghiệm', list) : '';
 }
@@ -1078,8 +1079,8 @@ function applyState(p) {
   chot = !!p.chot; year = 2026; lesson = 0;
   Object.assign(pl1, p.pl1 || {});
   (p.seen || []).forEach(x => seen.add(x));
-  if (YEARS.includes(p.year) && (p.year === 2026 || chot)) year = p.year;
-  if (LESSONS[p.lesson] && (p.lesson === 0 || pl1Done())) lesson = p.lesson;
+  if (YEARS.includes(p.year) && (p.year === 2026 || moNam27())) year = p.year;
+  if (LESSONS[p.lesson] && (p.lesson === 0 || moBai1())) lesson = p.lesson;
   (p.off || []).forEach(x => off.add(x));
   (p.labOff || []).forEach(x => labOff.add(x));
   (p.xoff || []).forEach(x => xoff.add(x));
@@ -1185,7 +1186,7 @@ function baoKhoa(nd, l) {
   document.querySelector('#main .bao-khoa').scrollIntoView({ block: 'center' });
 }
 // v67 (Ngo Ba Hung 2026-12-03): mo bai theo thu tu, bai i chi mo khi bai i-1 hoan thanh (dung het trac nghiem)
-const moBai = i => !i || xongBai(i - 1);
+const moBai = i => !i || laAdmin() || xongBai(i - 1);
 const khoaBai = i => {
   if (pl1Done()) {
     const dau = LESSONS.findIndex((l, k) => k < i && !xongBai(k));
@@ -1200,7 +1201,7 @@ const khoaNam = () => {
 };
 //--- Ket thuc sua Ngo Ba Hung 2026-11-17 (v48) ---*
 function render(focus) {
-  document.getElementById('years').innerHTML = YEARS.map(y => `<button type="button" data-y="${y}" aria-pressed="${y === year}" ${y === 2027 && !chot ? 'aria-disabled="true" title="Chốt số 2026 ở bài Báo cáo hợp nhất để mở năm 2027"' : ''}>${y === 2027 && !chot ? '2027<span class="nam-khoa"> (chưa mở)</span>' : y}</button>`).join(''); // v46 (Ngo Ba Hung): dien thoai an chu "(chua mo)" de khong tran
+  document.getElementById('years').innerHTML = YEARS.map(y => `<button type="button" data-y="${y}" aria-pressed="${y === year}" ${y === 2027 && !moNam27() ? 'aria-disabled="true" title="Chốt số 2026 ở bài Báo cáo hợp nhất để mở năm 2027"' : ''}>${y === 2027 && !moNam27() ? '2027<span class="nam-khoa"> (chưa mở)</span>' : y}</button>`).join(''); // v46 (Ngo Ba Hung): dien thoai an chu "(chua mo)" de khong tran
   // Sua boi Ngo Ba Hung - Ngay: 2026-11-16 (v46): thanh ben chia nhom gap duoc, dau da hoc, thanh tien do; dau bai co vi tri va ten bai
   seen.add(seenKey(lesson, year));
   const need = needKeys(), xong = need.filter(k => seen.has(k)).length;
@@ -1219,7 +1220,7 @@ function render(focus) {
   const main = document.getElementById('main');
   main.innerHTML = `<header class="bai-dau"><p class="bai-vi">Bài ${lesson + 1} trên ${LESSONS.length} · ${cua.ten}</p><h2 class="bai-ten">${LESSONS[lesson].t}</h2><p class="bai-final ${BAI_FINAL(lesson) ? 'co' : 'khong'}">${BAI_FINAL(lesson) ? 'Ảnh hưởng BS, PL final: bút toán của bài đi vào bảng hợp nhất final, trừ phần có nhãn "Ví dụ riêng"' : 'Không ảnh hưởng BS, PL final: tình huống riêng để luyện, số không đi vào bảng hợp nhất final'}</p><button type="button" class="btn ghost nut-ghi" id="an-ghi" aria-pressed="${anGhi}">${anGhi ? '📝 Hiện ghi chú' : '📝 Ẩn ghi chú'}</button> <a class="btn ghost nut-ghi" href="slide.html#bai-${String(lesson + 1).padStart(2, '0')}" target="_blank" rel="noopener">🖥 Slide bài này</a></header>` /* v51 2026-12-03 (Ngo Ba Hung): link slide tung bai */ + yearBanner() + lyThuyet() + LESSONS[lesson].r() + mcqHtml() + noteHtml() + (lesson === LESSONS.length - 1 ? excelBox() : '') + `<div class="pager">
     <button class="btn ghost" data-l="${lesson - 1}" ${lesson ? '' : 'hidden'}>← Bài trước</button>
-    <button class="btn" data-l="${lesson + 1}" ${lesson < LESSONS.length - 1 ? '' : 'hidden'} ${!moBai(lesson + 1) ? 'disabled' : ''}>${lesson === 0 && !pl1Done() ? 'Phân loại đúng hết để sang bài sau' : !moBai(lesson + 1) ? 'Trả lời đúng hết trắc nghiệm để sang bài sau' : 'Bài sau →'}</button></div>`;
+    <button class="btn" data-l="${lesson + 1}" ${lesson < LESSONS.length - 1 ? '' : 'hidden'} ${!moBai(lesson + 1) ? 'disabled' : ''}>${lesson === 0 && !moBai1() ? 'Phân loại đúng hết để sang bài sau' : !moBai(lesson + 1) ? 'Trả lời đúng hết trắc nghiệm để sang bài sau' : 'Bài sau →'}</button></div>`;
   // v46 (Ngo Ba Hung): the dau bai co tieu de trung ten bai thi an, tranh hai tieu de giong nhau
   const h2Dau = main.querySelector('.card > h2');
   if (h2Dau && h2Dau.textContent.trim() === LESSONS[lesson].t) h2Dau.hidden = true;
