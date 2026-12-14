@@ -84,7 +84,7 @@ const LY_THUYET = {
     y: 'Cổ tức công ty con trả cho công ty mẹ chỉ là chuyển tiền trong tập đoàn, không tạo ra thu nhập cho tập đoàn.',
     n: [
       'Loại doanh thu tài chính mẹ đã ghi từ cổ tức của con, đồng thời ghi lại lợi nhuận chưa phân phối mà con đã chia.',
-      'Phần cổ tức con trả cho cổ đông không kiểm soát là dòng tiền ra khỏi tập đoàn, làm giảm phần của cổ đông không kiểm soát.',
+      'Phần cổ tức con trả cho cổ đông không kiểm soát là khoản trả ra ngoài tập đoàn, làm giảm phần của cổ đông không kiểm soát.',
       'Cổ tức nhận từ công ty liên kết không ghi vào thu nhập mà làm giảm giá trị khoản đầu tư theo phương pháp vốn chủ.',
     ],
     b: [
@@ -134,7 +134,7 @@ const LY_THUYET = {
   'Báo cáo hợp nhất': {
     y: 'Từ bảng hợp nhất lập ra bộ báo cáo tài chính hợp nhất, trình bày theo mẫu như báo cáo của một doanh nghiệp.',
     n: [
-      'Bộ báo cáo gồm Báo cáo tình hình tài chính, Báo cáo kết quả kinh doanh, Báo cáo lưu chuyển tiền tệ và Thuyết minh hợp nhất.',
+      'Khóa học lập Báo cáo tình hình tài chính và Báo cáo kết quả hoạt động kinh doanh hợp nhất.',
       'Vốn chủ sở hữu và lợi nhuận sau thuế đều tách phần của chủ sở hữu công ty mẹ và phần của cổ đông không kiểm soát.',
       'Lợi thế thương mại và khoản đầu tư vào liên kết theo phương pháp vốn chủ là những dòng chỉ có trên báo cáo hợp nhất.',
       'Số cuối kỳ được chốt làm số đầu kỳ của năm sau.',
@@ -313,7 +313,7 @@ const LY_THUYET = {
     y: 'Ghi xong bút toán chưa phải là xong. Trước khi phát hành, phải chứng minh số cuối: vốn chủ đầu kỳ cộng lãi trừ cổ tức ra đúng số cuối kỳ.',
     n: [
       'Lập bảng biến động vốn chủ: đầu kỳ + lãi − cổ tức ± biến động khác = cuối kỳ, cho cả phần của mẹ và phần cổ đông không kiểm soát.',
-      'Đối chiếu thuế, dòng tiền, bên liên quan và các chênh lệch còn lại, ghi nguyên nhân từng khoản (TT202 Điều 32 khoản 2).',
+      'Đối chiếu thuế, bên liên quan và các chênh lệch còn lại, ghi nguyên nhân từng khoản (TT202 Điều 32 khoản 2).',
       'Kiểm tra lỗi kỹ thuật của file tính toán, như công thức bỏ qua dòng đang bị lọc.',
     ],
     c: 'Thông tư 202/2014/TT-BTC Điều 11 khoản 6, Điều 21, Điều 33.',
