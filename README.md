@@ -15,7 +15,7 @@ Toàn bộ số liệu là **số giả lập** cho một tập đoàn mẫu (c�
 Tài liệu đi kèm:
 
 - `wp/`: bộ hồ sơ làm việc (WP) mẫu năm 2025, `wp/2024/` cho năm 2024. Bài học dẫn tới từng sheet WP, xem được ngay trên web.
-- `Luyen-tap-co-ban_V5.xlsx`, `Luyen-tap-hop-nhat_V12.xlsx`: file Excel luyện tập làm tay, có sheet đáp án.
+- `Luyen-tap-co-ban_V6.xlsx`, `Luyen-tap-hop-nhat_V12.xlsx`: file Excel luyện tập làm tay, có sheet đáp án.
 
 Trang có cổng đăng nhập. Cổng này chỉ che nội dung trên trình duyệt; mã nguồn vẫn công khai trên GitHub.
 
