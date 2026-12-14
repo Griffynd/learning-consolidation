@@ -20,8 +20,8 @@
   },
   "E03": {
     "tinh_huong": "Mỗi công ty con khác đều có cùng tình huống như Cát Tường: công ty mẹ (hoặc công ty con trung gian) ghi khoản đầu tư theo giá gốc, công ty con ghi vốn chủ. Tỷ lệ sở hữu của từng công ty khác nhau.",
-    "vi_sao": "Mỗi công ty con phải được loại trừ riêng tại ngày mua, theo đúng tỷ lệ của tập đoàn. Với công ty con cấp 2 (vd Đông Hải do Bảo Tín nắm) hoặc công ty do nhiều đơn vị cùng nắm (Minh Tâm), tỷ lệ loại trừ là phần các đơn vị trong tập đoàn nắm trực tiếp cộng lại (Minh Tâm: Đại An 53% + Phú Gia 5% = 58%); phần NCI gián tiếp qua công ty trung gian nằm ở NCI của công ty đó (TT202 Điều 16, 42).",
-    "cach_nghi": "Làm giống E02 cho từng công ty con, số liệu lấy ở bảng WP 23700.T03: LTTM = giá phí − tỷ lệ × tài sản thuần ngày mua; NCI = (1 − tỷ lệ) × tài sản thuần ngày mua. Cột Kiểm tra phải báo Khớp trước khi ghi bút toán.",
+    "vi_sao": "Mỗi công ty con phải được loại trừ riêng tại ngày mua, theo đúng tỷ lệ của tập đoàn. Với công ty con cấp 2 (vd Đông Hải do Bảo Tín nắm) hoặc công ty do nhiều đơn vị cùng nắm (Minh Tâm), giá phí và tài sản thuần chia theo phần Đại An thật sự có ở từng đơn vị nắm. Minh Tâm do Đại An nắm 53%, Phú Gia nắm 5%, mà Đại An chỉ có 96% Phú Gia, nên 4% khoản Phú Gia đầu tư thuộc NCI (TT202 Điều 16, 42, 45).",
+    "cach_nghi": "Làm giống E02 cho từng công ty con, số liệu lấy ở bảng WP 23700.T03: LTTM = giá phí − tỷ lệ × tài sản thuần ngày mua; NCI = (1 − tỷ lệ) × tài sản thuần ngày mua. Riêng Minh Tâm cộng vào cả LTTM và NCI phần của cổ đông ngoài Phú Gia: 4% × (5% × 1.368 − 68) = 0,016. Cột Kiểm tra phải báo Khớp trước khi ghi bút toán.",
     "neu_khong": "Công ty con nào chưa được loại trừ thì khoản đầu tư và vốn của nó bị tính trùng trên báo cáo hợp nhất."
   },
   "E04a": {
@@ -68,7 +68,7 @@
   },
   "E09a": {
     "tinh_huong": "Đối chiếu công nợ cuối năm: Cát Tường ghi phải thu Đại An nhiều hơn số Đại An ghi phải trả 150. Nguyên nhân: ngày 31/12/2027 Đại An chuyển khoản trả Cát Tường 150 tiền hàng (ủy nhiệm chi; ngân hàng đã trừ tiền, Đại An ghi Nợ 331, Có 112). Ngày 02/01/2028 tiền mới về tài khoản Cát Tường (giấy báo Có), nên tại 31/12/2027 Cát Tường chưa ghi giảm phải thu.",
-    "vi_sao": "Hai bên phải khớp số thì mới bù trừ được. Không được bù trừ ép cho khớp: phải tìm nguyên nhân rồi điều chỉnh theo nguyên nhân đó (TT202 Điều 32 khoản 2). Ở đây tiền đã rời tài khoản Đại An nhưng chưa về tài khoản Cát Tường, tức là tiền đang chuyển.",
+    "vi_sao": "Hai bên phải khớp số thì mới bù trừ được. Không được bù trừ ép cho khớp: phải tìm nguyên nhân rồi điều chỉnh theo nguyên nhân đó. TT202 Điều 32 khoản 2 yêu cầu lập bảng đối chiếu số dư nội bộ trước khi loại trừ. Ở đây tiền đã rời tài khoản Đại An nhưng chưa về tài khoản Cát Tường, tức là tiền đang chuyển.",
     "cach_nghi": "Lập ma trận đối chiếu (WP 23300.T01), xác định chênh lệch và nguyên nhân. Điều chỉnh bên chưa ghi: Nợ 113 tiền đang chuyển, Có 131 phải thu khách hàng của Cát Tường, số 150. Sau bước này hai bên khớp nhau.",
     "neu_khong": "E09 sẽ để lại một khoản lệch 150 không có chủ; tiền của tập đoàn bị thiếu đúng khoản đang trên đường chuyển."
   },
@@ -104,7 +104,7 @@
   },
   "E14": {
     "tinh_huong": "Các công ty con khác có cổ đông bên ngoài cũng chia cổ tức, tình huống giống Cát Tường ở E13 với tỷ lệ riêng của từng công ty.",
-    "vi_sao": "Phần cổ tức về các đơn vị trong tập đoàn là nội bộ nên phải loại; phần chia cho cổ đông bên ngoài làm giảm NCI (TT202 Điều 30 khoản 1, khoản 3 điểm a).",
+    "vi_sao": "Phần cổ tức về các đơn vị trong tập đoàn là nội bộ nên phải loại; phần chia cho cổ đông bên ngoài làm giảm NCI (TT202 Điều 30 khoản 1, khoản 3 điểm a; công ty con cấp 2: Điều 45 khoản 4 điểm b).",
     "cach_nghi": "Với từng công ty: phần của tập đoàn = cổ tức × tỷ lệ các đơn vị trong tập đoàn nắm trực tiếp, ghi Nợ thu nhập ở đơn vị nhận; phần NCI = cổ tức × (1 − tỷ lệ), ghi Nợ 429 NCI; Có 421 toàn bộ cổ tức.",
     "neu_khong": "Thu nhập tài chính hợp nhất bị tính trùng lợi nhuận đã có ở công ty con; NCI bị cao."
   },

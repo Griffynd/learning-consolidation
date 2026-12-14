@@ -76,7 +76,7 @@ const LY_THUYET = {
     n: [
       'Lập ma trận: dòng là bên phải thu, cột là bên phải trả, mỗi ô so số hai bên ghi (TT202 Điều 32 khoản 2: lập bảng tổng hợp và đối chiếu số dư nội bộ trước khi loại trừ).',
       'Tổng phải thu nội bộ bằng tổng phải trả nội bộ chưa chắc từng cặp đã khớp: lệch ở hai cặp có thể bù nhau.',
-      'Mỗi khoản lệch phải được xử lý theo đúng nguyên nhân, không được bù trừ cho tròn.',
+      'Bắt buộc tìm ra nguyên nhân của mọi khoản lệch, dù nhỏ, rồi xử lý theo đúng nguyên nhân; không được bù trừ cho tròn.',
     ],
     c: 'Thông tư 202/2014/TT-BTC Điều 32 khoản 2.',
   },
@@ -203,7 +203,7 @@ const LY_THUYET = {
       'Các trường hợp: công ty con huy động thêm vốn, mua lại cổ phiếu quỹ, mẹ mua thêm hoặc bán bớt mà vẫn giữ quyền kiểm soát.',
     ],
     b: ['Phần của mẹ tăng hơn số góp: Nợ 429 / Có 421 (ngược lại khi giảm)'],
-    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 17, Điều 51, Điều 54.',
+    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 14 khoản 2, Điều 17, Điều 51, Điều 54.',
   },
   'Đổi trạng thái': {
     y: 'Khi tỷ lệ thay đổi làm một đơn vị chuyển loại (công ty con thành liên kết, liên kết thành đầu tư khác…), cách ghi trên hợp nhất đổi từ ngày chuyển.',
@@ -276,7 +276,7 @@ const LY_THUYET = {
       'Tiền gửi của đơn vị tại ngân hàng thành viên, khoản ngân hàng cho đơn vị vay, lãi trong kỳ và lãi dự thu, dự trả đều phải loại trừ (TT202 Điều 31, Điều 32).',
       'Thu lãi cho vay là doanh thu của ngân hàng, chi trả lãi tiền gửi là giá vốn, nên bút toán loại lãi đối ứng 511 và 632 (WP 24400.T03, bút toán E20, E21).',
     ],
-    c: 'Thông tư 202/2014/TT-BTC Điều 31, Điều 32; WP 24400.T03.',
+    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 11, Điều 31, Điều 32.',
   },
   'Công trình và tài sản nội bộ': {
     y: 'Nhà thầu nội bộ xây công trình cho đơn vị khác trong tập đoàn thì với tập đoàn đây là tự xây dựng tài sản, không phải bán hàng.',
@@ -294,7 +294,7 @@ const LY_THUYET = {
     n: [
       'Tài sản và nợ phải trả dùng tỷ giá mua bán chuyển khoản trung bình cuối kỳ.',
       'Doanh thu, chi phí dùng tỷ giá thực tế; được dùng tỷ giá bình quân kỳ nếu chênh lệch không vượt biên độ tỷ giá giao ngay của NHNN (TT202 Điều 58, TT43/2026 sửa).',
-      'Vốn góp dùng tỷ giá lịch sử tại ngày góp.',
+      'Tài sản thuần mẹ nắm giữ tại ngày mua dùng tỷ giá ghi sổ tại ngày mua (TT202 Điều 58).',
       'Phần lệch do dùng các tỷ giá khác nhau là chênh lệch quy đổi, nằm trong vốn chủ. Phần của cổ đông không kiểm soát được chia theo tỷ lệ của họ.',
     ],
     c: 'VAS 10 đoạn 24, 27, 30; Thông tư 202/2014/TT-BTC Điều 10 khoản 15, Điều 57 đến Điều 59; Thông tư 43/2026/TT-BTC Điều 1 khoản 10, Điều 2 khoản 1.',
@@ -313,8 +313,8 @@ const LY_THUYET = {
     y: 'Ghi xong bút toán chưa phải là xong. Trước khi phát hành, phải chứng minh số cuối: vốn chủ đầu kỳ cộng lãi trừ cổ tức ra đúng số cuối kỳ.',
     n: [
       'Lập bảng biến động vốn chủ: đầu kỳ + lãi − cổ tức ± biến động khác = cuối kỳ, cho cả phần của mẹ và phần cổ đông không kiểm soát.',
-      'Đối chiếu thuế, bên liên quan và các chênh lệch còn lại, ghi nguyên nhân từng khoản (TT202 Điều 32 khoản 2).',
-      'Kiểm tra lỗi kỹ thuật của file tính toán, như công thức bỏ qua dòng đang bị lọc.',
+      'Đối chiếu thuế, bên liên quan và các chênh lệch còn lại, ghi nguyên nhân từng khoản.',
+      'Kiểm tra sau loại trừ: đầu tư vào công ty con, vay và công nợ trong tập đoàn phải bằng 0 (TT202 Điều 14, 31, 32).',
     ],
     c: 'Thông tư 202/2014/TT-BTC Điều 11 khoản 6, Điều 21, Điều 33.',
   },
