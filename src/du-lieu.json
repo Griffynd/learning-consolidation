@@ -534,12 +534,12 @@
     "NCI": 0.0
    },
    "B": {
-    "111": 10911.4,
+    "111": 4911.4,
     "1121TV": 0.0,
     "113": 0.0,
     "131": 7390.0,
     "138": 450.0,
-    "156": -4782.0,
+    "156": 1218.0,
     "1283NB": 0.0,
     "1283KH": 0.0,
     "211": 4725,
@@ -1166,12 +1166,12 @@
     "NCI": 0
    },
    "B": {
-    "111": 13093.4,
+    "111": 5893.4,
     "1121TV": 0.0,
     "113": 0.0,
     "131": 7026.0,
     "138": 300.0,
-    "156": -5890.0,
+    "156": 1310.0,
     "1283NB": 0.0,
     "1283KH": 0.0,
     "211": 4961,
@@ -3694,12 +3694,12 @@
  },
  "hop_nhat": {
   "2026": {
-   "111": 29013.86,
+   "111": 23013.86,
    "1121TV": 0.0,
    "113": 0.0,
    "131": 25421.0,
    "138": 0.0,
-   "156": 9053.0,
+   "156": 15053.0,
    "1283NB": 0.0,
    "1283KH": 1616.0,
    "211": 160848.58,
@@ -3729,12 +3729,12 @@
    "NCI": 635.1852000000001
   },
   "2027": {
-   "111": 40318.82,
+   "111": 33118.82,
    "1121TV": 0.0,
    "113": 150.0,
    "131": 27334.0,
    "138": 0.0,
-   "156": 7259.0,
+   "156": 14459.0,
    "1283NB": 0.0,
    "1283KH": 1737.0,
    "211": 168889.58,
@@ -3819,7 +3819,7 @@
    "assets": [
     [
      "Tiền",
-     29013.86
+     23013.86
     ],
     [
      "Phải thu",
@@ -3827,7 +3827,7 @@
     ],
     [
      "Hàng tồn kho",
-     9053.0
+     15053.0
     ],
     [
      "Cho vay nội bộ",
@@ -3947,7 +3947,7 @@
    "assets": [
     [
      "Tiền",
-     40468.82
+     33268.82
     ],
     [
      "Phải thu",
@@ -3955,7 +3955,7 @@
     ],
     [
      "Hàng tồn kho",
-     7259.0
+     14459.0
     ],
     [
      "Cho vay nội bộ",
@@ -4940,6 +4940,132 @@
   },
   {
    "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Đại An (công ty mẹ) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Bảo Tín (công ty con, 100%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Cát Tường (công ty con, 70%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Đông Hải (công ty cháu, Bảo Tín sở hữu 60%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Phú Gia (công ty con, 96%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Gia Hưng (công ty con, 92%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Hồng Lam (công ty con, 89%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Kim Ngân (công ty con, 80%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Lộc Phát (công ty con, 76%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Minh Tâm (công ty con, 58%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Ngọc Ánh (ngân hàng con, 51%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Nhật Tân (công ty con, 51%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Đức Thành (liên kết, 30%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Sơn Hà (liên kết, 29%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Vĩnh Phước (liên kết, 25%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho An Khang (liên kết, 23%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Tân Lộc (liên kết, 35%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
+   "kiem_tra": "Hàng tồn kho Thiên Ân (liên kết, 36%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2026,
    "kiem_tra": "Ngân hàng không có hàng tồn kho",
    "ve_trai": 0,
    "ve_phai": 0,
@@ -4976,8 +5102,8 @@
   {
    "nam": 2026,
    "kiem_tra": "Tồn kho HN = tổng tồn kho - lãi chưa thực hiện",
-   "ve_trai": 9053.0,
-   "ve_phai": 9053.0,
+   "ve_trai": 15053.0,
+   "ve_phai": 15053.0,
    "chenh_lech": 0.0
   },
   {
@@ -5325,6 +5451,132 @@
   },
   {
    "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Đại An (công ty mẹ) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Bảo Tín (công ty con, 100%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Cát Tường (công ty con, 70%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Đông Hải (công ty cháu, Bảo Tín sở hữu 60%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Phú Gia (công ty con, 96%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Gia Hưng (công ty con, 92%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Hồng Lam (công ty con, 89%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Kim Ngân (công ty con, 80%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Lộc Phát (công ty con, 76%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Minh Tâm (công ty con, 58%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Ngọc Ánh (ngân hàng con, 51%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Nhật Tân (công ty con, 51%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Đức Thành (liên kết, 30%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Sơn Hà (liên kết, 29%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Vĩnh Phước (liên kết, 25%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho An Khang (liên kết, 23%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Tân Lộc (liên kết, 35%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
+   "kiem_tra": "Hàng tồn kho Thiên Ân (liên kết, 36%) không âm",
+   "ve_trai": 0,
+   "ve_phai": 0,
+   "chenh_lech": 0
+  },
+  {
+   "nam": 2027,
    "kiem_tra": "Ngân hàng không có hàng tồn kho",
    "ve_trai": 0,
    "ve_phai": 0,
@@ -5361,8 +5613,8 @@
   {
    "nam": 2027,
    "kiem_tra": "Tồn kho HN = tổng tồn kho - lãi chưa thực hiện",
-   "ve_trai": 7259.0,
-   "ve_phai": 7259.0,
+   "ve_trai": 14459.0,
+   "ve_phai": 14459.0,
    "chenh_lech": 0.0
   },
   {
