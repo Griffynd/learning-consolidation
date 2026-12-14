@@ -84,9 +84,11 @@
 const SB_URL = 'https://xclftmhcuelwavneafnk.supabase.co', SB_KEY = 'sb_publishable_opoCZ-tOdltH9IcNaQwnhg_2JkNGVnA';
 const SB_ON = !!(SB_URL && SB_KEY), SESS_KEY = 'hoc-hop-nhat-phien';
 let sess = null;
+// v116 (Ngo Ba Hung 2026-12-14): tai khoan admin (app_metadata.vai_tro = 'admin', dat bang SQL tren Supabase) mo duoc moi bai va nam 2027
+const laAdmin = () => !!(sess && sess.admin);
 try { sess = JSON.parse(localStorage.getItem(SESS_KEY)); } catch (e) {}
 function keepSess(t, email) {
-  sess = { access_token: t.access_token, refresh_token: t.refresh_token, expires_at: Date.now() + t.expires_in * 1000, user_id: t.user.id, email: email || t.user.email };
+  sess = { access_token: t.access_token, refresh_token: t.refresh_token, expires_at: Date.now() + t.expires_in * 1000, user_id: t.user.id, email: email || t.user.email, admin: (t.user.app_metadata || {}).vai_tro === 'admin' };
   try { localStorage.setItem(SESS_KEY, JSON.stringify(sess)); } catch (e) {}
 }
 function dropSess() {
