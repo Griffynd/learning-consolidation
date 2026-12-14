@@ -142,13 +142,13 @@
   "Kết chuyển hằng năm": {
    "t": "Sau khi nhận sáp nhập Quế Lâm, Đại An có số dư Có 4118 là 300 = tài sản thuần nhận về 1.300 (tài sản 1.800 − nợ 500) − giá phí khoản đầu tư 1.000.",
    "v": "TT99 Điều 23 khoản 1 điểm a4(i): sáp nhập dưới kiểm soát chung thì chênh lệch giữa tài sản thuần nhận về theo giá trị ghi sổ và giá phí ghi vào 4118, định kỳ kết chuyển sang 421 trong thời gian không quá 10 năm. Đây không phải lãi kinh doanh nên không qua kết quả kinh doanh.",
-   "c": "Bước 1: chênh lệch = 1.300 − 1.000 = 300, dư Có 4118. Bước 2: ví dụ dùng tối đa 10 năm, chia đều: 300 / 10 = 30 mỗi năm. Bước 3: Nợ 4118 30, Có 421 30. Nếu giá phí lớn hơn tài sản thuần thì 4118 dư Nợ và bút toán đảo chiều: Nợ 421, Có 4118.",
+   "c": "Bước 1: chênh lệch = 1.300 − 1.000 = 300, dư Có 4118. Bước 2: ví dụ dùng tối đa 10 năm, chia đều: 300 / 10 = 30 mỗi năm. Bước 3: Nợ 4118: 30, Có 421: 30. Nếu giá phí lớn hơn tài sản thuần thì 4118 dư Nợ và bút toán đảo chiều: Nợ 421, Có 4118.",
    "n": "Số dư 4118 giữ nguyên 300, trái TT99 Điều 23 khoản 1 điểm a4(i); sau 10 năm 421 vẫn thiếu 300."
   },
   "Loại công nợ giữa hai bên": {
    "t": "Trước ngày sáp nhập, Quế Lâm còn nợ Đại An 200 tiền hàng: Quế Lâm ghi phải trả người bán (331) 200, Đại An ghi phải thu khách hàng (131) 200. Khi nhận sáp nhập, Đại An nhận về toàn bộ nợ của Quế Lâm, trong đó có khoản 200 phải trả cho chính Đại An.",
    "v": "Sau sáp nhập chỉ còn một pháp nhân là Đại An. Đại An không thể vừa có quyền đòi 200 vừa có nghĩa vụ trả 200 cho chính mình, nên cả hai mất đi. Công ty mẹ phải loại giao dịch nội bộ trước khi lập BCTC riêng của kỳ sáp nhập (TT99 Điều 23 khoản 1 điểm a5).",
-   "c": "Bước 1: đối chiếu tại ngày sáp nhập: phải thu trên sổ Đại An 200 = phải trả trên sổ Quế Lâm 200. Nếu lệch, tìm nguyên nhân (hàng đi đường, hóa đơn chưa ghi) trước khi xóa. Bước 2: xóa nghĩa vụ nhận về: Nợ 331 200. Bước 3: xóa quyền đòi nợ: Có 131 200.",
+   "c": "Bước 1: đối chiếu tại ngày sáp nhập: phải thu trên sổ Đại An 200 = phải trả trên sổ Quế Lâm 200. Nếu lệch, tìm nguyên nhân (hàng đi đường, hóa đơn chưa ghi) trước khi xóa. Bước 2: xóa nghĩa vụ nhận về: Nợ 331: 200. Bước 3: xóa quyền đòi nợ: Có 131: 200.",
    "n": "Tổng tài sản và tổng nợ phải trả của Đại An cùng cao hơn thực tế 200."
   }
  },
@@ -156,25 +156,25 @@
   "Phí nhãn hiệu": {
    "t": "Đại An cho Bảo Tín dùng nhãn hiệu, thu phí 120. Đại An ghi doanh thu cung cấp dịch vụ (511) 120. Bảo Tín ghi chi phí quản lý doanh nghiệp (642) 120.",
    "v": "Với tập đoàn, đây là tiền chuyển giữa hai đơn vị, không có doanh thu hay chi phí với bên ngoài. TT202 Điều 32 khoản 3 yêu cầu loại trừ hoàn toàn doanh thu, chi phí cung cấp dịch vụ nội bộ. Loại đúng dòng mỗi bên đã ghi: bên bán 511, bên mua 642, không phải giá vốn 632.",
-   "c": "Bước 1: bên bán ghi 511, nên Nợ 511 120. Bước 2: bên mua ghi 642, nên Có 642 120. Bước 3: kiểm tra lợi nhuận không đổi vì doanh thu và chi phí cùng giảm 120.",
+   "c": "Bước 1: bên bán ghi 511, nên Nợ 511: 120. Bước 2: bên mua ghi 642, nên Có 642: 120. Bước 3: kiểm tra lợi nhuận không đổi vì doanh thu và chi phí cùng giảm 120.",
    "n": "Nếu dùng loại trừ tự động Nợ 511 / Có 632: giá vốn thấp đi 120 (lãi gộp cao lên 120) và chi phí quản lý vẫn thừa 120. Tổng lợi nhuận đúng nhưng hai chỉ tiêu sai."
   },
   "Sửa bút toán tự động": {
-   "t": "Bút toán loại trừ tự động đã ghi Nợ 511 80, Có 632 80 cho một giao dịch dịch vụ nội bộ. Nhưng bên mua hạch toán khoản này vào chi phí quản lý (642), không phải giá vốn.",
-   "v": "Loại trừ theo TT202 Điều 32 khoản 3 phải xóa đúng dòng đã ghi. Có 632 80 làm giảm một giá vốn không phát sinh từ giao dịch này, còn 642 80 chưa bị xóa.",
-   "c": "Bước 1: đảo phần ghi sai: Nợ 632 80. Bước 2: loại đúng dòng bên mua: Có 642 80. Bước 3: kiểm tra: 511 vẫn giảm 80, 642 giảm 80, 632 không đổi.",
+   "t": "Bút toán loại trừ tự động đã ghi Nợ 511: 80, Có 632: 80 cho một giao dịch dịch vụ nội bộ. Nhưng bên mua hạch toán khoản này vào chi phí quản lý (642), không phải giá vốn.",
+   "v": "Loại trừ theo TT202 Điều 32 khoản 3 phải xóa đúng dòng đã ghi. Có 632: 80 làm giảm một giá vốn không phát sinh từ giao dịch này, còn 642 80 chưa bị xóa.",
+   "c": "Bước 1: đảo phần ghi sai: Nợ 632: 80. Bước 2: loại đúng dòng bên mua: Có 642: 80. Bước 3: kiểm tra: 511 vẫn giảm 80, 642 giảm 80, 632 không đổi.",
    "n": "Tổng lợi nhuận đúng, nhưng giá vốn thấp đi 80 và chi phí quản lý cao lên 80, biên lãi gộp cao hơn thực tế."
   },
   "Bút toán chung ghi vào 642 nhưng bên mua ghi 641": {
    "t": "Trong ví dụ, các đơn vị ghi phí nhãn hiệu vào chi phí quản lý (642), nên bút toán loại trừ chung ghi Có 642. Riêng một đơn vị lại ghi 50 vào chi phí bán hàng (641).",
    "v": "TT202 Điều 32 khoản 3: loại trừ hoàn toàn chi phí nội bộ, tức xóa đúng dòng đơn vị đã ghi. Với đơn vị này, dòng cần xóa là 641.",
-   "c": "Bước 1: tách phần của đơn vị ghi khác: 50. Bước 2: trả lại 642 phần đã giảm thừa: Nợ 642 50. Bước 3: giảm đúng 641: Có 641 50.",
+   "c": "Bước 1: tách phần của đơn vị ghi khác: 50. Bước 2: trả lại 642 phần đã giảm thừa: Nợ 642: 50. Bước 3: giảm đúng 641: Có 641: 50.",
    "n": "Chi phí bán hàng còn thừa 50, chi phí quản lý bị giảm thừa 50."
   },
   "Thu nhập khác với chi phí bán hàng": {
    "t": "Cát Tường cung cấp một dịch vụ cho Đông Hải, thu 30 và ghi thu nhập khác (711). Đông Hải ghi 30 vào chi phí bán hàng (641).",
    "v": "Giao dịch giữa hai công ty con là nội bộ, phải loại theo TT202 Điều 32 khoản 3. Hai bên ghi khác chỉ tiêu nên không dùng được cặp 511/632, phải loại theo dòng từng bên.",
-   "c": "Bước 1: bên thu ghi 711: Nợ 711 30. Bước 2: bên trả ghi 641: Có 641 30. Bước 3: kiểm tra lợi nhuận hợp nhất không đổi.",
+   "c": "Bước 1: bên thu ghi 711: Nợ 711: 30. Bước 2: bên trả ghi 641: Có 641: 30. Bước 3: kiểm tra lợi nhuận hợp nhất không đổi.",
    "n": "Thu nhập khác và chi phí bán hàng hợp nhất cùng cao 30."
   },
   "Phí chỉ ghi ở một phía": {
@@ -192,39 +192,39 @@
  },
  "Dự phòng nội bộ": {
   "Hoàn dự phòng phải thu nội bộ": {
-   "t": "Đại An có khoản phải thu Cát Tường quá hạn, đã trích dự phòng 100 trên sổ riêng: Nợ 642 100, Có 2293 100.",
+   "t": "Đại An có khoản phải thu Cát Tường quá hạn, đã trích dự phòng 100 trên sổ riêng: Nợ 642: 100, Có 2293: 100.",
    "v": "Khoản phải thu Cát Tường đã bị loại với khoản phải trả tương ứng (TT202 Điều 32 khoản 1), nên trên hợp nhất không còn khoản phải thu để dự phòng. TT202 Điều 34, 35 yêu cầu loại dự phòng phải thu khó đòi phát sinh từ giao dịch nội bộ.",
-   "c": "Bước 1: lấy số dự phòng cho khoản phải thu nội bộ: 100. Bước 2: xóa số dư: Nợ 2293 100. Bước 3: xóa chi phí đã ghi trong năm: Có 642 100.",
+   "c": "Bước 1: lấy số dự phòng cho khoản phải thu nội bộ: 100. Bước 2: xóa số dư: Nợ 2293: 100. Bước 3: xóa chi phí đã ghi trong năm: Có 642: 100.",
    "n": "Chi phí quản lý cao hơn 100, lợi nhuận thấp hơn 100; báo cáo tình hình tài chính còn dự phòng 100 cho một khoản không tồn tại."
   },
   "Thuế hoãn lại": {
    "t": "Sau khi hoàn dự phòng, lợi nhuận hợp nhất cao hơn 100 so với lợi nhuận Đại An đã dùng để tính thuế (Đại An đã trừ 100 chi phí dự phòng).",
    "v": "Chênh lệch 100 sẽ đảo ngược khi Đại An hoàn nhập dự phòng trên sổ riêng, nên là chênh lệch tạm thời chịu thuế; ghi thuế thu nhập hoãn lại phải trả (VAS 17 đoạn 09, TT202 Điều 35).",
-   "c": "Bước 1: chênh lệch tạm thời = 100. Bước 2: 100 × thuế suất 20% = 20. Bước 3: Nợ 821 20, Có 347 20.",
+   "c": "Bước 1: chênh lệch tạm thời = 100. Bước 2: 100 × thuế suất 20% = 20. Bước 3: Nợ 821: 20, Có 347: 20.",
    "n": "Thiếu 20 thuế hoãn lại phải trả; chi phí thuế thấp hơn 20 so với lợi nhuận kế toán."
   },
   "Hoàn dự phòng đầu tư vào công ty con": {
-   "t": "Bảo Tín lỗ, Đại An trích dự phòng tổn thất khoản đầu tư vào Bảo Tín 200 trên sổ riêng: Nợ 635 200, Có 2292 200.",
+   "t": "Bảo Tín lỗ, Đại An trích dự phòng tổn thất khoản đầu tư vào Bảo Tín 200 trên sổ riêng: Nợ 635: 200, Có 2292: 200.",
    "v": "Khoản đầu tư vào Bảo Tín đã bị loại với vốn của Bảo Tín. Lỗ của Bảo Tín đã nằm trong số hợp nhất vì từng dòng doanh thu, chi phí của Bảo Tín được cộng vào. Giữ dự phòng là ghi lỗ lần thứ hai. TT202 Điều 36, 37 yêu cầu hoàn dự phòng đầu tư vào công ty con.",
-   "c": "Bước 1: lấy số dự phòng: 200. Bước 2: xóa số dư: Nợ 2292 200. Bước 3: xóa chi phí tài chính đã ghi: Có 635 200.",
+   "c": "Bước 1: lấy số dự phòng: 200. Bước 2: xóa số dư: Nợ 2292: 200. Bước 3: xóa chi phí tài chính đã ghi: Có 635: 200.",
    "n": "Lỗ của Bảo Tín bị tính hai lần: chi phí tài chính hợp nhất cao hơn 200."
   },
   "Thuế của khoản hoàn dự phòng đầu tư": {
    "t": "Hoàn dự phòng đầu tư làm lợi nhuận hợp nhất cao hơn 200 so với lợi nhuận Đại An đã dùng để tính thuế.",
    "v": "Nếu chi phí dự phòng 200 đã được trừ khi tính thuế và sẽ đảo ngược khi Đại An hoàn nhập, đây là chênh lệch tạm thời chịu thuế; ghi thuế hoãn lại phải trả (VAS 17 đoạn 09, TT202 Điều 37). Nếu khoản dự phòng không được trừ khi tính thuế thì không ghi.",
-   "c": "Bước 1: chênh lệch tạm thời = 200. Bước 2: 200 × 20% = 40. Bước 3: Nợ 821 40, Có 347 40.",
+   "c": "Bước 1: chênh lệch tạm thời = 200. Bước 2: 200 × 20% = 40. Bước 3: Nợ 821: 40, Có 347: 40.",
    "n": "Thiếu 40 thuế hoãn lại phải trả; chi phí thuế thấp hơn 40."
   },
   "Mang sang dự phòng phải thu": {
    "t": "Sang năm sau, dự phòng 100 vẫn còn trên sổ Đại An vì khoản phải thu Cát Tường chưa thu.",
    "v": "Bảng hợp nhất lập lại từ cộng ngang mỗi năm, không kế thừa bút toán năm trước. Dự phòng phải xóa lại, nhưng chi phí 100 đã thuộc kết quả năm trước nên đối ứng là lợi nhuận chưa phân phối (TT202 Điều 35).",
-   "c": "Bước 1: số dư dự phòng đầu kỳ 100. Bước 2: Nợ 2293 100. Bước 3: Có 421 100, không ghi vào 642 năm nay.",
+   "c": "Bước 1: số dư dự phòng đầu kỳ 100. Bước 2: Nợ 2293: 100. Bước 3: Có 421: 100, không ghi vào 642 năm nay.",
    "n": "Dự phòng 100 xuất hiện lại trên hợp nhất, 421 đầu kỳ thấp hơn số đã chốt năm trước 100."
   },
   "Mang sang thuế": {
    "t": "Năm trước đã ghi thuế hoãn lại phải trả 20 = 100 × 20% cho khoản hoàn dự phòng phải thu.",
    "v": "Khi dự phòng 100 được mang sang qua 421, thuế hoãn lại 20 của nó cũng phải ghi lại, đối ứng 421 vì chi phí thuế đó thuộc năm trước (VAS 17 đoạn 09, TT202 Điều 35).",
-   "c": "Bước 1: thuế hoãn lại năm trước = 20. Bước 2: Có 347 20. Bước 3: Nợ 421 20. Ảnh hưởng thuần lên 421 = 100 − 20 = 80, khớp lợi nhuận sau thuế đã tăng năm trước.",
+   "c": "Bước 1: thuế hoãn lại năm trước = 20. Bước 2: Có 347: 20. Bước 3: Nợ 421: 20. Ảnh hưởng thuần lên 421 = 100 − 20 = 80, khớp lợi nhuận sau thuế đã tăng năm trước.",
    "n": "Thuế hoãn lại phải trả đầu kỳ thiếu 20; 421 đầu kỳ cao hơn số đã chốt 20."
   },
   "Loại số dư và khoản hoàn nhập": {
@@ -236,7 +236,7 @@
   "Thuế đi kèm": {
    "t": "Năm nay Đại An hoàn 30 trong 100 dự phòng, chênh lệch còn 70. Thuế hoãn lại năm trước là 20; cuối năm nay phải còn 70 × 20% = 14.",
    "v": "Số dư thuế hoãn lại phải trả bằng chênh lệch tạm thời còn lại nhân thuế suất (TT202 Điều 35 khoản 3 điểm c: khi hoàn nhập, ghi giảm thuế hoãn lại phải trả bằng số hoàn nhập × thuế suất, đối ứng chi phí thuế hoãn lại). Phần giảm trong năm vào chi phí thuế năm nay.",
-   "c": "Bước 1: ghi lại số đầu kỳ: Nợ 421 20. Bước 2: số dư cuối kỳ = 70 × 20% = 14: Có 347 14. Bước 3: phần giảm 20 − 14 = 6: Có 821 6.",
+   "c": "Bước 1: ghi lại số đầu kỳ: Nợ 421: 20. Bước 2: số dư cuối kỳ = 70 × 20% = 14: Có 347: 14. Bước 3: phần giảm 20 − 14 = 6: Có 821: 6.",
    "n": "Thuế hoãn lại cuối kỳ sai lệch với chênh lệch 70; chi phí thuế năm nay sai 6."
   }
  },
@@ -256,7 +256,7 @@
   "Thuế hoãn lại": {
    "t": "Sau khi loại lãi nội bộ 200 trong nguyên giá và giảm khấu hao 40, giá trị còn lại của TSCĐ trên hợp nhất thấp hơn trên sổ bên mua (cơ sở tính thuế) 200 − 40 = 160.",
    "v": "Giá trị ghi sổ trên hợp nhất nhỏ hơn cơ sở tính thuế, chênh lệch đảo ngược dần khi tài sản khấu hao, nên là chênh lệch tạm thời được khấu trừ; ghi tài sản thuế hoãn lại (VAS 17 đoạn 16, TT202 Điều 28).",
-   "c": "Bước 1: chênh lệch còn lại = 200 − 40 = 160. Bước 2: 160 × 20% = 32. Bước 3: Nợ 243 32, Có 821 32.",
+   "c": "Bước 1: chênh lệch còn lại = 200 − 40 = 160. Bước 2: 160 × 20% = 32. Bước 3: Nợ 243: 32, Có 821: 32.",
    "n": "Thiếu tài sản thuế hoãn lại 32; chi phí thuế hợp nhất cao hơn 32."
   },
   "Loại lãi góp vốn": {
@@ -274,7 +274,7 @@
   "Loại doanh thu và chi phí bảo hành": {
    "t": "Đơn vị A thuê đơn vị B trong tập đoàn bảo hành sản phẩm A đã bán, phí 50. B ghi doanh thu (511) 50, A ghi chi phí bảo hành vào chi phí bán hàng (641) 50.",
    "v": "TT202 Điều 40 khoản 3: thuê một đơn vị trong tập đoàn bảo hành thì doanh thu bên làm và chi phí bên thuê là nội bộ, phải loại trừ. Khoản 4: không ghi thuế hoãn lại cho khoản dự phòng bảo hành.",
-   "c": "Bước 1: Nợ 511 50. Bước 2: Có 641 50 (bảo hành công trình xây dựng cũng Có 641, TT43/2026 sửa TT202 Điều 41). Bước 3: nếu bảo hành xảy ra ở kỳ sau kỳ đã trích dự phòng, chi phí thuộc kết quả năm trước nên Có 421 (TT202 Điều 41). Không ghi thuế hoãn lại.",
+   "c": "Bước 1: Nợ 511: 50. Bước 2: Có 641: 50 (bảo hành công trình xây dựng cũng Có 641, TT43/2026 sửa TT202 Điều 41). Bước 3: nếu bảo hành xảy ra ở kỳ sau kỳ đã trích dự phòng, chi phí thuộc kết quả năm trước nên Có 421 (TT202 Điều 41). Không ghi thuế hoãn lại.",
    "n": "Doanh thu và chi phí bán hàng hợp nhất cùng cao 50."
   }
  },
@@ -282,31 +282,31 @@
   "Tiền gửi của Đại An tại Khải Hoàn": {
    "t": "Đại An gửi 500 tại ngân hàng Khải Hoàn trong tập đoàn. Đại An ghi tiền gửi ngân hàng (112) 500; Khải Hoàn ghi tiền gửi của khách hàng (311) 500.",
    "v": "Với tập đoàn, đây là tiền nằm trong chính nó, không phải khoản phải trả cho khách hàng nào. Số dư giữa các đơn vị trong tập đoàn phải loại trừ (TT202 Điều 32 khoản 1); phần cơ bản bù trừ tiền gửi của Đại An tại Ngọc Ánh theo cùng cách (bút toán E18, WP 24400.T03).",
-   "c": "Bước 1: đối chiếu: Đại An 500, Khải Hoàn 500, khớp. Bước 2: Nợ 311 500. Bước 3: Có 112 500.",
+   "c": "Bước 1: đối chiếu: Đại An 500, Khải Hoàn 500, khớp. Bước 2: Nợ 311: 500. Bước 3: Có 112: 500.",
    "n": "Tiền và nợ phải trả hợp nhất cùng cao 500."
   },
   "Khoản vay nội bộ": {
    "t": "Khải Hoàn cho Bảo Tín vay 300 và Cát Tường vay 80, ghi cho vay (1283); hai bên vay ghi đi vay (341) cùng số. Khách hàng ngoài tập đoàn vay 480.",
    "v": "Khoản vay trong nội bộ tập đoàn phải loại trừ hoàn toàn (TT202 Điều 31 khoản 1, 2). Khoản cho bên ngoài tập đoàn vay không phải nội bộ, giữ nguyên.",
-   "c": "Bước 1: đối chiếu từng khế ước: Bảo Tín 300, Cát Tường 80 khớp hai bên. Bước 2: phần loại = 300 + 80 = 380; khoản 480 cho bên ngoài vay để nguyên. Bước 3: Nợ 341 380, Có 1283 380.",
+   "c": "Bước 1: đối chiếu từng khế ước: Bảo Tín 300, Cát Tường 80 khớp hai bên. Bước 2: phần loại = 300 + 80 = 380; khoản 480 cho bên ngoài vay để nguyên. Bước 3: Nợ 341: 380, Có 1283: 380.",
    "n": "Cho vay và nợ vay hợp nhất cùng cao 380."
   },
   "Lãi cho vay": {
    "t": "Khải Hoàn thu lãi cho vay nội bộ 30, ghi vào doanh thu của ngân hàng (511); Bảo Tín ghi chi phí lãi vay (635) 30.",
    "v": "Thu nhập từ cho vay và chi phí đi vay nội bộ phải loại toàn bộ (TT202 Điều 31 khoản 1). Đối ứng theo dòng mỗi bên đã ghi: thu lãi là doanh thu của ngân hàng nên ghi Nợ 511, giống bút toán E21 của Ngọc Ánh ở phần cơ bản (WP 24400.T03).",
-   "c": "Bước 1: đối chiếu lãi hai bên: 30 = 30. Bước 2: Nợ 511 30. Bước 3: Có 635 30.",
+   "c": "Bước 1: đối chiếu lãi hai bên: 30 = 30. Bước 2: Nợ 511: 30. Bước 3: Có 635: 30.",
    "n": "Doanh thu và chi phí tài chính hợp nhất cùng cao 30."
   },
   "Lãi tiền gửi": {
    "t": "Đại An thu lãi tiền gửi tại Khải Hoàn 25, ghi doanh thu tài chính (515). Khải Hoàn ghi chi phí trả lãi tiền gửi vào giá vốn (632) 25.",
    "v": "Doanh thu, chi phí từ giao dịch nội bộ phải loại (TT202 Điều 32 khoản 3). với ngân hàng chi trả lãi là giá vốn nên ghi Nợ 515 / Có 632, giống bút toán E20 của Ngọc Ánh ở phần cơ bản (WP 24400.T03).",
-   "c": "Bước 1: đối chiếu lãi hai bên: 25 = 25. Bước 2: Nợ 515 25. Bước 3: Có 632 25.",
+   "c": "Bước 1: đối chiếu lãi hai bên: 25 = 25. Bước 2: Nợ 515: 25. Bước 3: Có 632: 25.",
    "n": "Doanh thu tài chính và giá vốn hợp nhất cùng cao 25."
   },
   "Lãi dự thu, dự trả": {
    "t": "Cuối kỳ có lãi vay nội bộ đã tính nhưng chưa trả 12: Khải Hoàn ghi lãi dự thu (138) 12, Bảo Tín ghi chi phí phải trả (335) 12.",
    "v": "Lãi vay chưa thanh toán đang nằm trong phải thu, phải trả thì các khoản mục này cũng phải loại trừ hoàn toàn (TT202 Điều 31 khoản 4).",
-   "c": "Bước 1: đối chiếu số dư lãi hai bên: 12 = 12. Bước 2: Nợ 335 12. Bước 3: Có 138 12.",
+   "c": "Bước 1: đối chiếu số dư lãi hai bên: 12 = 12. Bước 2: Nợ 335: 12. Bước 3: Có 138: 12.",
    "n": "Tài sản và nợ phải trả hợp nhất cùng cao 12."
   }
  },
@@ -320,7 +320,7 @@
   "Thuế hoãn lại": {
    "t": "Sau khi loại lãi nội bộ của nhà thầu Trường Sơn, giá trị công trình trên hợp nhất thấp hơn giá trị trên sổ Đại An (cơ sở tính thuế) 100.",
    "v": "Trường Sơn đã nộp thuế trên lãi 100, nhưng trên hợp nhất lãi này chỉ thực hiện dần qua khấu hao công trình. Đây là chênh lệch tạm thời được khấu trừ, ghi tài sản thuế hoãn lại (VAS 17 đoạn 16, TT202 Điều 28).",
-   "c": "Bước 1: chênh lệch = 100. Bước 2: 100 × 20% = 20. Bước 3: Nợ 243 20, Có 821 20.",
+   "c": "Bước 1: chênh lệch = 100. Bước 2: 100 × 20% = 20. Bước 3: Nợ 243: 20, Có 821: 20.",
    "n": "Thiếu tài sản thuế hoãn lại 20; chi phí thuế cao hơn 20."
   },
   "Đại An cho Bảo Tín thuê tòa nhà": {
@@ -356,7 +356,7 @@
   "Loại cổ tức nội bộ từ năm 2026": {
    "t": "Bảo Tín còn phải trả Đại An cổ tức 50. Năm 2025 theo TT200 khoản này ở 338. Từ 1/1/2026 theo TT99, số dư chuyển sang tài khoản 332 Phải trả cổ tức, lợi nhuận (Phụ lục II).",
    "v": "Bút toán loại công nợ nội bộ (TT202 Điều 32 khoản 1) phải ghi vào đúng tài khoản đang có số dư. Số tiền giữ nguyên 50, chỉ đổi mã.",
-   "c": "Bước 1: xác định số dư: Bảo Tín 332 50; Đại An phải thu khác 138 50. Bước 2: Nợ 332 50. Bước 3: Có 138 50.",
+   "c": "Bước 1: xác định số dư: Bảo Tín 332 50; Đại An phải thu khác 138 50. Bước 2: Nợ 332: 50. Bước 3: Có 138: 50.",
    "n": "Nếu vẫn ghi Nợ 338, tài khoản 338 âm 50 và 332 còn 50 chưa loại: phải thu và phải trả hợp nhất cùng cao 50."
   }
  }
