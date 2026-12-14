@@ -158,7 +158,7 @@
                 {
                     "t": "Báo cáo hợp nhất và kiểm tra",
                     "y": [
-                        "Báo cáo tình hình tài chính, kết quả kinh doanh, lưu chuyển tiền tệ hợp nhất, thuyết minh.",
+                        "Báo cáo tình hình tài chính và báo cáo kết quả hoạt động kinh doanh hợp nhất.",
                         "Kiểm tra: Nợ = Có trên từng bút toán; tài sản = nguồn vốn; công nợ nội bộ còn 0.",
                         "Lợi nhuận chia hai phần: thuộc công ty mẹ và thuộc cổ đông không kiểm soát."
                     ]
