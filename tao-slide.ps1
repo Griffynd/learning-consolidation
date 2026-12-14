@@ -96,6 +96,7 @@ try {
         $t.Columns(1).Width = 840 * 0.45                                  # cot dau la ten, rong hon
         $soCot = @(for ($k = 0; $k -lt $c; $k++) { $k -gt 0 -and -not ($s.bang.dong | Where-Object { [string]$_[$k] -notmatch '^[\d.,()–\s]*$' }) })   # v53b (Ngo Ba Hung)
         for ($k = 2; $k -le $c; $k++) { $t.Columns($k).Width = 840 * 0.55 / ($c - 1) }
+        if ($s.bang.rong) { for ($k = 1; $k -le $c; $k++) { $t.Columns($k).Width = [single](840 * [double]$s.bang.rong[$k - 1]) } }   # v121 (Ngo Ba Hung 2026-12-14): do rong cot rieng cua bang, tong = 1
         for ($r = 1; $r -le $d; $r++) {
           for ($k = 1; $k -le $c; $k++) {
             $cl = $t.Cell($r, $k); $o = $cl.Shape

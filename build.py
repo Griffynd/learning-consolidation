@@ -45,6 +45,7 @@ def slide_bai():
     MCQ = json.loads(re.search(r'^const MCQ = (\{.*\});$', bh, re.M).group(1))
     ten_tk = {a['ma']: a['ten'] for a in json.loads(doc('du-lieu.json'))['tai_khoan']}
     AH = json.loads(doc('anh-huong.json'))  # v53b
+    THEM = json.loads(doc('slide-them.json'))  # v121 (Ngo Ba Hung 2026-12-14): slide vi du rieng tung bai, khoa la ten bai
     ds, nhom = [], 'Phần cơ bản'
     for g, t in re.findall(r"^  \{ (?:g: '([^']*)', )?t: '([^']+)'", bh[bh.index('const LESSONS = ['):], re.M):
         nhom = g or nhom
@@ -62,12 +63,15 @@ def slide_bai():
             for g in AH[t]['bang']:
                 s.append({'t': g['slide'], 'bang': {'cot': g['cot'], 'dong': [[o if j == 0 else so_vn(o) for j, o in enumerate(d)] for d in g['dong']]}})
         #--- Ket thuc sua Ngo Ba Hung 2026-12-03 (v53b) ---*
+        s += THEM.pop(t, [])  # v121
         q = MCQ.get(t, [])
         if q:
             s.append({'t': 'Tự kiểm tra', 'y': ['Câu %d. %s' % (i + 1, c['q']) for i, c in enumerate(q)]})
             s.append({'t': 'Đáp án', 'y': ['Câu %d: %s. %s' % (i + 1, c['o'][c['c']][0], re.sub(r'^Đúng\.\s*', '', c['o'][c['c']][1])) for i, c in enumerate(q)]})
         s.append({'t': 'Căn cứ và học tiếp', 'y': ['Căn cứ: ' + x['c'], 'Học bài %d trên web để làm bài tập với số liệu của tập đoàn mẫu.' % n]})
         ds.append({'id': 'bai-%02d' % n, 'ten': 'Bài %d: %s' % (n, t), 'so': n, 'phu': nhom, 'slide': s})
+    if THEM:
+        raise SystemExit('slide-them.json co ten bai khong ton tai: ' + ', '.join(THEM))  # v121
     return ds
 
 

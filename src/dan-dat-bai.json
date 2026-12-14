@@ -30,6 +30,12 @@
    "v": "Bút toán loại trừ đầu tư được cố định theo vốn tại ngày mua. Phần vốn góp tăng thêm thực chất là lợi nhuận của tập đoàn sau ngày mua, không phải vốn đã mua. Để cột vốn góp vẫn khớp với số loại trừ, phần của Đại An chuyển sang vốn khác (4118) (TT202 Điều 14 khoản 4, Điều 16 khoản 3).",
    "c": "Phần của Đại An = 70% × 1.000 = 700. Ghi Nợ 4111, Có 4118 vốn khác. Phần 30% của NCI đã nằm trong NCI theo từng thành phần vốn, nên không cần bút toán riêng.",
    "n": "Vốn góp hợp nhất còn sót 700 vốn của công ty con, còn lợi nhuận tập đoàn tạo ra sau ngày mua thì không thấy trên báo cáo."
+  },
+  "Loại trừ theo cơ cấu vốn mới": {
+   "t": "Đại An ghi đầu tư 3.100. Tại ngày mua, Kiến An chuyển 300 từ thặng dư sang vốn góp.",
+   "v": "Bút toán loại trừ phải khớp với từng chỉ tiêu vốn đang có trên sổ Kiến An (TT202 Điều 14 khoản 6).",
+   "c": "Loại phần vốn góp: Nợ 4111 số 2.580. Loại phần thặng dư: Nợ 4112 số 120. Ghi LTTM: Nợ 279 số 400. Loại khoản đầu tư: Có 221 số 3.100.",
+   "n": "Nếu dùng cơ cấu cũ thì vốn góp còn thừa 180 và thặng dư bị loại quá 180."
   }
  },
  "Make up và Revert": {
@@ -91,6 +97,12 @@
    "c": "Ghi Nợ 419 (giảm vốn chủ), Có 228 số 100. Nếu mẹ không phải công ty cổ phần thì thuyết minh rõ đây là vốn góp do công ty con nắm.",
    "n": "Tài sản và vốn chủ hợp nhất cùng bị cao lên 100."
   },
+  "Nếu đang ghi là chứng khoán kinh doanh": {
+   "t": "Bảo Tín mua cổ phiếu Đại An 100 để bán lại, ghi là chứng khoán kinh doanh (121).",
+   "v": "Mục đích nắm giữ của Bảo Tín không làm đổi bản chất với tập đoàn: đây vẫn là cổ phiếu của chính tập đoàn (TT202 Điều 17 khoản 3).",
+   "c": "Ghi Nợ 419 (giảm vốn chủ) số 100. Ghi Có 121 số 100 để bỏ khoản chứng khoán kinh doanh.",
+   "n": "Tài sản ngắn hạn và vốn chủ hợp nhất cùng bị cao lên 100."
+  },
   "Tách cổ tức ưu đãi lũy kế chưa trả": {
    "t": "Công ty con có cổ phiếu ưu đãi do cổ đông ngoài nắm, cổ tức lũy kế. Các kỳ trước còn 40 cổ tức ưu đãi chưa trả.",
    "v": "Cổ đông ưu đãi được ưu tiên nhận phần này trước, nên 40 thuộc NCI dù chưa trả. Phải tách ra trước rồi mới chia phần còn lại theo cổ phiếu phổ thông (TT202 Điều 23 khoản 1 điểm b, Điều 24 khoản 1).",
@@ -110,6 +122,24 @@
    "v": "Lãi bán trên hợp nhất phải tính trên phần tài sản thuần đã bán, không theo giá gốc. Phần lãi 300 các năm trước đã được ghi một lần, nay lãi bán trên sổ riêng lại tính lại, nên phải giảm. Phần 40% còn lại phải tính theo vốn chủ: trên hợp nhất có giá trị 600 so với giá gốc 400 (TT202 Điều 10 khoản 12, Điều 48 khoản 3, Điều 50).",
    "c": "Tăng đầu tư liên kết lên theo vốn chủ: Nợ 222 số 200. Giảm lãi bán bị tính trùng: Nợ 515 số 100. Đối ứng phần lãi các năm trước đã có: Có 421 số 300.",
    "n": "Lãi bán trên hợp nhất bị tính trùng; phần còn giữ bị ghi ở giá gốc."
+  },
+  "Loại lãi bán trên BCTC riêng": {
+   "t": "Đại An bán 20% Bạch Dương thu 400. Trên sổ riêng, Đại An ghi giảm 221 số 225 và ghi lãi 175.",
+   "v": "Đại An vẫn kiểm soát Bạch Dương nên với tập đoàn đây là giao dịch với cổ đông không kiểm soát, không có lãi trên KQKD (TT202 Điều 50 khoản 2, Điều 51).",
+   "c": "Loại lãi: Nợ 515 số 175. Khôi phục khoản đầu tư: Nợ 221 số 225. Ghi số tiền cổ đông ngoài đã trả: Có 429 số 400.",
+   "n": "KQKD hợp nhất có lãi 175 không được ghi; khoản đầu tư không đủ 900 để loại trừ với vốn chủ."
+  },
+  "Ghi kết quả bán trên hợp nhất": {
+   "t": "Sau bút toán trước, 429 đang tăng 400, là số tiền cổ đông ngoài trả. Phần tài sản thuần họ nhận thêm chỉ là 300.",
+   "v": "NCI phải bằng phần của cổ đông ngoài trong tài sản thuần. LTTM ứng với phần đã bán cũng phải ghi giảm (TT202 Điều 50 khoản 2, Điều 51 khoản 2).",
+   "c": "Giảm NCI về đúng phần nhận thêm: Nợ 429 số 400 − 300 = 100. Giảm LTTM: Có 279 số 15. Phần còn lại là lãi của giao dịch: Có 421 số 85.",
+   "n": "NCI cao hơn 100; LTTM vẫn gồm phần đã bán; LNCPP thiếu 85."
+  },
+  "Ghi kết quả bán khi lỗ": {
+   "t": "Giá bán chỉ là 290. Sau bút toán loại lãi trên sổ riêng, 429 đang tăng 290, trong khi cổ đông ngoài nhận thêm 300 tài sản thuần.",
+   "v": "Số thu không đủ bù tài sản thuần chuyển đi và LTTM ghi giảm, nên giao dịch lỗ trên hợp nhất dù sổ riêng có lãi (TT202 Điều 51 khoản 2).",
+   "c": "Tăng NCI cho đủ 300: Có 429 số 10. Giảm LTTM: Có 279 số 15. Lỗ ghi thẳng vào vốn chủ: Nợ 421 số 25.",
+   "n": "NCI thiếu 10; LTTM và LNCPP bị cao."
   },
   "Giảm NCI, chênh lệch vào 421": {
    "t": "Đại An mua thêm cổ phần của công ty con từ cổ đông ngoài, trả 180, trong khi phần NCI mua được chỉ là 150. Đại An vẫn kiểm soát như trước.",
@@ -360,6 +390,18 @@
    "v": "Chênh lệch này thuộc vốn chủ của Hoàng Mai, nên chia cho cả mẹ và NCI theo tỷ lệ (TT202 Điều 59 khoản 3).",
    "c": "2.600 × 20% = 520. Ghi Nợ 413, Có 429. Phần còn lại ở 413 thuộc mẹ.",
    "n": "Phần của mẹ trong chênh lệch quy đổi bị cao, NCI thấp."
+  },
+  "Loại số dư cho vay nội bộ bằng ngoại tệ": {
+   "t": "Đại An ghi cho vay 2.500 sau khi đánh giá lại. Hoàng Mai nợ 100 nghìn USD, quy đổi cuối kỳ cũng là 2.500.",
+   "v": "Tập đoàn không nợ chính mình nên số dư phải loại hết. Lãi tỷ giá 100 thì giữ lại, vì Hoàng Mai không có khoản lỗ đối ứng (TT202 Điều 32; VAS 10 đoạn 28).",
+   "c": "Kiểm tra hai số dư bằng nhau: 2.500 = 2.500. Ghi Nợ 341, Có 1283 số 2.500. Không ghi gì vào 515.",
+   "n": "Cho vay và vay hợp nhất cùng cao 2.500. Nếu loại cả lãi tỷ giá thì bút toán không cân."
+  },
+  "Nếu khoản vay là phần đầu tư thuần": {
+   "t": "Khoản cho vay Hoàng Mai chưa định ngày trả. Đại An đã ghi lãi tỷ giá 100 vào 515.",
+   "v": "Khoản này về bản chất làm tăng vốn đầu tư vào Hoàng Mai, nên chênh lệch tỷ giá thuộc vốn chủ cho đến khi thanh lý khoản đầu tư (VAS 10 đoạn 14, 15).",
+   "c": "Lấy lãi tỷ giá ra khỏi KQKD: Nợ 515 số 100. Đưa vào vốn chủ: Có 413 số 100.",
+   "n": "Lợi nhuận hợp nhất cao hơn 100, chênh lệch tỷ giá trong vốn chủ thiếu 100."
   }
  },
  "Chuẩn hóa số liệu": {
@@ -396,6 +438,12 @@
    "v": "Lãi nằm trong kết quả của K. Khi Đại An ghi 20% lãi của K thì đã ghi luôn phần lãi của hàng còn trong kho mình. Nhà đầu tư không được ghi phần lãi này (TT202 Điều 67 khoản 2 điểm b).",
    "c": "400 × 30% × 20% = 24. Ghi Nợ Phần lãi trong công ty liên kết, Có 222 số 24.",
    "n": "Phần lãi trong liên kết và khoản đầu tư cùng cao hơn 24."
+  },
+  "Ghi phần lãi sau khi đã trừ": {
+   "t": "Phú Thịnh báo lãi sau thuế 1.000. Trên sổ riêng, Đại An vẫn để khoản đầu tư theo giá gốc.",
+   "v": "Đại An chỉ hưởng phần lãi còn lại cho cổ đông phổ thông. Cổ tức ưu đãi của cổ đông khác và quỹ khen thưởng, phúc lợi không thuộc phần này (TT202 Điều 66 khoản 1 điểm a).",
+   "c": "Trừ hai khoản: 1.000 − 100 − 150 = 750. Nhân tỷ lệ: 750 × 20% = 150. Ghi Nợ 222, Có Phần lãi trong công ty liên kết số 150.",
+   "n": "Nếu nhân thẳng trên 1.000 thì khoản đầu tư và lợi nhuận hợp nhất cùng cao hơn 50."
   }
  }
 }

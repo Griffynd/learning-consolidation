@@ -204,7 +204,7 @@
                 {
                     "t": "Danh sách bài",
                     "bang": {
-                        "cot": [
+                        "rong": [0.27, 0.13, 0.6], "cot": [
                             "Nhóm",
                             "Bài",
                             "Nội dung"
@@ -212,28 +212,28 @@
                         "dong": [
                             [
                                 "Cơ bản",
-                                "1 – 11",
+                                "1 đến 11",
                                 "Tập đoàn mẫu, cộng ngang, đầu tư và LTTM, tồn kho, công nợ, cổ tức, NCI, liên kết, bảng và báo cáo hợp nhất"
                             ],
                             [
                                 "Nâng cao: đầu tư và vốn",
-                                "12 – 20",
+                                "12 đến 20",
                                 "Phạm vi, tỷ lệ, Make up và Revert, mua nhiều lần, đổi trạng thái, chuyển giao, sáp nhập"
                             ],
                             [
                                 "Nâng cao: giao dịch nội bộ",
-                                "21 – 25",
+                                "21 đến 25",
                                 "Thu chi khác chỉ tiêu, dự phòng, hàng thành TSCĐ, ngân hàng thành viên, công trình"
                             ],
                             [
                                 "Chuyên đề",
-                                "26 – 29",
+                                "26 đến 29",
                                 "Ngoại tệ, chuẩn hóa số liệu, khép sổ, thuyết minh"
                             ],
                             [
                                 "Tổng hợp",
-                                "30 – 33",
-                                "Thay đổi theo TT99, hợp nhất mở rộng, từ cộng ngang đến hợp nhất, bắt lỗi"
+                                "30 đến 33",
+                                "TT99, hợp nhất mở rộng, từ cộng ngang đến hợp nhất, bắt lỗi"
                             ]
                         ]
                     },
