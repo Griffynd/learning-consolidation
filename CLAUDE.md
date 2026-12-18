@@ -12,6 +12,7 @@ Web tĩnh trên GitHub Pages, repo công khai. Trả lời tiếng Việt, user 
 | `src/nguon.js`, `src/nguon-nang-cao.js` | Nội dung nút "Nguồn số liệu". Thêm hoặc đổi số, tiêu đề thẻ trong bài thì sửa theo ở đây (khoá là phần đầu tiêu đề thẻ) |
 | `src/du-lieu.json` | Bộ số giả. Sinh bởi script **ở máy, không có trên repo**: `D:\Antigravity\Tai lieu hoc hop nhat\Data hoc hop nhat\gen_data_hop_nhat_Vx.py` |
 | `D:\Antigravity\Tai lieu hoc hop nhat\` (ngoài repo) | Data sinh số, `Template WPs\`, `learning consolidation\`, `_plans\` (kế hoạch + tóm tắt session của web). Chuyển từ `D:\Claude\PVN - TT99` ngày 2026-12-07: đường dẫn cũ trong `_plans` hiểu là thư mục này |
+| `D:\Claude\PVN - TT99\Thong tu ke toan\` (ngoài repo) | Văn bản gốc TT200 (pdf), TT202 (doc), TT99 + phụ lục (pdf, doc), TT43 (pdf), 26 chuẩn mực VAS (pdf, có lớp chữ). TT99 pdf chỉ 6 trang đầu có chữ, còn lại ảnh scan. Cần trích, đối chiếu điều khoản thì tự mở ở đây, không hỏi user |
 | `src/index.html` | Trang đầu |
 | `hoc-hop-nhat.html`, `index.html` | **File sinh ra**, không sửa tay. Chạy `python build.py` |
 | `*_Vx.html` cũ | Bản cũ, giữ để link cũ không gãy, không sửa |
