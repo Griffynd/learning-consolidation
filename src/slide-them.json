@@ -172,7 +172,7 @@
   {
    "t": "Trích quỹ khen thưởng trước hay sau ngày cuối kỳ",
    "y": [
-    "Khác cổ tức: quỹ chưa trích thì công ty mẹ vẫn phải ước tính vào năm N (TT202 Điều 25)."
+    "Khác cổ tức: quỹ phải trích theo điều lệ mà chưa trích thì công ty mẹ vẫn phải ước tính vào năm N (TT202 Điều 25)."
    ],
    "bang": {
     "cot": [
@@ -181,11 +181,11 @@
     ],
     "dong": [
      [
-      "Đã trích",
+      "Đã trích theo điều lệ",
       "Nợ 429 / Có 421: phần NCI phải chịu"
      ],
      [
-      "Chưa trích, năm sau mới quyết định",
+      "Chưa trích số phải trích theo điều lệ",
       "Ước tính: Nợ 421, Nợ 429 / Có 353"
      ]
     ]
