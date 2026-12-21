@@ -625,7 +625,7 @@ const LY_THUYET = {
       'Loại cổ tức con trả mẹ: Nợ 515 / Có 421',
       'Phần trả cho cổ đông không kiểm soát: Nợ 429 / Có 421',
     ],
-    c: 'VAS 25 đoạn 14; VAS 07 đoạn 06; Thông tư 202/2014/TT-BTC Điều 30 khoản 1, 3 điểm a; Điều 66 khoản 1 điểm d.',
+    c: 'VAS 25 đoạn 14; VAS 07 đoạn 06; VAS 23 đoạn 03, 10, 11; Thông tư 202/2014/TT-BTC Điều 30 khoản 1, 3 điểm a; Điều 66 khoản 1 điểm d; Thông tư 99/2025/TT-BTC Phụ lục II, nguyên tắc kế toán các khoản đầu tư vào đơn vị khác khoản 5, tài khoản 332.',
   },
   'Cổ đông không kiểm soát': {
     y: 'Công ty con được hợp nhất 100% số liệu, rồi phần không thuộc công ty mẹ được tách ra thành lợi ích cổ đông không kiểm soát (NCI).',
@@ -685,7 +685,7 @@ const LY_THUYET = {
       'Tỷ lệ biểu quyết là bước đầu; kết luận cuối cùng theo quyền kiểm soát, phải có hồ sơ như điều lệ, thỏa thuận, quyền bổ nhiệm (TT202 Điều 8 khoản 1, Điều 9 khoản 1).',
       'Đơn vị hạch toán phụ thuộc không phải công ty con: số của nó đã nằm trong báo cáo của đơn vị cấp trên.',
     ],
-    c: 'VAS 25 đoạn 03, 09, 20; Thông tư 202/2014/TT-BTC Điều 9, Điều 10 khoản 1, 2.',
+    c: 'VAS 25 đoạn 03, 09, 20; Thông tư 202/2014/TT-BTC Điều 9, Điều 10 khoản 1, 2, 4, 6; Thông tư 99/2025/TT-BTC Điều 24.',
   },
   'Tính tỷ lệ và phân loại lại': {
     y: 'Mỗi đơn vị chỉ thấy phần mình đầu tư. Trên tập đoàn phải gộp tất cả các bên cùng nắm một công ty rồi mới phân loại lại.',
@@ -756,7 +756,7 @@ const LY_THUYET = {
       'Phần của mẹ tăng nhiều hơn số góp: Nợ 429 / Có 421',
       'Phần của mẹ tăng ít hơn số góp, hoặc giảm: Nợ 421 / Có 429',
     ],
-    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 14 khoản 2, Điều 17, Điều 51, Điều 54.',
+    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 14 khoản 2, Điều 17, Điều 23, Điều 25, Điều 51, Điều 54.',
   },
   'Đổi trạng thái': {
     y: 'Khi tỷ lệ thay đổi làm một đơn vị chuyển loại (công ty con thành liên kết, liên kết thành đầu tư khác…), cách ghi trên hợp nhất đổi từ ngày chuyển.',
@@ -942,6 +942,72 @@ const nhanTN = s => {
 // But toan khung: nhan phan ten but toan truoc dau ":" va chu No/Co
 const nhanBT = s => s.replace(/^([^:]+):/, '<em>$1</em>:').replace(/(^|\s)(Nợ|Có)(?=\s)/g, '$1<em>$2</em>');
 //--- Ket thuc sua Ngo Ba Hung 2026-11-17 (v49) ---*
+// v126 (Ngo Ba Hung 2026-12-21): ghi chu dai co bang trong khung ly thuyet, de ngoai LY_THUYET vi build.py doc LY_THUYET bang ast.literal_eval
+const GHI_CHU_LT = {
+  'Cổ tức nội bộ': () => `<h3>Quyết định chia cổ tức trước hay sau ngày kết thúc kỳ kế toán</h3>
+    <p>Mốc để ghi sổ là ngày phát sinh quyền và nghĩa vụ, không phải ngày trả tiền:</p>
+    <ul>
+      <li><b>Công ty con ghi nợ phải trả (332):</b> từ ngày không còn quyền từ chối chi trả, theo pháp luật chứng khoán, Luật doanh nghiệp và điều lệ (TT99 Phụ lục II, tài khoản 332 mục 1b).</li>
+      <li><b>Công ty mẹ ghi phải thu (138):</b> từ ngày được quyền nhận. Đơn vị đã đăng ký, lưu ký tập trung thì đó là ngày đăng ký cuối cùng (TT99 Phụ lục II, nguyên tắc kế toán các khoản đầu tư vào đơn vị khác, khoản 5).</li>
+    </ul>
+    <p><b>Ví dụ:</b> kỳ kế toán kết thúc ngày 31/12/N. Công ty con chia cổ tức 100 từ lợi nhuận năm N, Đại An nắm 70%, cổ đông ngoài nắm 30%.</p>
+    ${table(['Phát sinh quyền, nghĩa vụ', 'Sổ từng bên', 'BCTC hợp nhất năm N'], [
+      ['Đến 31/12/N, chưa trả tiền', 'Con: Nợ 421 / Có 332: 100. Mẹ: Nợ 138 / Có 515: 70', 'Loại cổ tức: Nợ 515: 70, Nợ 429: 30 / Có 421: 100. Loại công nợ: Nợ 332 / Có 138: 70. Còn lại 332 là 30, phải trả cổ đông ngoài'],
+      ['Đến 31/12/N, đã trả tiền', 'Như trên, 332 và 138 đã hết số dư', 'Chỉ loại cổ tức như trên, không còn công nợ để loại'],
+      ['Sau 31/12/N, trước ngày phát hành BCTC', 'Năm N không bên nào ghi. Con thuyết minh số cổ tức đã công bố', 'Không có bút toán. 421 và NCI cuối năm N chưa trừ cổ tức này. Bút toán lập trong năm N+1'],
+      ['Sau ngày phát hành BCTC', 'Ghi vào năm N+1', 'Không ảnh hưởng năm N']])}
+    <p>Căn cứ: VAS 23 đoạn 03, 10, 11; TT202 Điều 30 khoản 1, khoản 3 điểm a.</p>
+    <ul>
+      <li><b>Quyết định trước 31/12 nhưng ngày đăng ký cuối cùng sau 31/12:</b> tại 31/12 mẹ chưa có quyền nhận nên chưa ghi 138 và 515.</li>
+      <li><b>Mẹ ghi sớm cổ tức công bố sau 31/12 vào năm N:</b> sai kỳ. Sửa trên số của mẹ trước khi hợp nhất: Nợ 515 / Có 138.</li>
+      <li><b>332 của con khác 138 của mẹ:</b> đối chiếu ngày hai bên ghi nhận rồi mới loại trừ.</li>
+      <li><b>Cổ tức cho giai đoạn trước ngày đầu tư:</b> mẹ ghi giảm khoản đầu tư (221), không ghi 515 (cùng khoản 5 nêu trên).</li>
+      <li><b>Trích quỹ khen thưởng, phúc lợi:</b> làm khác cổ tức, xem Lý thuyết cơ bản của bài Vốn công ty con biến động.</li>
+    </ul>`,
+  'Vốn công ty con biến động': () => `<h3>Trích quỹ khen thưởng, phúc lợi trước hay sau ngày kết thúc kỳ kế toán</h3>
+    ${table(['Tại 31/12/N, trên BCTC của công ty con', 'BCTC hợp nhất năm N', 'Căn cứ TT202'], [
+      ['Đã trích, kể cả tạm trích trong năm', 'Không trích thêm. Chỉ chuyển phần NCI phải chịu: Nợ 429 / Có 421', 'Điều 25 khoản 2, TT43/2026 sửa'],
+      ['Chưa trích, sang năm N+1 mới quyết định', 'Công ty mẹ vẫn phải ước tính số trích của năm N theo điều lệ: Nợ 421 phần của mẹ, Nợ 429 phần của NCI / Có 353', 'Điều 23 khoản 2; Điều 25 khoản 1']])}
+    <ul>
+      <li><b>Khác với cổ tức:</b> cổ tức công bố sau 31/12/N thì không ghi vào năm N (VAS 23 đoạn 10). Quỹ khen thưởng, phúc lợi chưa trích thì vẫn phải ước tính vào năm N.</li>
+      <li><b>Năm N+1, khi công ty con đã trích trên sổ:</b> làm theo dòng thứ nhất, không lập lại bút toán ước tính, nếu không quỹ bị ghi hai lần.</li>
+      <li><b>Quỹ đầu tư phát triển (414):</b> không thuộc quy định ước tính này. Trích quỹ chỉ chuyển từ 421 sang 414, tổng vốn chủ của công ty con không đổi.</li>
+    </ul>
+    <p>Bút toán có số ở phần Quỹ khen thưởng, phúc lợi của bài.</p>`,
+  'Phạm vi và tỷ lệ': () => `<h3>Khi không còn hoạt động liên tục: lập báo cáo thế nào</h3>
+    <p><b>Khi nào bị coi là không hoạt động liên tục:</b> trong 12 tháng kể từ ngày kết thúc kỳ kế toán, doanh nghiệp dự kiến giải thể, phá sản, ngừng sản xuất kinh doanh hoặc thu hẹp đáng kể quy mô (TT99 Điều 24 khoản 1).</p>
+    <p><b>Vẫn coi là hoạt động liên tục:</b> chuyển đổi loại hình; chia, tách, hợp nhất, sáp nhập; công ty con chuyển thành chi nhánh hoặc ngược lại (khoản 2).</p>
+    <p>Xét riêng từng doanh nghiệp, nên có hai trường hợp:</p>
+    ${table(['Báo cáo', 'Chỉ công ty con không hoạt động liên tục', 'Công ty mẹ không hoạt động liên tục'], [
+      ['BCTC của công ty con', 'Lập theo mẫu DNKLT, tự đánh giá lại tài sản và nợ', 'Con nào còn hoạt động liên tục thì vẫn lập theo mẫu thường'],
+      ['BCTC riêng của công ty mẹ', 'Vẫn theo mẫu thường. Xét dự phòng cho khoản đầu tư vào con', 'Lập theo mẫu DNKLT, đánh giá lại tài sản và nợ'],
+      ['BCTC hợp nhất: có phải lập không', 'Có. Còn kiểm soát thì vẫn hợp nhất công ty con đó; dự kiến giải thể, phá sản trong 12 tháng không làm quyền kiểm soát thành tạm thời (TT202 Điều 10 khoản 1 điểm a)', 'Có. Không hoạt động liên tục không phải lý do miễn lập (TT202 Điều 5; TT99 Điều 24 khoản 3)'],
+      ['BCTC hợp nhất: cơ sở lập', 'Hoạt động liên tục, vì công ty mẹ vẫn đáp ứng giả định này', 'Không hoạt động liên tục, theo nguyên tắc như một doanh nghiệp độc lập (TT202 Điều 10 khoản 3)'],
+      ['LTTM', 'Chỉ xét tổn thất LTTM của con đó', 'Ghi hết LTTM chưa phân bổ của mọi công ty con vào 642 (TT99 Điều 24 khoản 8)'],
+      ['Thuyết minh hợp nhất', 'Chính sách của con khác chính sách tập đoàn mà không đưa về được thì nêu rõ khoản mục nào (TT202 Điều 10 khoản 4 điểm b)', 'Trình bày theo mục V, chính sách khi không hoạt động liên tục (TT43/2026 Phụ lục I, mẫu B 09)']])}
+    <ul>
+      <li><b>Khi nào dừng hợp nhất công ty con:</b> từ ngày thực sự mất kiểm soát (TT202 Điều 10 khoản 6), ví dụ khi tòa án hoặc quản tài viên đã điều hành công ty con. Chỉ dự kiến giải thể thì chưa dừng.</li>
+      <li><b>Trước khi cộng số của công ty con:</b> mẫu DNKLT gộp ngắn hạn với dài hạn, không có dòng dự phòng, nguyên giá, hao mòn. Hợp nhất cộng từng chỉ tiêu, nên phải lấy số chi tiết của con để đưa về mẫu của tập đoàn (TT202 Điều 10 khoản 4, 11).</li>
+      <li><b>Cả mẹ và con cùng không hoạt động liên tục:</b> mỗi bên lập báo cáo của mình theo mẫu DNKLT, BCTC hợp nhất làm theo cột công ty mẹ.</li>
+    </ul>
+    <h3>Doanh nghiệp không hoạt động liên tục phải làm gì với báo cáo của mình</h3>
+    ${table(['Việc', 'Cách làm', 'TT99 Điều 24'], [
+      ['Bộ báo cáo', 'Vẫn lập đủ. B 01 và B 09-DNKLT có mẫu riêng; B 02 và B 03-DNKLT theo mẫu chung', 'Khoản 3'],
+      ['Ngắn hạn, dài hạn', 'Chuyển tài sản và nợ dài hạn thành ngắn hạn', 'Khoản 4'],
+      ['Hàng tồn kho', 'Số thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được', 'Khoản 6 điểm a'],
+      ['TSCĐ, bất động sản đầu tư', 'Số thấp hơn giữa giá trị còn lại và giá trị có thể thu hồi', 'Khoản 6 điểm a'],
+      ['Chứng khoán kinh doanh', 'Giá trị hợp lý', 'Khoản 6 điểm a'],
+      ['Phải thu, đầu tư vào con, liên kết, đơn vị khác', 'Số thấp hơn giữa giá trị ghi sổ và giá trị có thể thu hồi', 'Khoản 6 điểm a'],
+      ['Nợ phải trả', 'Theo số đã thỏa thuận bằng văn bản. Không có thỏa thuận thì so giá trị ghi sổ với số phải trả theo cách thanh toán, lấy số cao hơn', 'Khoản 6 điểm b'],
+      ['Không phải đánh giá lại', 'Khoản mục được bên thứ ba cam kết, bảo lãnh thu hồi hoặc thanh toán theo giá trị sổ sách', 'Khoản 5'],
+      ['Dự phòng, hao mòn', 'Ghi giảm thẳng vào giá trị ghi sổ, không dùng 229 và 214', 'Khoản 7'],
+      ['Chênh lệch đánh giá lại, tỷ giá còn treo ở vốn chủ', 'Kết chuyển hết vào kết quả kinh doanh', 'Khoản 8'],
+      ['Chi phí chờ phân bổ', 'Ghi hết phần còn lại vào chi phí', 'Khoản 8'],
+      ['Số so sánh', 'Phân loại lại số kỳ trước, không làm được thì thuyết minh lý do', 'Khoản 9'],
+      ['Thuyết minh', 'Khả năng thu hồi tài sản, trả nợ, trả vốn cho chủ sở hữu và thời gian thanh toán', 'Khoản 9']])}
+    <p><b>Chỉ có nghi ngờ lớn, chưa kết luận là không hoạt động liên tục:</b> vẫn lập theo mẫu thường, nhưng phải thuyết minh yếu tố không chắc chắn (TT99 Điều 24 khoản 1; VAS 21 đoạn 15).</p>
+    <p>Cách tính LTTM có số ở bài Đầu tư và LTTM.</p>`,
+};
 function lyThuyet() {
   const x = LY_THUYET[LESSONS[lesson].t];
   if (!x) return '';
@@ -949,6 +1015,7 @@ function lyThuyet() {
     <p class="lt-y">${x.y}</p>
     <h3>Nguyên tắc</h3><ul>${x.n.map(s => `<li>${nhanTN(s)}</li>`).join('')}</ul>
     ${x.b ? `<h3>Bút toán khung</h3><ul class="lt-bt">${x.b.map(s => `<li>${nhanBT(s)}</li>`).join('')}</ul>` : ''}
+    ${GHI_CHU_LT[LESSONS[lesson].t] ? GHI_CHU_LT[LESSONS[lesson].t]() : ''}
     <p class="lt-c">Căn cứ: ${x.c}</p></details>`;
 }
 //--- Ket thuc sua Ngo Ba Hung 2026-11-16 (v46) ---*
@@ -1825,7 +1892,7 @@ const LESSONS = [
         ])}`; })()}</div>
         ${ngayMuaCard()}
         ${entriesCard(['E00', 'E01', 'E02', 'E03', 'E04a', 'E04'])}
-        ${boxVD('Khi không còn hoạt động liên tục', /* v114 (Ngo Ba Hung 2026-12-14): tach 2 truong hop, can cu TT99 va TT202 */ '<p>LTTM theo dõi riêng từng công ty con, nên phải xem ai không còn hoạt động liên tục.</p>' + table(['', 'Công ty mẹ không hoạt động liên tục', 'Chỉ công ty con A không hoạt động liên tục'], [['Căn cứ', 'TT99 Điều 24 khoản 8', 'TT202 Điều 10 khoản 9 điểm a (đánh giá tổn thất LTTM)'], ['LTTM nào', 'Tất cả công ty con', 'Riêng A; công ty con khác phân bổ bình thường'], ['Ghi vào 642', 'Toàn bộ phần chưa phân bổ', 'Số tổn thất, nếu lớn hơn mức phân bổ năm; tổn thất hết thì ghi hết phần còn lại'], ['Thuyết minh', 'Chính sách kế toán khi không hoạt động liên tục (TT43/2026 Phụ lục I, mục V)', 'Lý do LTTM bị tổn thất (TT43/2026 Phụ lục I, mục 15)']]) + '<br>' + bt('Ghi hết LTTM còn lại', 'Công ty con A sắp giải thể, LTTM tổn thất hết. LTTM gốc 1.000, đã phân bổ 600.', [['Nợ 642 – Chi phí quản lý', 400, 0], ['Có 279 – LTTM', 0, 400]]) + buocTinh([['Lấy LTTM gốc trừ phần đã phân bổ', '', '1.000 − 600 = <b>400</b>'], ['Ghi một lần vào chi phí quản lý năm đó', 'Số 400 đã gồm mức phân bổ 100 của năm, không cộng thêm.', 'Nợ 642: 400, Có 279: 400']]) + '<ul><li>Sổ riêng của A không có LTTM này.</li><li>Mẹ còn kiểm soát thì vẫn hợp nhất A.</li></ul>' + /* v114 (Ngo Ba Hung 2026-12-14): ton that mot phan */ '<h4>Khi LTTM chỉ tổn thất một phần</h4><p>Ví dụ: LTTM gốc 1.000, phân bổ 10 năm, đầu năm 7 còn 400. Tổn thất năm 7 là 250.</p>' + buocTinh([['Lấy mức phân bổ năm', '', '1.000 / 10 = 100'], ['Chọn số lớn hơn', 'So tổn thất với mức phân bổ, không cộng hai số (TT202 Điều 20 khoản 1). So riêng từng công ty con, không so số tổng.', '250 lớn hơn 100, ghi 642 số <b>250</b>'], ['Tính LTTM còn lại', '', '400 − 250 = <b>150</b>']]) + '<p>Các mức tổn thất khác:</p>' + table(['Tổn thất năm 7', 'Mức phân bổ năm', 'Ghi vào 642', 'LTTM còn lại'], [[0, 100, 100, 300], [60, 100, 100, 300], [250, 100, 250, 150], [400, 100, 400, 0]]) + '<h4>Lưu ý</h4><ul><li><b>Xem lại thời gian phân bổ cuối mỗi năm</b> (VAS 11 đoạn 54). Tổng thời gian không quá 10 năm (TT202 Điều 20 khoản 1).</li></ul>')}
+        ${boxVD('Khi không còn hoạt động liên tục', /* v114 (Ngo Ba Hung 2026-12-14): tach 2 truong hop, can cu TT99 va TT202 */ '<p>LTTM theo dõi riêng từng công ty con, nên phải xem ai không còn hoạt động liên tục.</p>' + table(['', 'Công ty mẹ không hoạt động liên tục', 'Chỉ công ty con A không hoạt động liên tục'], [['Căn cứ', 'TT99 Điều 24 khoản 8', 'TT202 Điều 10 khoản 9 điểm a (đánh giá tổn thất LTTM)'], ['LTTM nào', 'Tất cả công ty con', 'Riêng A; công ty con khác phân bổ bình thường'], ['Ghi vào 642', 'Toàn bộ phần chưa phân bổ', 'Số tổn thất, nếu lớn hơn mức phân bổ năm; tổn thất hết thì ghi hết phần còn lại'], ['Thuyết minh', 'Xem bài Phạm vi và tỷ lệ', 'Lý do LTTM bị tổn thất (TT43/2026 Phụ lục I, mục 15)']]) + '<p>Phần này chỉ nói về LTTM. Mẹ và con lập báo cáo thế nào: xem phần Lý thuyết cơ bản của bài Phạm vi và tỷ lệ.</p>' + '<br>' + bt('Ghi hết LTTM còn lại', 'Công ty con A sắp giải thể, LTTM tổn thất hết. LTTM gốc 1.000, đã phân bổ 600.', [['Nợ 642 – Chi phí quản lý', 400, 0], ['Có 279 – LTTM', 0, 400]]) + buocTinh([['Lấy LTTM gốc trừ phần đã phân bổ', '', '1.000 − 600 = <b>400</b>'], ['Ghi một lần vào chi phí quản lý năm đó', 'Số 400 đã gồm mức phân bổ 100 của năm, không cộng thêm.', 'Nợ 642: 400, Có 279: 400']]) + '<ul><li>Sổ riêng của A không có LTTM này.</li></ul>' + /* v114 (Ngo Ba Hung 2026-12-14): ton that mot phan */ '<h4>Khi LTTM chỉ tổn thất một phần</h4><p>Ví dụ: LTTM gốc 1.000, phân bổ 10 năm, đầu năm 7 còn 400. Tổn thất năm 7 là 250.</p>' + buocTinh([['Lấy mức phân bổ năm', '', '1.000 / 10 = 100'], ['Chọn số lớn hơn', 'So tổn thất với mức phân bổ, không cộng hai số (TT202 Điều 20 khoản 1). So riêng từng công ty con, không so số tổng.', '250 lớn hơn 100, ghi 642 số <b>250</b>'], ['Tính LTTM còn lại', '', '400 − 250 = <b>150</b>']]) + '<p>Các mức tổn thất khác:</p>' + table(['Tổn thất năm 7', 'Mức phân bổ năm', 'Ghi vào 642', 'LTTM còn lại'], [[0, 100, 100, 300], [60, 100, 100, 300], [250, 100, 250, 150], [400, 100, 400, 0]]) + '<h4>Lưu ý</h4><ul><li><b>Xem lại thời gian phân bổ cuối mỗi năm</b> (VAS 11 đoạn 54). Tổng thời gian không quá 10 năm (TT202 Điều 20 khoản 1).</li></ul>')}
         ${ve421({ tk: '642', ten: 'Chi phí quản lý doanh nghiệp', nay: ['E04'], truoc: ['E04a'] })}
         ${quiz('a-gc', 'LTTM gốc 1.000, đã phân bổ 300, tập đoàn không còn hoạt động liên tục. Phải tính ngay vào chi phí bao nhiêu?', 700, `
 Bước 1. Xác định quy định: khi không còn hoạt động liên tục, công ty mẹ dừng ghi nhận LTTM. Phần chưa phân bổ tính ngay vào chi phí quản lý doanh nghiệp.
@@ -1887,7 +1954,7 @@ Căn cứ: TT202 Điều 31 khoản 1, 2.`)}
         <div class="flow"><strong>Bài này không làm thay đổi BS, PL final.</strong> Bút toán loại trừ công nợ nội bộ của bộ số (E09, E09a) đã ghi ở bài Công nợ và vay nội bộ. Bài này dùng số ví dụ riêng trên bốn đơn vị để luyện đối chiếu, không cộng vào bảng hợp nhất.</div>
         <h4>Cách đọc ma trận</h4><ul><li><strong>Dòng</strong> là bên phải thu, <strong>cột</strong> là bên phải trả.</li><li>Mỗi ô = phải thu − phải trả.</li><li>Số dương: phải thu lớn hơn. Số trong ngoặc: phải trả lớn hơn. Khớp: bằng nhau.</li></ul>
         <h4>Cách làm với từng ô lệch</h4><ol class="ds-buoc"><li><b>Bắt buộc:</b> tìm ra nguyên nhân và chứng từ của mọi ô lệch, kể cả ô dưới ngưỡng.</li><li>Ghi bút toán theo đúng nguyên nhân, hoặc để lại và giải thích nếu dưới ngưỡng. Ngưỡng giả định: từng khoản ${IC_MUC}, tổng các khoản để lại ${IC_TONG}. Xem khung Giả định ngưỡng bên dưới.</li><li>Loại trừ phần đã khớp.</li></ol>
-        <h4>Lập ma trận riêng cho từng cặp tài khoản</h4><ul><li><strong>131/331:</strong> mua bán hàng, dịch vụ.</li><li><strong>138/338:</strong> chi hộ, phí, khoản khác.</li></ul><p>Phải thu ở tài khoản này chỉ được loại với phải trả ở tài khoản tương ứng. Không dùng 136/336, vì hai tài khoản này chỉ dành cho đơn vị cấp trên và đơn vị hạch toán phụ thuộc trong cùng một pháp nhân (TT99 Phụ lục II: Tài khoản 136 mục 1a; Tài khoản 336 mục 1b).</p><div class="years" role="group" aria-label="Cặp tài khoản">${['', '131', '138'].map(k => `<button type="button" data-ictk="${k}" aria-pressed="${k === icTk}">${k ? k + '/' + (+k + 200) : 'Tất cả'}</button>`).join('')}</div>${UNIT('triệu VND')}<div class="scroll"><table class="matrix"><thead><tr>${head.map((h, i) => `<th class="${i ? '' : 'l'}">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+        <h4>Lập ma trận riêng cho từng cặp tài khoản</h4><ul><li><strong>131/331:</strong> mua bán hàng, dịch vụ.</li><li><strong>138/338:</strong> chi hộ, phí, khoản khác.</li></ul><p>Phải thu ở tài khoản này chỉ được loại với phải trả ở tài khoản tương ứng. Không dùng 136/336, lý do ở bài Công nợ và vay nội bộ.</p><div class="years" role="group" aria-label="Cặp tài khoản">${['', '131', '138'].map(k => `<button type="button" data-ictk="${k}" aria-pressed="${k === icTk}">${k ? k + '/' + (+k + 200) : 'Tất cả'}</button>`).join('')}</div>${UNIT('triệu VND')}<div class="scroll"><table class="matrix"><thead><tr>${head.map((h, i) => `<th class="${i ? '' : 'l'}">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
         <p style="margin-top:10px">Bấm vào một ô để xem nguyên nhân và bút toán.</p></div>
         <div class="card" id="ic-detail">${icDetail()}</div>
         <div class="card"><h3>Đừng chỉ nhìn tổng</h3>${buocTinh([
@@ -2166,7 +2233,7 @@ const ADV = [
         ['Tính NCI', 'Phần còn lại thuộc cổ đông ngoài.', '100% − 46% = <b>54%</b>'],
       ])}
       ${table(['Đại An tại Liên Minh', 'Công thức', 'Kết quả'], [['Biểu quyết', '25% + 30%', '55%'], ['Lợi ích', '25% + 70% × 30%', '46%']])}</div>
-      ${box('Đơn vị trực thuộc không phải công ty con', table(['', 'Đơn vị trực thuộc', 'Công ty con'], [['Tư cách', 'Đơn vị phụ thuộc của doanh nghiệp', 'Pháp nhân riêng'], ['Cách gộp', 'Tổng hợp vào BCTC của chính doanh nghiệp', 'Hợp nhất vào BCTC hợp nhất'], ['Loại trừ', 'Số dư nội bộ, doanh thu, chi phí, lãi lỗ chưa thực hiện', 'Như trên, thêm đầu tư và NCI'], ['BCTC riêng', 'Không bắt buộc, trừ khi luật khác yêu cầu', 'Bắt buộc']]) + '<h4>Điều cần nhớ</h4><ul><li><b>Số đưa vào hợp nhất:</b> gói số của Đại An phải là số đã tổng hợp và loại trừ chi nhánh.</li><li><b>Chuyển đổi loại hình:</b> công ty con chuyển thành chi nhánh hoặc ngược lại vẫn được coi là hoạt động liên tục.</li><li><b>Hạn nộp:</b> BCTC năm nộp chậm nhất 90 ngày. Công ty mẹ tự quy định hạn công ty con gửi số để hợp nhất.</li><li><b>Kỹ thuật loại trừ:</b> khi tổng hợp tương tự kỹ thuật hợp nhất (TT99 Phụ lục IV).</li></ul><p>Căn cứ: TT99 Điều 7, 16, 20, 24, 25.</p>')}
+      ${box('Đơn vị trực thuộc không phải công ty con', table(['', 'Đơn vị trực thuộc', 'Công ty con'], [['Tư cách', 'Đơn vị phụ thuộc của doanh nghiệp', 'Pháp nhân riêng'], ['Cách gộp', 'Tổng hợp vào BCTC của chính doanh nghiệp', 'Hợp nhất vào BCTC hợp nhất'], ['Loại trừ', 'Số dư nội bộ, doanh thu, chi phí, lãi lỗ chưa thực hiện', 'Như trên, thêm đầu tư và NCI'], ['BCTC riêng', 'Không bắt buộc, trừ khi luật khác yêu cầu', 'Bắt buộc']]) + '<h4>Điều cần nhớ</h4><ul><li><b>Số đưa vào hợp nhất:</b> gói số của Đại An phải là số đã tổng hợp và loại trừ chi nhánh.</li><li><b>Hạn nộp:</b> BCTC năm nộp chậm nhất 90 ngày. Công ty mẹ tự quy định hạn công ty con gửi số để hợp nhất.</li><li><b>Kỹ thuật loại trừ:</b> khi tổng hợp tương tự kỹ thuật hợp nhất (TT99 Phụ lục IV).</li></ul><p>Căn cứ: TT99 Điều 7, 16, 20, 25.</p>')}
       ${quiz('a-br', 'Trụ sở chính chuyển hàng cho chi nhánh có ghi doanh thu nội bộ, biên lãi 20%. Chi nhánh còn 100 hàng cuối kỳ. Lãi chưa thực hiện phải loại khi tổng hợp là bao nhiêu?', 20, `
 Bước 1. Xác định cách gộp: chi nhánh là đơn vị phụ thuộc, không phải công ty con, nên tổng hợp vào BCTC của chính doanh nghiệp trước khi hợp nhất.
 Bước 2. Tìm phần lãi trong hàng chi nhánh còn giữ: 100 × 20% = 20.
@@ -2174,11 +2241,11 @@ Bước 3. Lãi này chưa bán ra ngoài nên phải loại 20 khi tổng hợp
 Căn cứ: TT99 Phụ lục IV (kỹ thuật loại trừ khi tổng hợp tương tự kỹ thuật hợp nhất).`)}
       ${box('Tỷ lệ biểu quyết là bước đầu; kết luận theo quyền kiểm soát (TT202 Điều 8, Điều 9 khoản 1, Điều 10 khoản 1, 2)', table(['Tình huống', 'Biểu quyết', 'Kết luận'], [
         ['Có quyền bổ nhiệm đa số thành viên HĐQT và quyết định chính sách hoạt động', '45%', 'Công ty con'],
-        ['Có đề án thoái vốn, chứng minh được tập đoàn không điều hành chính sách', '58%', 'Đầu tư khác'], ['Mua để bán lại trong 12 tháng, xác định ngay tại ngày mua', '70%', 'Không hợp nhất, đầu tư ngắn hạn'], ['Đã phân loại là con, nay dự kiến thoái vốn trong 12 tháng', '70%', 'Vẫn hợp nhất'],
+        ['Có đề án thoái vốn, chứng minh được tập đoàn không điều hành chính sách', '58%', 'Đầu tư khác'], ['Mua để bán lại trong 12 tháng, xác định ngay tại ngày mua', '70%', 'Không hợp nhất, đầu tư ngắn hạn'], ['Đã phân loại là con, nay dự kiến thoái vốn trong 12 tháng (TT202 Điều 10 khoản 1 điểm a)', '70%', 'Vẫn hợp nhất'],
         ['Đơn vị đã có quyết định mở thủ tục phá sản, hoạt động do tòa án, quản tài viên điều hành (TT99 Phụ lục II, tài khoản 221 mục 1)', '80%', 'Có thể không còn kiểm soát: đánh giá thực tế. Mất kiểm soát thì dừng hợp nhất từ ngày đó'],
         ['Hoạt động bị hạn chế trên 12 tháng, ảnh hưởng đáng kể đến khả năng chuyển vốn cho công ty mẹ (TT202 Điều 10 khoản 1 điểm b)', '80%', 'Không hợp nhất'],
-        ['Góp vốn theo hợp đồng liên doanh, đơn vị thuyết minh là liên kết', '29%', 'Liên doanh']]) + bqTiemNang() + '<h4>Điều cần nhớ</h4><ul><li><b>Phải có hồ sơ:</b> mỗi kết luận khác với con số phải có điều lệ, biên bản, phỏng vấn.</li><li><b>Tài liệu mâu thuẫn:</b> khi các tài liệu nói khác nhau về số thành viên HĐQT thì làm rõ trước khi kết luận.</li><li><b>Ý định thoái vốn:</b> riêng điều này chưa đủ để dừng hợp nhất (TT202 Điều 10 khoản 1 điểm a).</li><li><b>Khác ngành:</b> công ty con kinh doanh khác ngành vẫn phải hợp nhất (TT202 Điều 10 khoản 2 điểm a).</li></ul>')}
-      ${box('Ai phải lập, nộp khi nào', table(['Việc', 'TT202'], [['Công ty mẹ niêm yết, đại chúng quy mô lớn, thuộc sở hữu Nhà nước', 'Lập năm và bán niên dạng đầy đủ, quý dạng tóm lược trở lên'], ['Công ty mẹ khác', 'Lập năm; khuyến khích lập giữa niên độ'], ['Miễn lập', 'Phải thỏa tất cả điều kiện TT202 Điều 5, trong đó có công ty sở hữu nó đã lập hợp nhất công bố ra công chúng'], ['Hạn BCTC hợp nhất năm', 'Nộp chậm nhất 90 ngày; công khai theo Luật Kế toán hoặc pháp luật chuyên ngành như chứng khoán, tín dụng, bảo hiểm (TT202 Điều 6 khoản 1, TT43/2026 sửa)'], ['Hạn giữa niên độ', 'Theo pháp luật liên quan, ví dụ chứng khoán; không còn mức chung 45 ngày (TT202 Điều 6 khoản 2, TT43/2026 sửa)'], ['Kỳ của công ty con khác kỳ của mẹ', 'Lập thêm báo cáo cùng kỳ; nếu không được thì lệch không quá 3 tháng và điều chỉnh giao dịch quan trọng trong khoảng lệch (TT202 Điều 10 khoản 5)']]) + '<h4>Điều kiện miễn lập: hai nguồn khác nhau</h4><ul><li><b>VAS 25 đoạn 05 và 07:</b> chỉ yêu cầu bị sở hữu trên 90% và được cổ đông thiểu số chấp thuận.</li><li><b>TT202 Điều 5:</b> đặt thêm nhiều điều kiện. Bài dùng danh sách này.</li></ul>')}
+        ['Góp vốn theo hợp đồng liên doanh, đơn vị thuyết minh là liên kết', '29%', 'Liên doanh']]) + bqTiemNang() + '<h4>Điều cần nhớ</h4><ul><li><b>Phải có hồ sơ:</b> mỗi kết luận khác với con số phải có điều lệ, biên bản, phỏng vấn.</li><li><b>Tài liệu mâu thuẫn:</b> khi các tài liệu nói khác nhau về số thành viên HĐQT thì làm rõ trước khi kết luận.</li><li><b>Khác ngành:</b> công ty con kinh doanh khác ngành vẫn phải hợp nhất (TT202 Điều 10 khoản 2 điểm a).</li></ul>')}
+      ${box('Ai phải lập, nộp khi nào', table(['Việc', 'TT202'], [['Công ty mẹ niêm yết, đại chúng quy mô lớn, thuộc sở hữu Nhà nước', 'Lập năm và bán niên dạng đầy đủ, quý dạng tóm lược trở lên'], ['Công ty mẹ khác', 'Lập năm; khuyến khích lập giữa niên độ'], ['Miễn lập', 'Phải thỏa tất cả điều kiện TT202 Điều 5, trong đó có công ty sở hữu nó đã lập hợp nhất công bố ra công chúng'], ['Hạn BCTC hợp nhất năm', 'Nộp chậm nhất 90 ngày; công khai theo Luật Kế toán hoặc pháp luật chuyên ngành như chứng khoán, tín dụng, bảo hiểm (TT202 Điều 6 khoản 1, TT43/2026 sửa)'], ['Hạn giữa niên độ', 'Theo pháp luật liên quan, ví dụ chứng khoán; không còn mức chung 45 ngày (TT202 Điều 6 khoản 2, TT43/2026 sửa)'], ['Kỳ của công ty con khác kỳ của mẹ', 'Lập thêm báo cáo cùng kỳ (TT202 Điều 10 khoản 5). Cách làm ở bài Chuẩn hóa số liệu']]) + '<h4>Điều kiện miễn lập: hai nguồn khác nhau</h4><ul><li><b>VAS 25 đoạn 05 và 07:</b> chỉ yêu cầu bị sở hữu trên 90% và được cổ đông thiểu số chấp thuận.</li><li><b>TT202 Điều 5:</b> đặt thêm nhiều điều kiện. Bài dùng danh sách này.</li></ul>')}
       ${box('Cổ phiếu quỹ và vốn chưa góp đủ', '<h4>Vốn chưa góp đủ</h4><p>Tỷ lệ theo giấy đăng ký kinh doanh có thể khác tỷ lệ tính trên vốn thực góp. Khi đó quyền biểu quyết xác định theo điều lệ hoặc thỏa thuận giữa các bên (TT202 Điều 8 khoản 1 điểm a).</p><h4>Cổ phiếu quỹ</h4>' + buocTinh([['Bỏ cổ phiếu quỹ khỏi mẫu số', 'Cổ phiếu quỹ không có quyền biểu quyết.', '1.000 − 100 = 900'], ['Chia số Đại An nắm cho số đang lưu hành', '', '450 / 900 = <b>50%</b>'], ['Lỗi hay gặp', 'Chia cho cả 1.000 cổ phiếu.', '450 / 1.000 = 45%, sai']]) + table(['Công ty có 1.000 cổ phiếu', 'Số lượng'], [['Cổ phiếu quỹ', 100], ['Cổ phiếu đang lưu hành', 900], ['Đại An nắm giữ', 450], ['Tỷ lệ của Đại An: 450 / 900 (không phải 450 / 1.000 = 45%)', '50%']]))}
       ${box('Bút toán phân loại lại', bt('Đơn vị khác trong tập đoàn cũng góp vốn vào Liên Minh', 'Cát Tường đang ghi 228 số 90. Đại An có 70% Cát Tường nên 70% × 90 = 63 là giá phí gián tiếp của Đại An, ghi vào 221. Còn 30% × 90 = 27 là của cổ đông ngoài Cát Tường, ghi giảm NCI (TT202 Điều 42 khoản 2, Điều 45 khoản 3).', [['Nợ 221 – Đầu tư công ty con', 63, 0], ['Nợ 429 – Lợi ích cổ đông không kiểm soát', 27, 0], ['Có 228 – Đầu tư khác', 0, 90]]))}
       ${quiz('a-vote', 'Theo bảng cổ phiếu quỹ trên, tỷ lệ biểu quyết của Đại An là bao nhiêu phần trăm?', 50, `
@@ -2246,7 +2313,7 @@ Căn cứ: TT202 Điều 16.`)}` },
         '<h4>Nếu đơn vị nắm khoản đầu tư có cổ đông ngoài</h4><p>Vẫn số 50 đó (30 các năm trước, 20 năm nay), nhưng khoản đầu tư do Cát Tường nắm. Khi Cát Tường ghi tăng 50, cổ đông ngoài của Cát Tường đã được chia 30%. Đảo 50 thì phải đảo cả phần đã chia (TT202 Điều 46 khoản 2 điểm đ):</p>' +
         table(['Bút toán', 'Nợ', 'Có', 'Số', 'Cách tính'], [['Đảo vốn chủ', '421: 30 và LK (PL, mã số 27): 20', '222', 50, '30 + 20'], ['Đảo NCI các năm trước', '429', '421', 9, '30% × 30'], ['Đảo NCI năm nay', '429', 'NCI (PL, mã số 62)', 6, '30% × 20']]) +
         '<h4>Nếu đơn vị đã ghi giảm vì lỗ</h4><p>Đảo theo chiều ngược lại. Đơn vị đã ghi giảm 50, gồm 30 các năm trước và 20 năm nay: Nợ 222 50, Có 421 30, Có LK (PL, mã số 27) 20.</p><h4>Năm đầu và các năm sau</h4><ul><li><b>Năm đơn vị mới ghi vốn chủ lần đầu:</b> chỉ đảo LK, chưa có vế 421.</li><li><b>Từ năm thứ hai:</b> phần các năm trước đảo qua 421, phần năm nay đảo qua LK. Còn chênh lệch phân loại thì năm nào cũng phải lập lại.</li><li><b>Đơn vị đã ghi cổ tức hoặc tỷ giá theo vốn chủ:</b> đảo cả các phần đó, để 222 về đúng giá gốc.</li></ul>')}
-      ${box('Khi công ty liên kết âm vốn', buocTinh([['Ghi giảm giá trị đầu tư đến 0 rồi dừng', 'Không ghi khoản đầu tư thành số âm.'], ['Xem thỏa thuận trả nợ thay', 'Không có nghĩa vụ trả thay thì không ghi gì thêm.', ['Cam kết gánh lỗ, hoặc không đòi lại khoản trả thay: phần phải chịu ghi vào chi phí', 'Liên kết cam kết hoàn trả: ghi phải thu, xét trích dự phòng']], ['Theo dõi riêng phần lỗ chưa ghi', 'Khi liên kết có lãi trở lại, bù hết phần này rồi mới ghi lãi.']]) + '<p>Căn cứ: TT202 Điều 62 khoản 8; Điều 66 khoản 1 điểm c, TT43/2026 sửa; VAS 07 đoạn 17.</p>')}
+      ${box('Khi công ty liên kết âm vốn', '<p>Khi Make up, chỉ ghi giảm khoản đầu tư đến 0 rồi dừng, không ghi thành số âm (TT202 Điều 62 khoản 8). Cách theo dõi phần lỗ chưa ghi và xử lý khoản trả nợ thay: xem bài Công ty liên kết, phần Theo VAS 07.</p>')}
       ${labHtml('mk')}
       ${quiz('a-mk', 'Phần lãi Make up trong tình huống trên làm giá trị đầu tư tăng bao nhiêu (chưa tính phân loại lại)?', 60, `
 Bước 1. Lấy tổng lãi thuộc phần 5% từ ngày đầu tư: 60.

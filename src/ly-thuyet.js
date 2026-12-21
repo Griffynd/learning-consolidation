@@ -93,7 +93,7 @@ const LY_THUYET = {
       'Loại cổ tức con trả mẹ: Nợ 515 / Có 421',
       'Phần trả cho cổ đông không kiểm soát: Nợ 429 / Có 421',
     ],
-    c: 'VAS 25 đoạn 14; VAS 07 đoạn 06; Thông tư 202/2014/TT-BTC Điều 30 khoản 1, 3 điểm a; Điều 66 khoản 1 điểm d.',
+    c: 'VAS 25 đoạn 14; VAS 07 đoạn 06; VAS 23 đoạn 03, 10, 11; Thông tư 202/2014/TT-BTC Điều 30 khoản 1, 3 điểm a; Điều 66 khoản 1 điểm d; Thông tư 99/2025/TT-BTC Phụ lục II, nguyên tắc kế toán các khoản đầu tư vào đơn vị khác khoản 5, tài khoản 332.',
   },
   'Cổ đông không kiểm soát': {
     y: 'Công ty con được hợp nhất 100% số liệu, rồi phần không thuộc công ty mẹ được tách ra thành lợi ích cổ đông không kiểm soát (NCI).',
@@ -153,7 +153,7 @@ const LY_THUYET = {
       'Tỷ lệ biểu quyết là bước đầu; kết luận cuối cùng theo quyền kiểm soát, phải có hồ sơ như điều lệ, thỏa thuận, quyền bổ nhiệm (TT202 Điều 8 khoản 1, Điều 9 khoản 1).',
       'Đơn vị hạch toán phụ thuộc không phải công ty con: số của nó đã nằm trong báo cáo của đơn vị cấp trên.',
     ],
-    c: 'VAS 25 đoạn 03, 09, 20; Thông tư 202/2014/TT-BTC Điều 9, Điều 10 khoản 1, 2.',
+    c: 'VAS 25 đoạn 03, 09, 20; Thông tư 202/2014/TT-BTC Điều 9, Điều 10 khoản 1, 2, 4, 6; Thông tư 99/2025/TT-BTC Điều 24.',
   },
   'Tính tỷ lệ và phân loại lại': {
     y: 'Mỗi đơn vị chỉ thấy phần mình đầu tư. Trên tập đoàn phải gộp tất cả các bên cùng nắm một công ty rồi mới phân loại lại.',
@@ -224,7 +224,7 @@ const LY_THUYET = {
       'Phần của mẹ tăng nhiều hơn số góp: Nợ 429 / Có 421',
       'Phần của mẹ tăng ít hơn số góp, hoặc giảm: Nợ 421 / Có 429',
     ],
-    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 14 khoản 2, Điều 17, Điều 51, Điều 54.',
+    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 14 khoản 2, Điều 17, Điều 23, Điều 25, Điều 51, Điều 54.',
   },
   'Đổi trạng thái': {
     y: 'Khi tỷ lệ thay đổi làm một đơn vị chuyển loại (công ty con thành liên kết, liên kết thành đầu tư khác…), cách ghi trên hợp nhất đổi từ ngày chuyển.',
@@ -410,6 +410,72 @@ const nhanTN = s => {
 // But toan khung: nhan phan ten but toan truoc dau ":" va chu No/Co
 const nhanBT = s => s.replace(/^([^:]+):/, '<em>$1</em>:').replace(/(^|\s)(Nợ|Có)(?=\s)/g, '$1<em>$2</em>');
 //--- Ket thuc sua Ngo Ba Hung 2026-11-17 (v49) ---*
+// v126 (Ngo Ba Hung 2026-12-21): ghi chu dai co bang trong khung ly thuyet, de ngoai LY_THUYET vi build.py doc LY_THUYET bang ast.literal_eval
+const GHI_CHU_LT = {
+  'Cổ tức nội bộ': () => `<h3>Quyết định chia cổ tức trước hay sau ngày kết thúc kỳ kế toán</h3>
+    <p>Mốc để ghi sổ là ngày phát sinh quyền và nghĩa vụ, không phải ngày trả tiền:</p>
+    <ul>
+      <li><b>Công ty con ghi nợ phải trả (332):</b> từ ngày không còn quyền từ chối chi trả, theo pháp luật chứng khoán, Luật doanh nghiệp và điều lệ (TT99 Phụ lục II, tài khoản 332 mục 1b).</li>
+      <li><b>Công ty mẹ ghi phải thu (138):</b> từ ngày được quyền nhận. Đơn vị đã đăng ký, lưu ký tập trung thì đó là ngày đăng ký cuối cùng (TT99 Phụ lục II, nguyên tắc kế toán các khoản đầu tư vào đơn vị khác, khoản 5).</li>
+    </ul>
+    <p><b>Ví dụ:</b> kỳ kế toán kết thúc ngày 31/12/N. Công ty con chia cổ tức 100 từ lợi nhuận năm N, Đại An nắm 70%, cổ đông ngoài nắm 30%.</p>
+    ${table(['Phát sinh quyền, nghĩa vụ', 'Sổ từng bên', 'BCTC hợp nhất năm N'], [
+      ['Đến 31/12/N, chưa trả tiền', 'Con: Nợ 421 / Có 332: 100. Mẹ: Nợ 138 / Có 515: 70', 'Loại cổ tức: Nợ 515: 70, Nợ 429: 30 / Có 421: 100. Loại công nợ: Nợ 332 / Có 138: 70. Còn lại 332 là 30, phải trả cổ đông ngoài'],
+      ['Đến 31/12/N, đã trả tiền', 'Như trên, 332 và 138 đã hết số dư', 'Chỉ loại cổ tức như trên, không còn công nợ để loại'],
+      ['Sau 31/12/N, trước ngày phát hành BCTC', 'Năm N không bên nào ghi. Con thuyết minh số cổ tức đã công bố', 'Không có bút toán. 421 và NCI cuối năm N chưa trừ cổ tức này. Bút toán lập trong năm N+1'],
+      ['Sau ngày phát hành BCTC', 'Ghi vào năm N+1', 'Không ảnh hưởng năm N']])}
+    <p>Căn cứ: VAS 23 đoạn 03, 10, 11; TT202 Điều 30 khoản 1, khoản 3 điểm a.</p>
+    <ul>
+      <li><b>Quyết định trước 31/12 nhưng ngày đăng ký cuối cùng sau 31/12:</b> tại 31/12 mẹ chưa có quyền nhận nên chưa ghi 138 và 515.</li>
+      <li><b>Mẹ ghi sớm cổ tức công bố sau 31/12 vào năm N:</b> sai kỳ. Sửa trên số của mẹ trước khi hợp nhất: Nợ 515 / Có 138.</li>
+      <li><b>332 của con khác 138 của mẹ:</b> đối chiếu ngày hai bên ghi nhận rồi mới loại trừ.</li>
+      <li><b>Cổ tức cho giai đoạn trước ngày đầu tư:</b> mẹ ghi giảm khoản đầu tư (221), không ghi 515 (cùng khoản 5 nêu trên).</li>
+      <li><b>Trích quỹ khen thưởng, phúc lợi:</b> làm khác cổ tức, xem Lý thuyết cơ bản của bài Vốn công ty con biến động.</li>
+    </ul>`,
+  'Vốn công ty con biến động': () => `<h3>Trích quỹ khen thưởng, phúc lợi trước hay sau ngày kết thúc kỳ kế toán</h3>
+    ${table(['Tại 31/12/N, trên BCTC của công ty con', 'BCTC hợp nhất năm N', 'Căn cứ TT202'], [
+      ['Đã trích, kể cả tạm trích trong năm', 'Không trích thêm. Chỉ chuyển phần NCI phải chịu: Nợ 429 / Có 421', 'Điều 25 khoản 2, TT43/2026 sửa'],
+      ['Chưa trích, sang năm N+1 mới quyết định', 'Công ty mẹ vẫn phải ước tính số trích của năm N theo điều lệ: Nợ 421 phần của mẹ, Nợ 429 phần của NCI / Có 353', 'Điều 23 khoản 2; Điều 25 khoản 1']])}
+    <ul>
+      <li><b>Khác với cổ tức:</b> cổ tức công bố sau 31/12/N thì không ghi vào năm N (VAS 23 đoạn 10). Quỹ khen thưởng, phúc lợi chưa trích thì vẫn phải ước tính vào năm N.</li>
+      <li><b>Năm N+1, khi công ty con đã trích trên sổ:</b> làm theo dòng thứ nhất, không lập lại bút toán ước tính, nếu không quỹ bị ghi hai lần.</li>
+      <li><b>Quỹ đầu tư phát triển (414):</b> không thuộc quy định ước tính này. Trích quỹ chỉ chuyển từ 421 sang 414, tổng vốn chủ của công ty con không đổi.</li>
+    </ul>
+    <p>Bút toán có số ở phần Quỹ khen thưởng, phúc lợi của bài.</p>`,
+  'Phạm vi và tỷ lệ': () => `<h3>Khi không còn hoạt động liên tục: lập báo cáo thế nào</h3>
+    <p><b>Khi nào bị coi là không hoạt động liên tục:</b> trong 12 tháng kể từ ngày kết thúc kỳ kế toán, doanh nghiệp dự kiến giải thể, phá sản, ngừng sản xuất kinh doanh hoặc thu hẹp đáng kể quy mô (TT99 Điều 24 khoản 1).</p>
+    <p><b>Vẫn coi là hoạt động liên tục:</b> chuyển đổi loại hình; chia, tách, hợp nhất, sáp nhập; công ty con chuyển thành chi nhánh hoặc ngược lại (khoản 2).</p>
+    <p>Xét riêng từng doanh nghiệp, nên có hai trường hợp:</p>
+    ${table(['Báo cáo', 'Chỉ công ty con không hoạt động liên tục', 'Công ty mẹ không hoạt động liên tục'], [
+      ['BCTC của công ty con', 'Lập theo mẫu DNKLT, tự đánh giá lại tài sản và nợ', 'Con nào còn hoạt động liên tục thì vẫn lập theo mẫu thường'],
+      ['BCTC riêng của công ty mẹ', 'Vẫn theo mẫu thường. Xét dự phòng cho khoản đầu tư vào con', 'Lập theo mẫu DNKLT, đánh giá lại tài sản và nợ'],
+      ['BCTC hợp nhất: có phải lập không', 'Có. Còn kiểm soát thì vẫn hợp nhất công ty con đó; dự kiến giải thể, phá sản trong 12 tháng không làm quyền kiểm soát thành tạm thời (TT202 Điều 10 khoản 1 điểm a)', 'Có. Không hoạt động liên tục không phải lý do miễn lập (TT202 Điều 5; TT99 Điều 24 khoản 3)'],
+      ['BCTC hợp nhất: cơ sở lập', 'Hoạt động liên tục, vì công ty mẹ vẫn đáp ứng giả định này', 'Không hoạt động liên tục, theo nguyên tắc như một doanh nghiệp độc lập (TT202 Điều 10 khoản 3)'],
+      ['LTTM', 'Chỉ xét tổn thất LTTM của con đó', 'Ghi hết LTTM chưa phân bổ của mọi công ty con vào 642 (TT99 Điều 24 khoản 8)'],
+      ['Thuyết minh hợp nhất', 'Chính sách của con khác chính sách tập đoàn mà không đưa về được thì nêu rõ khoản mục nào (TT202 Điều 10 khoản 4 điểm b)', 'Trình bày theo mục V, chính sách khi không hoạt động liên tục (TT43/2026 Phụ lục I, mẫu B 09)']])}
+    <ul>
+      <li><b>Khi nào dừng hợp nhất công ty con:</b> từ ngày thực sự mất kiểm soát (TT202 Điều 10 khoản 6), ví dụ khi tòa án hoặc quản tài viên đã điều hành công ty con. Chỉ dự kiến giải thể thì chưa dừng.</li>
+      <li><b>Trước khi cộng số của công ty con:</b> mẫu DNKLT gộp ngắn hạn với dài hạn, không có dòng dự phòng, nguyên giá, hao mòn. Hợp nhất cộng từng chỉ tiêu, nên phải lấy số chi tiết của con để đưa về mẫu của tập đoàn (TT202 Điều 10 khoản 4, 11).</li>
+      <li><b>Cả mẹ và con cùng không hoạt động liên tục:</b> mỗi bên lập báo cáo của mình theo mẫu DNKLT, BCTC hợp nhất làm theo cột công ty mẹ.</li>
+    </ul>
+    <h3>Doanh nghiệp không hoạt động liên tục phải làm gì với báo cáo của mình</h3>
+    ${table(['Việc', 'Cách làm', 'TT99 Điều 24'], [
+      ['Bộ báo cáo', 'Vẫn lập đủ. B 01 và B 09-DNKLT có mẫu riêng; B 02 và B 03-DNKLT theo mẫu chung', 'Khoản 3'],
+      ['Ngắn hạn, dài hạn', 'Chuyển tài sản và nợ dài hạn thành ngắn hạn', 'Khoản 4'],
+      ['Hàng tồn kho', 'Số thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được', 'Khoản 6 điểm a'],
+      ['TSCĐ, bất động sản đầu tư', 'Số thấp hơn giữa giá trị còn lại và giá trị có thể thu hồi', 'Khoản 6 điểm a'],
+      ['Chứng khoán kinh doanh', 'Giá trị hợp lý', 'Khoản 6 điểm a'],
+      ['Phải thu, đầu tư vào con, liên kết, đơn vị khác', 'Số thấp hơn giữa giá trị ghi sổ và giá trị có thể thu hồi', 'Khoản 6 điểm a'],
+      ['Nợ phải trả', 'Theo số đã thỏa thuận bằng văn bản. Không có thỏa thuận thì so giá trị ghi sổ với số phải trả theo cách thanh toán, lấy số cao hơn', 'Khoản 6 điểm b'],
+      ['Không phải đánh giá lại', 'Khoản mục được bên thứ ba cam kết, bảo lãnh thu hồi hoặc thanh toán theo giá trị sổ sách', 'Khoản 5'],
+      ['Dự phòng, hao mòn', 'Ghi giảm thẳng vào giá trị ghi sổ, không dùng 229 và 214', 'Khoản 7'],
+      ['Chênh lệch đánh giá lại, tỷ giá còn treo ở vốn chủ', 'Kết chuyển hết vào kết quả kinh doanh', 'Khoản 8'],
+      ['Chi phí chờ phân bổ', 'Ghi hết phần còn lại vào chi phí', 'Khoản 8'],
+      ['Số so sánh', 'Phân loại lại số kỳ trước, không làm được thì thuyết minh lý do', 'Khoản 9'],
+      ['Thuyết minh', 'Khả năng thu hồi tài sản, trả nợ, trả vốn cho chủ sở hữu và thời gian thanh toán', 'Khoản 9']])}
+    <p><b>Chỉ có nghi ngờ lớn, chưa kết luận là không hoạt động liên tục:</b> vẫn lập theo mẫu thường, nhưng phải thuyết minh yếu tố không chắc chắn (TT99 Điều 24 khoản 1; VAS 21 đoạn 15).</p>
+    <p>Cách tính LTTM có số ở bài Đầu tư và LTTM.</p>`,
+};
 function lyThuyet() {
   const x = LY_THUYET[LESSONS[lesson].t];
   if (!x) return '';
@@ -417,6 +483,7 @@ function lyThuyet() {
     <p class="lt-y">${x.y}</p>
     <h3>Nguyên tắc</h3><ul>${x.n.map(s => `<li>${nhanTN(s)}</li>`).join('')}</ul>
     ${x.b ? `<h3>Bút toán khung</h3><ul class="lt-bt">${x.b.map(s => `<li>${nhanBT(s)}</li>`).join('')}</ul>` : ''}
+    ${GHI_CHU_LT[LESSONS[lesson].t] ? GHI_CHU_LT[LESSONS[lesson].t]() : ''}
     <p class="lt-c">Căn cứ: ${x.c}</p></details>`;
 }
 //--- Ket thuc sua Ngo Ba Hung 2026-11-16 (v46) ---*
