@@ -55,7 +55,10 @@ def slide_bai():
         for i in range(0, len(nt), k):
             s.append({'t': 'Nguyên tắc' + (' (tiếp)' if i else ''), 'y': nt[i:i + k]})
         if x.get('b'):
-            s.append({'t': 'Bút toán khung', 'bt': [but_toan(b, ten_tk) for b in x['b']]})
+            # v124 (Ngo Ba Hung 2026-12-21): tren 5 but toan thi moi slide 3 but toan, dung 4 thi chia 2 va 2, khong tran chu
+            bk = x['b']; kb = 3 if len(bk) > 5 else 2 if len(bk) == 4 else len(bk)
+            for i in range(0, len(bk), kb):
+                s.append({'t': 'Bút toán khung' + (' (tiếp)' if i else ''), 'bt': [but_toan(b, ten_tk) for b in bk[i:i + kb]]})
         s += THEM.pop(t, [])  # v121
         q = MCQ.get(t, [])
         if q:
@@ -82,7 +85,8 @@ def but_toan(b, ten_tk):
     ten, _, bt = b.rpartition(': ')
     no, _, co = bt.partition(' / ')
     tach = lambda p, chu: [v.strip() for v in re.split(r',\s*%s ' % chu, re.sub(r'^%s ' % chu, '', p))]
-    them = lambda v: v + ' – ' + ten_tk[v] if v in ten_tk else v
+    # v124 (Ngo Ba Hung 2026-12-21): '222 (BS)' cung them ten tai khoan -> '222 – ten (BS)'
+    them = lambda v: re.sub(r'^(\w+)( \((?:BS|PL)\))?$', lambda m: m[1] + ' – ' + ten_tk[m[1]] + (m[2] or '') if m[1] in ten_tk else v, v)
     return {'ten': ten, 'no': [them(v) for v in tach(no, 'Nợ')], 'co': [them(v) for v in tach(co, 'Có')]}
     #--- Ket thuc sua Ngo Ba Hung 2026-12-03 (v51) ---*
 
