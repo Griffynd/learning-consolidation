@@ -280,6 +280,17 @@ summary > .nut-ghim { float: none; margin: 0 0 0 12px; font-size: .8125rem; }
   #acct .btn { padding: 0 10px; }
 }
 @media (max-width: 760px) { .nam-khoa { display: none; } }
+/* v128: bang toan chu tu 3 cot tren dien thoai xep doc, moi o kem ten cot, khong phai vuot ngang */
+@media (max-width: 640px) {
+  .scroll.chu thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scroll.chu table, .scroll.chu tbody, .scroll.chu tr, .scroll.chu td { display: block; }
+  .scroll.chu { position: relative; }
+  .scroll.chu tr { padding: 0 0 8px; border-bottom: 1px solid var(--ke); }
+  .scroll.chu td, .scroll.chu td:first-child { position: static; min-width: 0; padding: 4px 12px; border: 0; box-shadow: none; text-align: left; white-space: normal; }
+  .scroll.chu td:first-child { padding: 8px 12px; background: var(--thong-nhat); font-weight: 600; }
+  .scroll.chu td[data-n]::before { content: attr(data-n); display: block; font-size: .8125rem; font-weight: 400; color: var(--muc-nhat); }
+  .scroll.chu td[data-n]:empty { display: none; }
+}
 /* v46: bang nhieu cot (bai 35) cot ten tai khoan rong hon de khong rot 2-3 dong; link bo qua thanh ben cho ban phim */
 @media (min-width: 761px) { .scroll table:has(th:nth-child(6)) td.l, .scroll table:has(th:nth-child(6)) th.l { min-width: 230px; } }
 .skip-link { position: absolute; left: 12px; top: -100px; z-index: 40; padding: 10px 14px; border-radius: var(--bo); background: var(--mat); color: var(--thong); font-weight: 600; }

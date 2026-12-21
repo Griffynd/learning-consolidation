@@ -178,8 +178,10 @@ function table(head, rows, totalLast) {
   const so = c => typeof c === 'number' || (typeof c === 'string' && /^[\d.,%()×x+\-−–\s/]*$/.test(c));
   const cotChu = head.map((h, j) => j && (rows.some(r => dai(r[j])) || rows.filter(r => typeof r[j] === 'string' && r[j][0] !== '<' && !so(r[j])).length > rows.filter(r => so(r[j]) && r[j] !== '–').length));
   const laChu = (c, j) => typeof c === 'string' && c[0] !== '<' && (dai(c) || (cotChu[j] && c !== '–'));
-  return `${tableUnit(head, rows)}<div class="scroll"><table><thead><tr>${head.map((h, i) => `<th class="${i ? (cotChu[i] ? 't' : '') : 'l'}">${h}</th>`).join('')}</tr></thead><tbody>${
-    rows.map((r, i) => `<tr class="${totalLast && i === rows.length - 1 ? 'total' : ''}">${r.map((c, j) => j ? `<td${laChu(c, j) ? ' class="t"' : ''}>${typeof c === 'number' ? fmt(c) : c}</td>` : `<td class="l">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const chu = head.length > 2 && cotChu.slice(1).every(Boolean);  // v128: bang toan chu, tren dien thoai xep doc
+  const nhan = j => chu ? ` data-n="${String(head[j]).replace(/<[^>]*>/g, '').replace(/"/g, '&quot;')}"` : '';
+  return `${tableUnit(head, rows)}<div class="scroll${chu ? ' chu' : ''}"><table><thead><tr>${head.map((h, i) => `<th class="${i ? (cotChu[i] ? 't' : '') : 'l'}">${h}</th>`).join('')}</tr></thead><tbody>${
+    rows.map((r, i) => `<tr class="${totalLast && i === rows.length - 1 ? 'total' : ''}">${r.map((c, j) => j ? `<td${laChu(c, j) ? ' class="t"' : ''}${nhan(j)}>${typeof c === 'number' ? fmt(c) : c}</td>` : `<td class="l">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 //--- Ket thuc sua Ngo Ba Hung 2026-11-16 (v46) ---*
 const IC_MUC = 10;
