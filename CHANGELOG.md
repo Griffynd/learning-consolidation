@@ -4,6 +4,7 @@ Từ v38, mỗi phiên bản là một git tag (`v38`, `v39`, ...). Bài học s
 
 | Bản | Ngày | Thay đổi |
 |---|---|---|
+| v128 | 2026-12-21 | Trên điện thoại, bảng toàn chữ từ 3 cột trở lên ở mọi bài xếp thành từng khối dọc, mỗi ô kèm tên cột, không phải vuốt ngang. Máy tính giữ nguyên. |
 | v127 | 2026-12-21 | Bài Vốn công ty con biến động (cả hai năm) và slide: sửa điều kiện ước tính quỹ khen thưởng, phúc lợi thành "chưa trích số phải trích theo điều lệ" cho đúng TT202 Điều 23, 25. Số liệu không đổi. |
 | v126 | 2026-12-21 | Bài Phạm vi và tỷ lệ, phần Lý thuyết cơ bản: thêm cách lập báo cáo khi công ty con, công ty mẹ không hoạt động liên tục (TT99 Điều 24; TT202 Điều 10), kèm một slide. Bài Cổ tức nội bộ và bài Vốn công ty con biến động: thêm cách xử lý khi chia cổ tức, trích quỹ khen thưởng, phúc lợi trước hoặc sau ngày kết thúc kỳ kế toán (VAS 23 đoạn 10, 11; TT202 Điều 25, 30), kèm hai slide. Slide: giảm khoảng trống đầu trang để dòng cuối không đè chân trang. Bỏ nội dung trùng: bài Make up và Revert (liên kết âm vốn, trả nợ thay) trỏ về bài Công ty liên kết; bài Ma trận công nợ (136/336) trỏ về bài Công nợ và vay nội bộ; bài Đầu tư và LTTM chỉ giữ phần LTTM; bài Phạm vi và tỷ lệ bỏ câu lặp về thoái vốn, chuyển đổi loại hình, khác kỳ. Không thêm bớt thẻ, số liệu không đổi. |
 | v125 | 2026-12-21 | Bài Công ty liên kết, bút toán E17 (năm 2027): lời giải thích ghi rõ giảm khoản đầu tư theo cổ tức được chia, khi có quyền nhận, không đợi tiền về; trước đây ghi "đã nhận". Số liệu không đổi. |
