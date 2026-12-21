@@ -45,7 +45,8 @@ const LY_THUYET = {
       'Loại toàn bộ doanh thu và giá vốn của giao dịch bán hàng nội bộ.',
       'Hàng mua nội bộ còn tồn cuối kỳ đang mang lãi của bên bán. Phần lãi chưa thực hiện này phải loại khỏi giá trị hàng tồn kho.',
       'Loại lãi chưa thực hiện làm lợi nhuận hợp nhất thấp hơn lợi nhuận đã tính thuế, nên phát sinh tài sản thuế thu nhập hoãn lại.',
-      'Lỗ chưa thực hiện chỉ được loại khi giá gốc vẫn thu hồi được.',
+      'Bán lỗ, giá trị thuần lớn hơn giá gốc bên bán: loại khoản lỗ, ghi thuế thu nhập hoãn lại phải trả.',
+      'Bán lỗ, giá trị thuần nhỏ hơn giá gốc bên bán: giữ khoản lỗ, chỉ loại doanh thu và giá vốn.',
       'Khi công ty con có cổ đông không kiểm soát là bên bán, lãi chưa thực hiện ảnh hưởng cả phần của cổ đông không kiểm soát.',
     ],
     b: [
@@ -59,7 +60,7 @@ const LY_THUYET = {
     y: 'Một đơn vị trong tập đoàn không thể nợ chính mình, nên mọi khoản phải thu, phải trả, cho vay, đi vay giữa các đơn vị phải bù trừ về 0.',
     n: [
       'Bù trừ phải thu nội bộ với phải trả nội bộ, cho vay nội bộ với vay nội bộ.',
-      'Lãi cho vay và lãi đi vay nội bộ cũng loại trừ lẫn nhau.',
+      'Lãi vay nội bộ vào chi phí tài chính: loại với doanh thu tài chính của bên cho vay. Lãi đã vốn hóa vào công trình: loại khỏi giá trị công trình, trừ khi bên cho vay đi vay lại của bên ngoài (TT202 Điều 31 khoản 5).',
       'Hai bên ghi lệch nhau thì tìm nguyên nhân trước (tiền hoặc hàng đang đi đường, ghi sai đối tượng, khác thời điểm ghi nhận), điều chỉnh xong mới bù trừ.',
       'Phần còn lại sau bù trừ phải trình bày đúng ngắn hạn và dài hạn.',
       'Ngân hàng con: tiền gửi của đơn vị trong tập đoàn bù trừ với tiền gửi của khách hàng, khoản ngân hàng cho đơn vị vay bù trừ với khoản vay của đơn vị; thu lãi của ngân hàng là doanh thu, chi lãi là giá vốn (WP 24400.T03).',
@@ -84,6 +85,7 @@ const LY_THUYET = {
     y: 'Cổ tức công ty con trả cho công ty mẹ chỉ là chuyển tiền trong tập đoàn, không tạo ra thu nhập cho tập đoàn.',
     n: [
       'Loại doanh thu tài chính mẹ đã ghi từ cổ tức của con, đồng thời ghi lại lợi nhuận chưa phân phối mà con đã chia.',
+      'Cổ tức đã có quyền nhận mà chưa trả tiền: loại thêm khoản phải thu của mẹ với khoản phải trả của con (TT202 Điều 30 khoản 1).',
       'Phần cổ tức con trả cho cổ đông không kiểm soát là khoản trả ra ngoài tập đoàn, làm giảm phần của cổ đông không kiểm soát.',
       'Cổ tức nhận từ công ty liên kết không ghi vào thu nhập mà làm giảm giá trị khoản đầu tư theo phương pháp vốn chủ.',
     ],
@@ -106,20 +108,22 @@ const LY_THUYET = {
     c: 'VAS 25 đoạn 12, 23; Thông tư 202/2014/TT-BTC Điều 9, Điều 21, Điều 22.',
   },
   'Công ty liên kết': {
-    y: 'Công ty liên kết không cộng ngang. Khoản đầu tư được ghi theo phương pháp vốn chủ sở hữu.',
+    y: 'Công ty liên kết không cộng ngang. Khoản đầu tư được ghi theo phương pháp vốn chủ sở hữu. Có nguyên tắc chỉ làm năm mua, có nguyên tắc năm nào cũng làm, có nguyên tắc chỉ làm khi phát sinh.',
     n: [
-      'Ban đầu ghi theo giá gốc. Sau đó tăng, giảm theo phần lãi, lỗ của nhà đầu tư trong kết quả của liên kết.',
-      'Cổ tức nhận từ liên kết làm giảm giá trị khoản đầu tư, không ghi vào thu nhập.',
-      'Lãi chưa thực hiện từ giao dịch với liên kết chỉ loại theo tỷ lệ phần sở hữu của nhà đầu tư, không loại toàn bộ.',
-      'Khi phần lỗ làm khoản đầu tư về 0 thì dừng ghi lỗ; phần lỗ chưa ghi theo dõi ngoài sổ và phải bù hết trước khi ghi lãi trở lại. Nếu nhà đầu tư trả nợ thay: đã cam kết gánh lỗ hoặc không đòi lại thì ghi chi phí; liên kết cam kết hoàn trả thì ghi phải thu và xét dự phòng (TT202 Điều 66, TT43/2026 sửa).',
-      'Phần lãi, lỗ trong liên kết trình bày thành một dòng riêng trên báo cáo kết quả kinh doanh hợp nhất.',
+      'Chỉ năm mua: ghi khoản đầu tư theo giá gốc và tính lợi thế thương mại một lần. Lợi thế thương mại nằm trong giá trị đầu tư, các năm sau không phân bổ. Nếu mua rẻ thì ghi lãi ngay trong năm mua.',
+      'Mỗi năm: tăng, giảm khoản đầu tư theo phần lãi, lỗ của nhà đầu tư trong kết quả năm nay của liên kết. Năm mua chỉ tính từ ngày mua.',
+      'Từ năm thứ hai: ghi lại phần lũy kế các năm trước vào lợi nhuận chưa phân phối (421), vì bút toán hợp nhất không vào sổ đơn vị.',
+      'Khi có quyền nhận cổ tức: giảm giá trị khoản đầu tư, không ghi vào thu nhập. Năm không chia thì không có bút toán.',
+      'Khi mua bán có lãi với liên kết mà hàng chưa bán ra ngoài: chỉ loại lãi chưa thực hiện theo tỷ lệ sở hữu của nhà đầu tư, không loại toàn bộ.',
+      'Khi phần lỗ làm khoản đầu tư về 0: dừng ghi lỗ; phần lỗ chưa ghi theo dõi ngoài sổ và phải bù hết trước khi ghi lãi trở lại. Nếu nhà đầu tư trả nợ thay: đã cam kết gánh lỗ hoặc không đòi lại thì ghi chi phí; liên kết cam kết hoàn trả thì ghi phải thu và xét dự phòng (TT202 Điều 66, TT43/2026 sửa).',
+      'Trình bày mỗi năm: khoản đầu tư trên BS ở mã số 262; phần lãi, lỗ trên PL ở dòng riêng, mã số 27 (TT43/2026). Bài viết tắt dòng PL này là LK.',
     ],
     b: [
-      'Ghi phần lãi năm nay: Nợ 222 / Có phần lãi trong công ty liên kết',
-      'Ghi phần lãi các năm trước: Nợ 222 / Có 421',
-      'Cổ tức từ liên kết: Nợ 515 / Có 222',
+      'Mỗi năm, phần lãi năm nay: Nợ 222 (BS) / Có Phần lãi trong công ty liên kết (PL, mã số 27)',
+      'Từ năm thứ hai, phần lãi các năm trước: Nợ 222 (BS) / Có 421 (BS)',
+      'Khi có quyền nhận cổ tức: Nợ 515 (PL) / Có 222 (BS)',
     ],
-    c: 'VAS 07 đoạn 03, 06, 09, 17, 22; Thông tư 202/2014/TT-BTC Điều 62 khoản 1, 2, khoản 3 điểm a, khoản 8; Điều 65, Điều 66; Thông tư 43/2026/TT-BTC Điều 1 khoản 11.',
+    c: 'VAS 07 đoạn 03, 06, 09, 17, 22; VAS 14 đoạn 25; Thông tư 202/2014/TT-BTC Điều 62, Điều 65, Điều 66, Điều 67; Thông tư 43/2026/TT-BTC Điều 1 khoản 11, Phụ lục I.',
   },
   'Thực hành bảng hợp nhất': {
     y: 'Bảng hợp nhất = số cộng ngang + các bút toán điều chỉnh. Mỗi bút toán phải cân Nợ, Có; sau điều chỉnh, tổng tài sản phải bằng tổng nguồn vốn.',
@@ -161,8 +165,10 @@ const LY_THUYET = {
       'Một công ty chỉ có một kết luận trên tập đoàn. Đơn vị nào ghi khác kết luận đó thì phải phân loại lại khoản đầu tư của đơn vị mình.',
     ],
     b: [
-      'Đầu tư khác thành công ty con: Nợ 221 / Có 228',
-      'Đầu tư khác thành liên kết: Nợ 222 / Có 228',
+      'Đầu tư khác sang công ty con: Nợ 221 / Có 228',
+      'Đầu tư khác sang liên kết: Nợ 222 / Có 228',
+      'Liên kết sang công ty con, đơn vị ghi giá gốc: Nợ 221 / Có 222',
+      'Liên kết sang đầu tư khác, đơn vị ghi giá gốc: Nợ 228 / Có 222',
     ],
     c: 'VAS 25 đoạn 09; VAS 07 đoạn 04; Thông tư 202/2014/TT-BTC Điều 9, Điều 42, Điều 61.',
   },
@@ -178,12 +184,24 @@ const LY_THUYET = {
   'Make up và Revert': {
     y: 'Mỗi đơn vị ghi khoản đầu tư theo phân loại của riêng mình. Khi phân loại trên tập đoàn khác, phải bổ sung hoặc đảo số đơn vị đã ghi.',
     n: [
-      'Make up: đơn vị ghi đầu tư khác nhưng trên tập đoàn là liên kết, phải tính thêm theo phương pháp vốn chủ cho phần của đơn vị đó.',
-      'Revert: đơn vị đã ghi theo vốn chủ nhưng trên tập đoàn là công ty con hoặc đầu tư khác, phải đảo phần vốn chủ đã ghi.',
-      'Hai bên giống nhau thì không phải làm gì.',
-      'Mọi điều chỉnh làm trên cấp hợp nhất, không sửa sổ của đơn vị.',
+      'Make up: đơn vị ghi đầu tư khác theo giá gốc nhưng trên tập đoàn là liên kết. Chuyển 228 sang 222, rồi tính vốn chủ từ ngày tập đoàn có ảnh hưởng đáng kể.',
+      'Revert: đơn vị đã ghi theo vốn chủ nhưng trên tập đoàn là công ty con hoặc đầu tư khác. Đảo hết phần vốn chủ để về giá gốc, rồi chuyển 222 sang 221 hoặc 228.',
+      'Đơn vị còn ghi giá gốc thì không có gì để Revert, chỉ phân loại lại.',
+      'Revert chỉ dùng khi hai cấp phân loại khác nhau ở cùng thời điểm. Liên kết thành công ty con do mua thêm thì không Revert mà đánh giá lại khoản cũ theo giá trị hợp lý (TT202 Điều 16 khoản 1 điểm b).',
+      'Cùng là liên kết ở cả hai cấp: đơn vị đã ghi vốn chủ thì không điều chỉnh, còn ghi giá gốc thì vẫn phải tính vốn chủ (TT202 Điều 60 khoản 1).',
+      'Phần các năm trước ghi qua 421 (BS), phần năm nay ghi qua Phần lãi trong công ty liên kết (PL, mã số 27). Năm đầu chưa có vế 421.',
+      'Đơn vị nắm khoản đầu tư có cổ đông không kiểm soát thì Make up phải chia thêm phần của họ, Revert phải đảo lại phần đã chia.',
+      'Mọi điều chỉnh làm trên cấp hợp nhất, không sửa sổ của đơn vị, nên năm sau phải lập lại.',
     ],
-    c: 'VAS 07 đoạn 09; VAS 25 đoạn 12; Thông tư 202/2014/TT-BTC Điều 10 khoản 4, Điều 60, Điều 62.',
+    b: [
+      'Make up, phân loại lại: Nợ 222 / Có 228',
+      'Make up, lãi các năm trước: Nợ 222 / Có 421, Có 429',
+      'Make up, lãi năm nay: Nợ 222 / Có Phần lãi trong công ty liên kết (PL, mã số 27)',
+      'Make up, phần NCI trong lãi năm nay: Nợ LNST của cổ đông không kiểm soát (PL, mã số 62) / Có 429',
+      'Revert khi đơn vị đã ghi tăng: Nợ 421, Nợ Phần lãi trong công ty liên kết (PL, mã số 27) / Có 222',
+      'Revert, chuyển giá gốc: Nợ 221 hoặc 228 / Có 222',
+    ],
+    c: 'VAS 07 đoạn 09; VAS 25 đoạn 12; Thông tư 202/2014/TT-BTC Điều 46, Điều 60 khoản 1, Điều 61 khoản 3, Điều 62, Điều 65, Điều 66.',
   },
   'Mua rẻ và mua nhiều lần': {
     y: 'Giá phí không phải lúc nào cũng cao hơn phần tài sản thuần mua được, và kiểm soát có thể đạt được sau nhiều lần mua.',
@@ -202,17 +220,24 @@ const LY_THUYET = {
       'Cách chung: tính phần của mẹ trong tài sản thuần trước và sau giao dịch. Chênh lệch so với số tiền mẹ góp thêm hoặc nhận về được ghi thẳng vào lợi nhuận chưa phân phối, đối ứng phần của cổ đông không kiểm soát.',
       'Các trường hợp: công ty con huy động thêm vốn, mua lại cổ phiếu quỹ, mẹ mua thêm hoặc bán bớt mà vẫn giữ quyền kiểm soát.',
     ],
-    b: ['Phần của mẹ tăng hơn số góp: Nợ 429 / Có 421 (ngược lại khi giảm)'],
+    b: [
+      'Phần của mẹ tăng nhiều hơn số góp: Nợ 429 / Có 421',
+      'Phần của mẹ tăng ít hơn số góp, hoặc giảm: Nợ 421 / Có 429',
+    ],
     c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 14 khoản 2, Điều 17, Điều 51, Điều 54.',
   },
   'Đổi trạng thái': {
     y: 'Khi tỷ lệ thay đổi làm một đơn vị chuyển loại (công ty con thành liên kết, liên kết thành đầu tư khác…), cách ghi trên hợp nhất đổi từ ngày chuyển.',
     n: [
       'Kết quả kinh doanh của đơn vị chỉ được hợp nhất đến ngày mất kiểm soát.',
-      'Lãi, lỗ bán khoản đầu tư trên hợp nhất tính theo phần tài sản thuần đã bán và phần LTTM chưa phân bổ tương ứng, khác với lãi trên báo cáo riêng tính theo giá gốc.',
-      'Phần còn giữ lại được ghi theo phương pháp mới (vốn chủ nếu thành liên kết, giá gốc nếu thành đầu tư khác) từ ngày chuyển.',
+      'Lãi, lỗ bán khoản đầu tư trên hợp nhất tính theo phần tài sản thuần đã bán và phần LTTM chưa phân bổ, khác với lãi trên báo cáo riêng tính theo giá gốc.',
+      'Bán bớt mà vẫn kiểm soát: lãi, lỗ vào lợi nhuận chưa phân phối, LTTM giảm theo tỷ lệ bán.',
+      'Bán đến mức mất kiểm soát: lãi, lỗ vào kết quả kinh doanh, xóa hết LTTM còn lại.',
+      'Công ty con thành liên kết: phần còn lại ghi theo vốn chủ, tính cả thay đổi từ ngày kiểm soát.',
+      'Công ty con thành đầu tư khác: phần còn lại ghi theo giá gốc (TT202 Điều 52 khoản 2).',
+      'Liên kết thành đầu tư khác: phần còn lại ghi theo giá trị hợp lý, chênh lệch vào kết quả kinh doanh (TT202 Điều 63).',
     ],
-    c: 'VAS 25 đoạn 20; VAS 07 đoạn 11; Thông tư 202/2014/TT-BTC Điều 10 khoản 6, 12; Điều 48 đến Điều 53.',
+    c: 'VAS 25 đoạn 20; VAS 07 đoạn 11; Thông tư 202/2014/TT-BTC Điều 10 khoản 6, 12; Điều 48 đến Điều 53; Điều 63.',
   },
   'Chuyển giao trong tập đoàn': {
     y: 'Chuyển một công ty con từ đơn vị này sang đơn vị khác trong cùng tập đoàn là giao dịch dưới sự kiểm soát chung, không phải thoái vốn.',
@@ -245,7 +270,7 @@ const LY_THUYET = {
     y: 'Công nợ và đầu tư nội bộ đã bị loại trừ thì khoản dự phòng trích cho chúng cũng phải hoàn nhập trên hợp nhất.',
     n: [
       'Hoàn dự phòng phải thu nội bộ, dự phòng đầu tư vào công ty con và dự phòng liên quan đến giao dịch nội bộ khác.',
-      'Hoàn dự phòng làm lợi nhuận hợp nhất cao hơn lợi nhuận đã tính thuế, nên phát sinh thuế thu nhập hoãn lại phải trả.',
+      'Dự phòng đã được trừ khi tính thuế: hoàn thì ghi thuế thu nhập hoãn lại phải trả. Không được trừ khi tính thuế: không ghi thuế hoãn lại.',
       'Năm sau, phần đã hoàn ở năm trước được ghi lại qua lợi nhuận chưa phân phối đầu kỳ.',
     ],
     b: [
@@ -259,6 +284,7 @@ const LY_THUYET = {
     y: 'Với tập đoàn, lãi từ bán tài sản nội bộ chỉ được thực hiện dần qua khấu hao hoặc khi tài sản được bán ra ngoài.',
     n: [
       'Hàng bên bán xuất ra mà bên mua dùng làm TSCĐ: loại doanh thu, giá vốn, và loại phần lãi khỏi nguyên giá.',
+      'Bán TSCĐ nội bộ có lãi: loại lãi, giảm khấu hao, ghi tài sản thuế hoãn lại. Bán lỗ mà thu hồi được: loại lỗ, tăng khấu hao, ghi thuế hoãn lại phải trả (TT202 Điều 27).',
       'Khấu hao trên phần lãi đã loại cũng phải giảm: lãi được thực hiện dần theo thời gian khấu hao.',
       'Góp vốn bằng tài sản vào công ty con: lãi đánh giá lại là lãi nội bộ, phải loại.',
       'Dự phòng giảm giá hàng mua nội bộ chỉ giữ phần giá trị thuần thấp hơn giá gốc của tập đoàn (TT202 Điều 38, 39).',
@@ -268,7 +294,7 @@ const LY_THUYET = {
       'Hàng thành TSCĐ: Nợ 511 / Có 632, Có 211 (phần lãi)',
       'Giảm khấu hao phần lãi: Nợ 214 / Có 642',
     ],
-    c: 'Thông tư 202/2014/TT-BTC Điều 26, Điều 28, Điều 29, Điều 38, Điều 39.',
+    c: 'Thông tư 202/2014/TT-BTC Điều 26 đến Điều 29, Điều 38, Điều 39.',
   },
   'Ngân hàng thành viên': {
     y: 'Khi một ngân hàng là thành viên tập đoàn, tiền gửi, khoản vay và lãi giữa ngân hàng với các đơn vị khác là nội bộ, nhưng phải xét từng khế ước.',
@@ -282,7 +308,8 @@ const LY_THUYET = {
     y: 'Nhà thầu nội bộ xây công trình cho đơn vị khác trong tập đoàn thì với tập đoàn đây là tự xây dựng tài sản, không phải bán hàng.',
     n: [
       'Loại doanh thu và giá vốn của nhà thầu.',
-      'Lãi của nhà thầu nằm trong giá trị công trình là lãi chưa thực hiện, phải loại khỏi xây dựng cơ bản dở dang hoặc nguyên giá.',
+      'Lãi của nhà thầu nằm trong giá trị công trình là lãi chưa thực hiện: công trình đang làm thì loại khỏi xây dựng cơ bản dở dang, đã hoàn thành thì loại khỏi nguyên giá và giảm khấu hao.',
+      'Nhà thầu lỗ: giữ khoản lỗ, chỉ loại khi chắc chắn thu hồi được (TT202 Điều 28 khoản 1).',
     ],
     b: [
       'Loại doanh thu và lãi: Nợ 511 / Có 632, Có 241',

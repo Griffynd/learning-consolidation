@@ -129,7 +129,7 @@
   "E16": {
     "tinh_huong": "Năm nay công ty liên kết có lãi. Nhà đầu tư chỉ nắm 20% đến 50%, có ảnh hưởng đáng kể nhưng không kiểm soát, nên không cộng từng dòng tài sản của công ty này.",
     "vi_sao": "Phương pháp vốn chủ thể hiện phần lãi của tập đoàn trong công ty liên kết bằng một dòng duy nhất: \"Phần lãi, lỗ trong công ty liên kết\". Nếu giá mua cao hơn phần tài sản thuần thì LTTM nằm trong giá trị đầu tư và không phân bổ (TT202 Điều 62 khoản 3 điểm a; Điều 65).",
-    "cach_nghi": "Phần lãi năm nay = tỷ lệ × lợi nhuận sau thuế năm nay của công ty liên kết (WP 23700.T04). Ghi Nợ 222, Có dòng lãi từ công ty liên kết.",
+    "cach_nghi": "Phần lãi năm nay = tỷ lệ × lợi nhuận sau thuế năm nay của công ty liên kết (WP 23700.T04). Ghi Nợ 222, Có Phần lãi trong công ty liên kết (PL, mã số 27).",
     "neu_khong": "Lợi nhuận hợp nhất thiếu phần lãi từ công ty liên kết, giá trị khoản đầu tư bị giữ ở giá gốc."
   },
   "E17": {

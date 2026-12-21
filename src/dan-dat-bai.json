@@ -46,15 +46,15 @@
    "n": "Không có chỗ để ghi phương pháp vốn chủ ở bước sau; khoản đầu tư liên kết bị trình bày thành đầu tư khác."
   },
   "Tính theo vốn chủ": {
-   "t": "Sau khi chuyển sang 222, khoản đầu tư vẫn đang ở giá gốc. Từ ngày đầu tư, phần của Cát Tường trong lãi của công ty liên kết là 40 các năm trước và 20 năm nay.",
+   "t": "Sau khi chuyển sang 222, khoản đầu tư vẫn đang ở giá gốc. Từ ngày tập đoàn có ảnh hưởng đáng kể, phần của Cát Tường trong lãi của công ty liên kết là 40 các năm trước và 20 năm nay.",
    "v": "Đây là bước Make up: bổ sung phương pháp vốn chủ mà đơn vị chưa làm. Khoản đầu tư do Cát Tường nắm, mà Cát Tường có 30% NCI, nên phần lãi các năm trước cũng phải chia cho NCI (TT202 Điều 62 khoản 1).",
-   "c": "Tăng đầu tư 40 + 20 = 60 (Nợ 222). Lãi các năm trước 40: 70% = 28 vào 421, 30% = 12 vào NCI (429). Lãi năm nay 20 vào dòng Phần lãi liên kết; phần 6 của NCI sẽ nằm trong lợi nhuận của NCI năm nay.",
+   "c": "Tăng đầu tư 40 + 20 = 60 (Nợ 222). Lãi các năm trước 40: 70% = 28 vào 421, 30% = 12 vào NCI (429). Lãi năm nay 20 vào dòng Phần lãi liên kết (PL, mã số 27); phần 6 của NCI tách bằng bút toán riêng ngay bên dưới.",
    "n": "Thiếu phần lãi liên kết; NCI không nhận phần lãi của mình."
   },
   "Đảo vốn chủ của đơn vị": {
    "t": "Một đơn vị đã tự ghi khoản đầu tư theo vốn chủ và đã tăng giá trị 50: 30 của các năm trước, 20 năm nay. Nhưng trên tập đoàn khoản này là công ty con hoặc đầu tư khác.",
-   "v": "Đây là bước Revert. Công ty con sẽ được hợp nhất từng dòng, còn đầu tư khác thì giữ ở giá gốc, nên phần vốn chủ đơn vị đã ghi phải đảo hết, nếu không lãi bị tính hai lần (TT202 Điều 10 khoản 11, Điều 16).",
-   "c": "Đảo đúng từng phần: Nợ 421 số 30 (các năm trước), Nợ LK số 20 (năm nay); Có 222 số 50.",
+   "v": "Đây là bước Revert. Công ty con sẽ được hợp nhất từng dòng, còn đầu tư khác thì giữ ở giá gốc, nên phần vốn chủ đơn vị đã ghi phải đảo hết, nếu không lãi bị tính hai lần (TT202 Điều 46 khoản 1 điểm c, khoản 2 điểm d).",
+   "c": "Đảo đúng từng phần: Nợ 421 số 30 (các năm trước), Nợ LK (PL, mã số 27) số 20 (năm nay); Có 222 số 50.",
    "n": "Lãi của đơn vị bị đầu tư được tính hai lần: một lần qua cộng từng dòng (nếu là con), một lần qua phần lãi liên kết."
   }
  },
