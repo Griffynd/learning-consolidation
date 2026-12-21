@@ -434,10 +434,10 @@ const GHI_CHU_LT = {
     </ul>`,
   'Vốn công ty con biến động': () => `<h3>Trích quỹ khen thưởng, phúc lợi trước hay sau ngày kết thúc kỳ kế toán</h3>
     ${table(['Tại 31/12/N, trên BCTC của công ty con', 'BCTC hợp nhất năm N', 'Căn cứ TT202'], [
-      ['Đã trích, kể cả tạm trích trong năm', 'Không trích thêm. Chỉ chuyển phần NCI phải chịu: Nợ 429 / Có 421', 'Điều 25 khoản 2, TT43/2026 sửa'],
-      ['Chưa trích, sang năm N+1 mới quyết định', 'Công ty mẹ vẫn phải ước tính số trích của năm N theo điều lệ: Nợ 421 phần của mẹ, Nợ 429 phần của NCI / Có 353', 'Điều 23 khoản 2; Điều 25 khoản 1']])}
+      ['Đã trích theo điều lệ', 'Không trích thêm. Chỉ chuyển phần NCI phải chịu: Nợ 429 / Có 421', 'Điều 25 khoản 2, TT43/2026 sửa'],
+      ['Chưa trích số phải trích theo điều lệ', 'Công ty mẹ phải ước tính số công ty con phải trích trong năm N: Nợ 421 phần của mẹ, Nợ 429 phần của NCI / Có 353', 'Điều 23 khoản 2; Điều 25 khoản 1']])}
     <ul>
-      <li><b>Khác với cổ tức:</b> cổ tức công bố sau 31/12/N thì không ghi vào năm N (VAS 23 đoạn 10). Quỹ khen thưởng, phúc lợi chưa trích thì vẫn phải ước tính vào năm N.</li>
+      <li><b>Khác với cổ tức:</b> cổ tức công bố sau 31/12/N thì không ghi vào năm N (VAS 23 đoạn 10). Quỹ khen thưởng, phúc lợi phải trích theo điều lệ mà công ty con chưa trích thì vẫn phải ước tính vào năm N.</li>
       <li><b>Năm N+1, khi công ty con đã trích trên sổ:</b> làm theo dòng thứ nhất, không lập lại bút toán ước tính, nếu không quỹ bị ghi hai lần.</li>
       <li><b>Quỹ đầu tư phát triển (414):</b> không thuộc quy định ước tính này. Trích quỹ chỉ chuyển từ 421 sang 414, tổng vốn chủ của công ty con không đổi.</li>
     </ul>
