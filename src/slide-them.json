@@ -72,6 +72,36 @@
      ]
     ]
    }
+  },
+  {
+   "t": "Không hoạt động liên tục: lập báo cáo",
+   "y": [
+    "Dấu hiệu: trong 12 tháng dự kiến giải thể, phá sản, ngừng hoạt động hoặc thu hẹp đáng kể quy mô (TT99 Điều 24)."
+   ],
+   "bang": {
+    "cot": [
+     "Báo cáo",
+     "Chỉ công ty con",
+     "Công ty mẹ"
+    ],
+    "dong": [
+     [
+      "BCTC của chính đơn vị đó",
+      "Mẫu DNKLT, đánh giá lại",
+      "Mẫu DNKLT, đánh giá lại"
+     ],
+     [
+      "BCTC hợp nhất",
+      "Vẫn lập; còn kiểm soát thì vẫn hợp nhất",
+      "Vẫn lập, trên cơ sở không hoạt động liên tục"
+     ],
+     [
+      "LTTM",
+      "Xét tổn thất LTTM của con đó",
+      "Ghi hết LTTM của mọi con vào 642"
+     ]
+    ]
+   }
   }
  ],
  "Bảng tách chênh lệch đầu tư": [
@@ -138,6 +168,28 @@
      ]
     }
    ]
+  },
+  {
+   "t": "Trích quỹ khen thưởng trước hay sau ngày cuối kỳ",
+   "y": [
+    "Khác cổ tức: quỹ chưa trích thì công ty mẹ vẫn phải ước tính vào năm N (TT202 Điều 25)."
+   ],
+   "bang": {
+    "cot": [
+     "Tại 31/12/N, công ty con",
+     "Hợp nhất năm N"
+    ],
+    "dong": [
+     [
+      "Đã trích",
+      "Nợ 429 / Có 421: phần NCI phải chịu"
+     ],
+     [
+      "Chưa trích, năm sau mới quyết định",
+      "Ước tính: Nợ 421, Nợ 429 / Có 353"
+     ]
+    ]
+   }
   }
  ],
  "Đổi trạng thái": [
@@ -314,6 +366,34 @@
      ]
     }
    ]
+  }
+ ],
+ "Cổ tức nội bộ": [
+  {
+   "t": "Chia cổ tức trước hay sau ngày cuối kỳ",
+   "y": [
+    "Kỳ kết thúc 31/12/N. Mốc ghi sổ là ngày phát sinh quyền nhận và nghĩa vụ trả, không phải ngày trả tiền."
+   ],
+   "bang": {
+    "cot": [
+     "Phát sinh quyền, nghĩa vụ",
+     "Hợp nhất năm N"
+    ],
+    "dong": [
+     [
+      "Đến 31/12/N",
+      "Loại cổ tức; chưa trả tiền thì loại thêm Nợ 332 / Có 138"
+     ],
+     [
+      "Sau 31/12/N, trước ngày phát hành BCTC",
+      "Không ghi, chỉ thuyết minh (VAS 23 đoạn 10, 11)"
+     ],
+     [
+      "Sau ngày phát hành BCTC",
+      "Không ảnh hưởng năm N"
+     ]
+    ]
+   }
   }
  ]
 }
