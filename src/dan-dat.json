@@ -135,7 +135,7 @@
   "E17": {
     "tinh_huong": "Công ty liên kết chia cổ tức, đơn vị nắm cổ phần ghi thu nhập cổ tức (515) trên sổ riêng.",
     "vi_sao": "Theo phương pháp vốn chủ, tập đoàn đã ghi phần lãi khi công ty liên kết làm ra lãi (E16). Cổ tức chỉ là nhận lại một phần giá trị đầu tư bằng tiền, không phải thu nhập mới (TT202 Điều 66 khoản 1 điểm d; VAS 07 đoạn 06).",
-    "cach_nghi": "Ghi Nợ 515 (loại thu nhập cổ tức), Có 222 (giảm giá trị khoản đầu tư), đúng số cổ tức đã nhận.",
+    "cach_nghi": "Ghi Nợ 515 (loại thu nhập cổ tức), Có 222 (giảm giá trị khoản đầu tư), đúng số cổ tức được chia. Ghi khi có quyền nhận, không đợi tiền về.",
     "neu_khong": "Lãi từ công ty liên kết bị tính hai lần (một lần qua E16, một lần qua cổ tức), giá trị khoản đầu tư bị cao."
   },
   "E18": {
