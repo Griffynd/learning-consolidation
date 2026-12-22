@@ -11,7 +11,7 @@
                     "y": [
                         "Trình bày cả tập đoàn như một doanh nghiệp duy nhất.",
                         "Mọi quan hệ bên trong tập đoàn phải được loại bỏ: đầu tư và vốn, mua bán, công nợ, vay, cổ tức nội bộ.",
-                        "Căn cứ: Thông tư 202/2014/TT-BTC, VAS 25 (hợp nhất), VAS 07 (công ty liên kết); chế độ kế toán TT99/2025, áp dụng từ năm 2026."
+                        "Căn cứ: TT202/2014 và TT43/2026 sửa đổi, VAS 25 (hợp nhất), VAS 07 (liên kết), VAS 11 (hợp nhất kinh doanh); chế độ kế toán TT99/2025, áp dụng từ năm 2026."
                     ]
                 },
                 {
@@ -19,7 +19,7 @@
                     "y": [
                         "Công ty mẹ: Đại An. Ngày mua các khoản đầu tư: 31/12/2025.",
                         "11 công ty con và cháu được hợp nhất, trong đó có ngân hàng Ngọc Ánh (51%).",
-                        "6 công ty liên kết (23% đến 36%) dùng phương pháp vốn chủ, không cộng ngang."
+                        "6 công ty liên kết (biểu quyết 23% đến 36%) dùng phương pháp vốn chủ, không cộng ngang."
                     ],
                     "bang": {
                         "cot": [
@@ -63,6 +63,7 @@
                         "Đối chiếu, chốt số"
                     ],
                     "y": [
+                        "Bút toán hợp nhất chỉ ghi trên bảng hợp nhất, không ghi vào sổ của công ty mẹ hay công ty con.",
                         "Làm năm 2026 (năm đầu sau ngày mua) trước, chốt số.",
                         "Năm 2027 bắt đầu lại từ cộng ngang, ghi lại các điều chỉnh năm trước để đầu kỳ khớp số đã chốt."
                     ]
@@ -79,19 +80,36 @@
                     "t": "Loại trừ đầu tư và lợi thế thương mại",
                     "y": [
                         "Khoản đầu tư của mẹ và vốn của con tại ngày mua là hai mặt của cùng một số: xóa cùng nhau.",
-                        "LTTM = Giá gốc − Tỷ lệ sở hữu × Tài sản thuần tại ngày mua.",
-                        "Phân bổ LTTM tối đa 10 năm (TT202 Điều 10 khoản 9 điểm a). Tập đoàn mẫu: LTTM gốc 1.411,78, phân bổ 141,18 mỗi năm."
+                        "LTTM = Giá gốc − Tỷ lệ sở hữu × Giá trị hợp lý của tài sản thuần tại ngày mua.",
+                        "Phân bổ LTTM tối đa 10 năm (TT202 Điều 10 khoản 9 điểm a). Tập đoàn mẫu: LTTM gốc 1.411,78, phân bổ 141,18 mỗi năm.",
+                        "Lãi của con sau ngày mua không loại, mà chia cho công ty mẹ và NCI theo tỷ lệ."
+                    ]
+                },
+                {
+                    "t": "Đầu tư và LTTM: bút toán",
+                    "y": [
+                        "Ghi trên bảng hợp nhất. Sửa số của: 221 của Đại An; 411, 421 của Cát Tường."
                     ],
                     "bt": [
                         {
-                            "ten": "Loại trừ đầu tư tại ngày mua",
+                            "ten": "Loại trừ đầu tư vào Cát Tường (Đại An nắm 70%)",
                             "no": [
-                                "411, 421 – Vốn và lãi của con tại ngày mua",
-                                "279 – Lợi thế thương mại"
+                                "411 – Vốn của Cát Tường tại ngày mua: 4.402",
+                                "421 – Lãi của Cát Tường tại ngày mua: 880",
+                                "279 – Lợi thế thương mại: 147,6"
                             ],
                             "co": [
-                                "221 – Đầu tư vào công ty con",
-                                "429 – Lợi ích cổ đông không kiểm soát"
+                                "221 – Đầu tư vào công ty con: 3.845",
+                                "429 – NCI (30%): 1.584,6"
+                            ]
+                        },
+                        {
+                            "ten": "Phân bổ LTTM năm nay, cả tập đoàn",
+                            "no": [
+                                "642 – Chi phí quản lý: 141,18"
+                            ],
+                            "co": [
+                                "279 – Lợi thế thương mại: 141,18"
                             ]
                         }
                     ]
@@ -102,7 +120,43 @@
                         "Cát Tường bán hàng cho Đại An, biên lãi 20%. Với tập đoàn, lãi chỉ có khi hàng bán ra ngoài.",
                         "Loại doanh thu và giá vốn nội bộ; loại lãi trong tồn kho cuối kỳ kèm thuế hoãn lại (TT202 Điều 26).",
                         "Ví dụ 2026: tồn 3.750 × 20% = 750 lãi chưa thực hiện, thuế hoãn lại 150, sau thuế 600.",
-                        "Năm sau hoàn nhập phần lãi đầu kỳ khi hàng đã bán ra ngoài."
+                        "Năm sau hoàn nhập phần lãi đầu kỳ khi hàng đã bán ra ngoài.",
+                        "Bán lỗ: giá trị thuần có thể thực hiện lớn hơn giá gốc bên bán thì loại lỗ; nhỏ hơn thì giữ lỗ, chỉ loại doanh thu và giá vốn."
+                    ]
+                },
+                {
+                    "t": "Hàng tồn kho nội bộ: bút toán 2026",
+                    "y": [
+                        "Ghi trên bảng hợp nhất. Sửa số của: 511, 632 của Cát Tường; 632, 156 của Đại An."
+                    ],
+                    "bt": [
+                        {
+                            "ten": "Loại doanh thu, giá vốn nội bộ",
+                            "no": [
+                                "511 – Doanh thu: 7.500"
+                            ],
+                            "co": [
+                                "632 – Giá vốn: 7.500"
+                            ]
+                        },
+                        {
+                            "ten": "Loại lãi chưa thực hiện cuối kỳ",
+                            "no": [
+                                "632 – Giá vốn: 750"
+                            ],
+                            "co": [
+                                "156 – Hàng tồn kho: 750"
+                            ]
+                        },
+                        {
+                            "ten": "Thuế hoãn lại",
+                            "no": [
+                                "243 – Tài sản thuế hoãn lại: 150"
+                            ],
+                            "co": [
+                                "821 – Chi phí thuế: 150"
+                            ]
+                        }
                     ]
                 },
                 {
@@ -111,8 +165,87 @@
                         "Phải thu và phải trả trong tập đoàn bù trừ về 0.",
                         "Hai bên ghi lệch: tìm nguyên nhân trước (tiền đang chuyển, ghi nhầm đối tượng), không bù trừ cho khớp.",
                         "Lập ma trận công nợ theo từng cặp: tổng khớp vẫn có thể che lỗi (TT202 Điều 32 khoản 2).",
-                        "Vay nội bộ (TT202 Điều 31): loại cả gốc vay và lãi vay, phân loại ngắn hạn, dài hạn giống nhau ở hai bên."
+                        "Vay nội bộ (TT202 Điều 31): loại cả gốc vay và lãi vay, phân loại ngắn hạn, dài hạn giống nhau ở hai bên.",
+                        "Với công ty ngoài tập đoàn: mỗi đơn vị tự bù trừ 131 với 331 của cùng một công ty nếu đủ điều kiện; không bù trừ giữa hai đơn vị (TT99 Điều 20 khoản 5)."
                     ]
+                },
+                {
+                    "t": "Công nợ nội bộ: bút toán",
+                    "y": [
+                        "Ghi trên bảng hợp nhất. Sửa số của: 331, 338 của Đại An; 131, 138 của Cát Tường.",
+                        "Lệch thì sửa trước. Ví dụ 2027 lệch 150 do tiền đang chuyển: Nợ 113 / Có 131 là 150."
+                    ],
+                    "bt": [
+                        {
+                            "ten": "Mua bán hàng 2026",
+                            "no": [
+                                "331 – Phải trả người bán: 2.250"
+                            ],
+                            "co": [
+                                "131 – Phải thu khách hàng: 2.250"
+                            ]
+                        },
+                        {
+                            "ten": "Chi hộ 2026",
+                            "no": [
+                                "338 – Phải trả khác: 450"
+                            ],
+                            "co": [
+                                "138 – Phải thu khác: 450"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "t": "Vay nội bộ và ngân hàng con: bút toán",
+                    "y": [
+                        "Ghi trên bảng hợp nhất. Số của năm 2026.",
+                        "Ngân hàng con ghi thu lãi là doanh thu, chi lãi là giá vốn nên tài khoản loại trừ khác khoản vay thường."
+                    ],
+                    "bang": {
+                        "rong": [
+                            0.44,
+                            0.4,
+                            0.16
+                        ],
+                        "cot": [
+                            "Giao dịch",
+                            "Bút toán",
+                            "Số tiền"
+                        ],
+                        "dong": [
+                            [
+                                "Khoản vay nội bộ",
+                                "Nợ 341 / Có 1283",
+                                "7.500"
+                            ],
+                            [
+                                "Lãi vay nội bộ",
+                                "Nợ 515 / Có 635",
+                                "600"
+                            ],
+                            [
+                                "Đại An gửi tiền tại Ngọc Ánh",
+                                "Nợ Tiền gửi của khách hàng / Có 112",
+                                "3.000"
+                            ],
+                            [
+                                "Lãi tiền gửi đó",
+                                "Nợ 515 / Có 632",
+                                "120"
+                            ],
+                            [
+                                "Ngọc Ánh cho Gia Hưng vay",
+                                "Nợ 341 / Có 1283",
+                                "2.000"
+                            ],
+                            [
+                                "Lãi cho vay đó",
+                                "Nợ 511 / Có 635",
+                                "180"
+                            ]
+                        ]
+                    }
                 },
                 {
                     "t": "Cổ tức nội bộ",
@@ -123,12 +256,51 @@
                     ]
                 },
                 {
+                    "t": "Cổ tức nội bộ: bút toán",
+                    "y": [
+                        "Ghi trên bảng hợp nhất. Sửa số của: 515, 138 của bên nhận; 421, 332 của bên chia.",
+                        "Ghi khi đã có quyền nhận, không đợi trả tiền."
+                    ],
+                    "bt": [
+                        {
+                            "ten": "Cát Tường chia cổ tức 80 năm 2027",
+                            "no": [
+                                "515 – Doanh thu tài chính của Đại An (70%): 56",
+                                "429 – NCI (30%): 24"
+                            ],
+                            "co": [
+                                "421 – LNCPP của Cát Tường: 80"
+                            ]
+                        },
+                        {
+                            "ten": "Thêm khi đã có quyền nhận nhưng chưa trả tiền",
+                            "no": [
+                                "332 – Phải trả cổ tức, lợi nhuận"
+                            ],
+                            "co": [
+                                "138 – Phải thu khác"
+                            ]
+                        }
+                    ]
+                },
+                {
                     "t": "Lợi ích cổ đông không kiểm soát (NCI)",
                     "y": [
                         "Công ty con hợp nhất 100% số liệu, rồi tách phần không thuộc công ty mẹ sang NCI.",
                         "NCI = phần tài sản thuần tại ngày mua + phần lãi sau ngày mua − cổ tức đã nhận.",
                         "Lãi chưa thực hiện nằm ở con bán hàng thì NCI chịu phần tương ứng (TT202 Điều 26 khoản 1).",
                         "NCI nằm trong vốn chủ sở hữu và có thể âm khi con lỗ lớn (TT202 Điều 21 khoản 1, 2)."
+                    ],
+                    "bt": [
+                        {
+                            "ten": "Tách lãi năm 2026 của NCI, ghi trên bảng hợp nhất",
+                            "no": [
+                                "LNST của cổ đông không kiểm soát (PL, mã số 62): 635,19"
+                            ],
+                            "co": [
+                                "429 – Lợi ích cổ đông không kiểm soát: 635,19"
+                            ]
+                        }
                     ]
                 },
                 {
@@ -136,7 +308,43 @@
                     "y": [
                         "Không cộng ngang. Khoản đầu tư ghi giá gốc, tăng theo phần lãi, giảm theo cổ tức được chia.",
                         "LTTM của liên kết nằm trong giá trị đầu tư, không phân bổ (TT202 Điều 62, Điều 65).",
-                        "Lỗ vượt giá trị đầu tư: ghi đến 0 rồi dừng, trừ khi có nghĩa vụ trả thay (TT202 Điều 62 khoản 8)."
+                        "Lỗ vượt giá trị đầu tư: ghi đến 0 rồi dừng, không ghi số âm (TT202 Điều 62 khoản 8).",
+                        "Trả nợ thay cho liên kết thì ghi riêng: vào chi phí nếu đã cam kết gánh lỗ hoặc không đòi lại; vào phải thu nếu liên kết cam kết hoàn trả (TT202 Điều 66, TT43/2026 sửa)."
+                    ]
+                },
+                {
+                    "t": "Công ty liên kết: bút toán 2027",
+                    "y": [
+                        "Ghi trên bảng hợp nhất. Ví dụ Đức Thành, Đại An nắm 30%."
+                    ],
+                    "bt": [
+                        {
+                            "ten": "Phần lãi các năm trước",
+                            "no": [
+                                "222 – Đầu tư vào liên kết: 49,44"
+                            ],
+                            "co": [
+                                "421 – LNCPP: 49,44"
+                            ]
+                        },
+                        {
+                            "ten": "Phần lãi năm nay",
+                            "no": [
+                                "222 – Đầu tư vào liên kết: 53,28"
+                            ],
+                            "co": [
+                                "Phần lãi trong công ty liên kết (PL, mã số 27): 53,28"
+                            ]
+                        },
+                        {
+                            "ten": "Cổ tức đã có quyền nhận",
+                            "no": [
+                                "515 – Doanh thu tài chính: 15"
+                            ],
+                            "co": [
+                                "222 – Đầu tư vào liên kết: 15"
+                            ]
+                        }
                     ]
                 },
                 {
@@ -151,9 +359,47 @@
                     "t": "Mang số chốt 2026 sang 2027",
                     "y": [
                         "Bảng hợp nhất không có số dư đầu kỳ để kế thừa: mỗi năm bắt đầu lại từ cộng ngang.",
-                        "Ghi lại các điều chỉnh năm trước vào lợi nhuận chưa phân phối (bút toán có chữ a).",
-                        "Ví dụ: LTTM đã phân bổ, lãi chưa thực hiện đầu kỳ, phần lãi liên kết lũy kế, NCI đầu kỳ."
-                    ]
+                        "Ghi lại các điều chỉnh năm trước vào lợi nhuận chưa phân phối (bút toán có chữ a)."
+                    ],
+                    "bang": {
+                        "rong": [
+                            0.44,
+                            0.4,
+                            0.16
+                        ],
+                        "cot": [
+                            "Điều chỉnh các năm trước, ghi năm 2027",
+                            "Bút toán",
+                            "Số tiền"
+                        ],
+                        "dong": [
+                            [
+                                "LTTM đã phân bổ năm 2026",
+                                "Nợ 421 / Có 279",
+                                "141,18"
+                            ],
+                            [
+                                "Lãi tồn kho đầu kỳ, hàng đã bán",
+                                "Nợ 421 / Có 632",
+                                "750"
+                            ],
+                            [
+                                "Thuế hoãn lại của khoản trên",
+                                "Nợ 821 / Có 421",
+                                "150"
+                            ],
+                            [
+                                "Lãi của NCI năm 2026",
+                                "Nợ 421 / Có 429",
+                                "635,19"
+                            ],
+                            [
+                                "Phần lãi 6 công ty liên kết năm 2026",
+                                "Nợ 222 / Có 421",
+                                "118,72"
+                            ]
+                        ]
+                    }
                 },
                 {
                     "t": "Báo cáo hợp nhất và kiểm tra",
@@ -162,6 +408,56 @@
                         "Kiểm tra: Nợ = Có trên từng bút toán; tài sản = nguồn vốn; công nợ nội bộ còn 0.",
                         "Lợi nhuận chia hai phần: thuộc công ty mẹ và thuộc cổ đông không kiểm soát."
                     ]
+                },
+                {
+                    "t": "Kết quả của tập đoàn mẫu",
+                    "y": [
+                        "Đơn vị: triệu VND. Làm đúng hết các bút toán thì ra các số này."
+                    ],
+                    "bang": {
+                        "cot": [
+                            "Chỉ tiêu hợp nhất",
+                            "2026",
+                            "2027"
+                        ],
+                        "dong": [
+                            [
+                                "Tổng tài sản = tổng nguồn vốn",
+                                "195.618,76",
+                                "207.191,81"
+                            ],
+                            [
+                                "Lợi thế thương mại còn lại",
+                                "1.270,6",
+                                "1.129,42"
+                            ],
+                            [
+                                "Đầu tư vào công ty liên kết",
+                                "1.438,72",
+                                "1.532,99"
+                            ],
+                            [
+                                "NCI trong vốn chủ sở hữu",
+                                "8.811,96",
+                                "9.527,2"
+                            ],
+                            [
+                                "Lợi nhuận sau thuế",
+                                "9.135,34",
+                                "10.926,79"
+                            ],
+                            [
+                                "Trong đó của công ty mẹ",
+                                "8.500,16",
+                                "9.965,66"
+                            ],
+                            [
+                                "Trong đó của NCI",
+                                "635,19",
+                                "961,13"
+                            ]
+                        ]
+                    }
                 },
                 {
                     "t": "Ghi nhớ",
@@ -204,7 +500,12 @@
                 {
                     "t": "Danh sách bài",
                     "bang": {
-                        "rong": [0.27, 0.13, 0.6], "cot": [
+                        "rong": [
+                            0.27,
+                            0.13,
+                            0.6
+                        ],
+                        "cot": [
                             "Nhóm",
                             "Bài",
                             "Nội dung"
@@ -258,7 +559,7 @@
                 {
                     "t": "Bắt đầu",
                     "y": [
-                        "Trang đầu: Bắt đầu học hoặc Xem slide.",
+                        "Trang đầu: Bắt đầu học, Hướng dẫn học hoặc Slide tổng quan.",
                         "Đăng nhập bằng tài khoản được cấp. Tiến độ, câu trả lời và ghi chú lưu theo tài khoản, học tiếp được trên máy khác.",
                         "Chưa đăng nhập được thì tiến độ chỉ lưu trên trình duyệt đang dùng."
                     ]
@@ -306,10 +607,6 @@
                             [
                                 "Ẩn ghi chú",
                                 "Ẩn, hiện toàn bộ ghi chú"
-                            ],
-                            [
-                                "Slide bài này",
-                                "Mở bộ slide tóm tắt của bài"
                             ],
                             [
                                 "Chọn từng bút toán",
