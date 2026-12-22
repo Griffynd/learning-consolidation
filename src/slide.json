@@ -134,7 +134,7 @@
                 {
                     "t": "Công ty liên kết: phương pháp vốn chủ",
                     "y": [
-                        "Không cộng ngang. Khoản đầu tư ghi giá gốc, tăng theo phần lãi, giảm theo cổ tức nhận.",
+                        "Không cộng ngang. Khoản đầu tư ghi giá gốc, tăng theo phần lãi, giảm theo cổ tức được chia.",
                         "LTTM của liên kết nằm trong giá trị đầu tư, không phân bổ (TT202 Điều 62, Điều 65).",
                         "Lỗ vượt giá trị đầu tư: ghi đến 0 rồi dừng, trừ khi có nghĩa vụ trả thay (TT202 Điều 62 khoản 8)."
                     ]
