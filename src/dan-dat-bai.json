@@ -103,29 +103,11 @@
    "c": "So phần của mẹ trong tài sản thuần trước và sau giao dịch, chênh 75. Ghi Nợ 421 (mẹ giảm), Có 429 (NCI tăng tương ứng). Các kỳ sau mang sang qua 421 lũy kế.",
    "n": "Vốn chủ của mẹ và NCI bị chia sai."
   },
-  "Trình bày là cổ phiếu quỹ": {
-   "t": "Bảo Tín (con) mua cổ phiếu của Đại An (mẹ) với giá 100 và ghi là đầu tư góp vốn (228).",
-   "v": "Với tập đoàn, đây là việc tập đoàn mua lại cổ phiếu của chính mình, tức cổ phiếu quỹ, không phải khoản đầu tư ra ngoài (TT202 Điều 17 khoản 3).",
-   "c": "Ghi Nợ 419 (giảm vốn chủ), Có 228 số 100. Nếu mẹ không phải công ty cổ phần thì thuyết minh rõ đây là vốn góp do công ty con nắm.",
-   "n": "Tài sản và vốn chủ hợp nhất cùng bị cao lên 100."
-  },
-  "Nếu đang ghi là chứng khoán kinh doanh": {
-   "t": "Bảo Tín mua cổ phiếu Đại An 100 để bán lại, ghi là chứng khoán kinh doanh (121).",
-   "v": "Mục đích nắm giữ của Bảo Tín không làm đổi bản chất với tập đoàn: đây vẫn là cổ phiếu của chính tập đoàn (TT202 Điều 17 khoản 3).",
-   "c": "Ghi Nợ 419 (giảm vốn chủ) số 100. Ghi Có 121 số 100 để bỏ khoản chứng khoán kinh doanh.",
-   "n": "Tài sản ngắn hạn và vốn chủ hợp nhất cùng bị cao lên 100."
-  },
-  "Tách cổ tức ưu đãi lũy kế chưa trả": {
-   "t": "Công ty con có cổ phiếu ưu đãi do cổ đông ngoài nắm, cổ tức lũy kế. Các kỳ trước còn 40 cổ tức ưu đãi chưa trả.",
-   "v": "Cổ đông ưu đãi được ưu tiên nhận phần này trước, nên 40 thuộc NCI dù chưa trả. Phải tách ra trước rồi mới chia phần còn lại theo cổ phiếu phổ thông (TT202 Điều 23 khoản 1 điểm b, Điều 24 khoản 1).",
-   "c": "Ghi Nợ 421 số 40, Có 429 số 40. Sau đó mới tính NCI phổ thông trên lợi nhuận còn lại.",
-   "n": "Phần của mẹ bị cao hơn, NCI thấp hơn quyền thật của cổ đông ưu đãi."
-  },
-  "Ước trích trên hợp nhất": {
-   "t": "Công ty con chưa trích quỹ khen thưởng, phúc lợi nhưng chắc chắn sẽ trích 100 từ lợi nhuận năm nay.",
-   "v": "Quỹ này là nghĩa vụ với người lao động, làm giảm lợi nhuận còn lại cho chủ sở hữu. Phần giảm đó do cả mẹ và NCI cùng chịu theo tỷ lệ sở hữu (TT202 Điều 23, Điều 25).",
-   "c": "Chia 100 theo tỷ lệ 70:30. Ghi Nợ 421 số 70, Nợ 429 số 30; Có 353 số 100.",
-   "n": "Thiếu một khoản phải trả; lợi nhuận chưa phân phối và NCI bị cao."
+  "Tách phần lãi của NCI, gồm cổ tức ưu đãi": {
+   "t": "Vạn Xuân lãi sau thuế 500. Cổ đông ngoài giữ toàn bộ cổ phiếu ưu đãi (cổ tức 50, phân loại là vốn chủ) và 30% cổ phiếu phổ thông.",
+   "v": "Cổ đông ưu đãi được chia trước, nên 50 thuộc hết về cổ đông ngoài. Chỉ phần còn lại mới chia theo tỷ lệ phổ thông (TT202 Điều 23; Phụ lục 3, ví dụ 7).",
+   "c": "Phần còn lại 500 − 50 = 450. Phần phổ thông của NCI 30% × 450 = 135. Tổng 50 + 135 = 185: Nợ LNST của cổ đông không kiểm soát, Có 429.",
+   "n": "Nếu lấy 30% × 500 = 150 thì NCI thiếu 35 và phần của mẹ cao hơn 35."
   }
  },
  "Đổi trạng thái": {
@@ -158,6 +140,18 @@
    "v": "Không có thay đổi kiểm soát nên không tạo LTTM mới. Theo TT202 Điều 10 khoản 10 đây là giao dịch vốn chủ sở hữu: phần trả cao hơn đi thẳng vào lợi nhuận chưa phân phối.",
    "c": "Loại khoản đầu tư mua thêm (Có 221 số 180), giảm NCI (Nợ 429 số 150), chênh lệch 30 ghi Nợ 421.",
    "n": "Ghi nhầm thành LTTM mới, hoặc NCI vẫn giữ phần đã bán cho mẹ."
+  },
+  "Đưa BCTC riêng về như chưa bán": {
+   "t": "Đại An bán hết 80% An Khê ngày 31/12, thu 1.400. Trên sổ riêng, Đại An đã xóa khoản đầu tư 900 và ghi lãi 500.",
+   "v": "Bán sát ngày lập báo cáo thì hợp nhất An Khê đủ cả năm rồi mới đưa ra. Muốn hợp nhất được thì khoản đầu tư phải còn trên bảng để loại trừ với vốn chủ (TT202 Điều 53 khoản 2 điểm a).",
+   "c": "Ghi ngược bút toán bán: Nợ 221 số 900, Nợ 515 số 500, Có 112 số 1.400.",
+   "n": "Không có khoản đầu tư để loại trừ; KQKD hợp nhất giữ lãi 500 tính theo giá gốc."
+  },
+  "Đưa công ty con đã bán ra khỏi hợp nhất": {
+   "t": "Sau khi hợp nhất cả năm, bảng đang có tài sản 2.000, nợ 500, LTTM 60 và NCI 300 của An Khê, nhưng cuối ngày 31/12 tập đoàn không còn công ty này.",
+   "v": "Mất kiểm soát thì phải bỏ hết tài sản, nợ, LTTM và NCI của công ty đó, rồi ghi lãi theo cơ sở hợp nhất (TT202 Điều 53 khoản 2 điểm d; Phụ lục 3, ví dụ 18d).",
+   "c": "Nợ tiền 1.400, Nợ các khoản nợ 500, Nợ 429 số 300; Có các tài sản 2.000, Có 279 số 60. Phần còn lại là lãi: 2.200 − 2.060 = 140, ghi Có 515.",
+   "n": "Báo cáo hợp nhất vẫn còn tài sản, nợ của công ty đã bán."
   }
  },
  "Chuyển giao trong tập đoàn": {
@@ -172,6 +166,18 @@
    "v": "Tỷ lệ lợi ích của mẹ và NCI trong công ty đổi theo cơ cấu sở hữu mới, nên phần chia vốn chủ giữa mẹ và NCI phải tính lại. Theo số liệu bài, NCI tăng 15 (TT202 Điều 55).",
    "c": "NCI tăng thì phần của mẹ giảm đúng số đó: Nợ 421, Có 429 số 15.",
    "n": "Vốn chủ của mẹ và NCI không phản ánh cơ cấu sở hữu mới."
+  },
+  "Loại trừ đầu tư và lãi của Đại An": {
+   "t": "Đại An bán Phước Long (giá gốc 500) cho Cát Tường giá 900 và ghi lãi 400. Cát Tường đang ghi khoản đầu tư 900.",
+   "v": "Phước Long vẫn trong tập đoàn nên lãi 400 không có thật, LTTM giữ nguyên mức ban đầu 100. Hợp nhất trực tiếp thì loại lãi ngay trong bút toán loại trừ đầu tư (TT202 Điều 56 khoản 2 điểm a, b).",
+   "c": "Nợ vốn chủ tại ngày mua 400, Nợ 279 số 100, Nợ 515 số 400; Có 221 số 900.",
+   "n": "Lợi nhuận hợp nhất cao hơn 400; hoặc LTTM bị tính lại theo giá bán nội bộ."
+  },
+  "Giảm NCI theo cơ cấu mới": {
+   "t": "Cổ đông ngoài giữ 30% Cát Tường. Cát Tường trả 900 để nhận Phước Long, tài sản thuần chỉ 700.",
+   "v": "Phần của cổ đông ngoài trong số Cát Tường trả là 270, trong tài sản thuần nhận về là 210. NCI phải theo tài sản thuần của tập đoàn nên giảm 60 (TT202 Phụ lục 3, ví dụ 20b).",
+   "c": "30% × 900 − 30% × 700 = 60. Nợ 429 số 60, Có 421 số 60.",
+   "n": "NCI là 300, cao hơn 60 so với 30% tài sản thuần thật sự của Cát Tường và Phước Long."
   }
  },
  "Sáp nhập công ty con": {
