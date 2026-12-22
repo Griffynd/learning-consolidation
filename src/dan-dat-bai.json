@@ -378,7 +378,7 @@
    "n": "Thiếu tài sản thuế hoãn lại 20; chi phí thuế cao hơn 20."
   },
   "Đại An cho Bảo Tín thuê tòa nhà": {
-   "t": "Đại An ghi tòa nhà là bất động sản đầu tư (217), vì đang cho Bảo Tín thuê.",
+   "t": "Đại An ghi tòa nhà là bất động sản đầu tư (217), vì đang cho Bảo Tín thuê. Nguyên giá 800, hao mòn lũy kế 300.",
    "v": "VAS 05 đoạn 12: bất động sản cho công ty mẹ hoặc công ty con khác trong tập đoàn thuê không được coi là bất động sản đầu tư trên BCTC hợp nhất của tập đoàn; trên hợp nhất tòa nhà do tập đoàn tự sử dụng nên là TSCĐ.",
    "c": "Chuyển nguyên giá: Nợ 211, Có 217 số 800. Chuyển hao mòn: Nợ 2147, Có 2141 số 300. Doanh thu và chi phí thuê cũng phải loại.",
    "n": "Tài sản bị trình bày sai loại, sai chỉ tiêu trên báo cáo tình hình tài chính."
