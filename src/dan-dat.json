@@ -21,7 +21,7 @@
   "E03": {
     "tinh_huong": "Mỗi công ty con khác đều có cùng tình huống như Cát Tường: công ty mẹ (hoặc công ty con trung gian) ghi khoản đầu tư theo giá gốc, công ty con ghi vốn chủ. Tỷ lệ sở hữu của từng công ty khác nhau.",
     "vi_sao": "Mỗi công ty con phải được loại trừ riêng tại ngày mua, theo đúng tỷ lệ của tập đoàn. Với công ty con cấp 2 (vd Đông Hải do Bảo Tín nắm) hoặc công ty do nhiều đơn vị cùng nắm (Minh Tâm), giá phí và tài sản thuần chia theo phần Đại An thật sự có ở từng đơn vị nắm. Minh Tâm do Đại An nắm 53%, Phú Gia nắm 5%, mà Đại An chỉ có 96% Phú Gia, nên 4% khoản Phú Gia đầu tư thuộc NCI (TT202 Điều 16, 42, 45).",
-    "cach_nghi": "Làm giống E02 cho từng công ty con, số liệu lấy ở bảng WP 23700.T03: LTTM = giá phí − tỷ lệ × tài sản thuần ngày mua; NCI = (1 − tỷ lệ) × tài sản thuần ngày mua. Riêng Minh Tâm cộng vào cả LTTM và NCI phần của cổ đông ngoài Phú Gia: 4% × (5% × 1.368 − 68) = 0,016. Cột Kiểm tra phải báo Khớp trước khi ghi bút toán.",
+    "cach_nghi": "Làm giống E02 cho từng công ty con, số liệu lấy ở bảng WP 23700.T03: LTTM = giá phí − tỷ lệ × tài sản thuần ngày mua; NCI = (1 − tỷ lệ) × tài sản thuần ngày mua. Riêng Minh Tâm cộng vào cả LTTM và NCI phần của cổ đông ngoài Phú Gia: 4% × (5% × 1.368 − 68) = 0,016 (68 là giá gốc khoản Phú Gia đầu tư vào Minh Tâm; 1.368 là tài sản thuần Minh Tâm ngày mua). Cột Kiểm tra phải báo Khớp trước khi ghi bút toán.",
     "neu_khong": "Công ty con nào chưa được loại trừ thì khoản đầu tư và vốn của nó bị tính trùng trên báo cáo hợp nhất."
   },
   "E04a": {
