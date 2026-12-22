@@ -370,6 +370,12 @@ button.wp { border: 0; cursor: pointer; font-family: inherit; }
 .n-tach { margin: 0 0 8px; border: 1px solid var(--ke); border-radius: var(--bo); padding: 0 12px; }
 .n-tach > summary { padding: 8px 0; cursor: pointer; }
 @media (max-width: 640px) { .n-ba { min-width: 0; } .n-ba thead { display: none; } .n-ba tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--ke); } .n-ba td, .n-ba td.l { display: block; border: 0; padding: 2px 0; position: static; } .n-ba td:first-child { font-weight: 600; } }
+/* v136 (Ngo Ba Hung 2026-12-22): to noi cau can chu y; bang but toan mang sang, cua nam, tong final */
+.chu-y { padding: 6px 12px; background: var(--vang-nen); border-left: 3px solid #B8860B; border-radius: 0 var(--bo) var(--bo) 0; } li.chu-y { margin: 6px 0; }
+.chu-y-n { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 10px; background: #7A5600; color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.6; vertical-align: 1px; }
+.bt-dau td { background: var(--thong-nhat) !important; } .bt-dau small { display: block; font-weight: 400; color: var(--muc-nhat); } .bang-bt, .bang-bt + .unit { max-width: 720px; }
+.card h4.bt-1, .card h4.bt-2, .card h4.bt-3 { margin-top: 28px; padding: 6px 12px; border-left: 4px solid var(--thong); background: var(--thong-nhat); } .card h4.bt-1 { border-color: #B8860B; background: var(--vang-nen); }
+.bang-final td:nth-child(n+4) { font-weight: 700; background: var(--vang-nen); } .ct-bt { margin-top: 12px; }
 
 </style>
 <script>try{if(!JSON.parse(localStorage.getItem('hoc-hop-nhat-phien')))throw 0}catch(e){document.documentElement.classList.add('khoa')}</script>
@@ -1691,11 +1697,33 @@ function nhanMangSang(e) {
   if (g) return `<p class="mang-sang"><b>Mang sang từ năm ${year - 1}.</b> Gốc là ${g.id} năm ${year - 1}: ${noCo(g)}, số ${soVN(soBt(g))}.<br><b>Trong số tổng năm ${year}:</b> ${e.dong.map(l => { const c = dauTk(l.tk); return `${l.tk} là ${soVN(c * D.hop_nhat[year][l.tk])}${l.tk === '421' ? ' (chưa cộng lãi năm nay)' : ''}, đã gồm ${coDau(c * (l.no - l.co))} của bút toán này`; }).join('; ')}.</p>`;
   return laLapLai(e) ? `<p class="mang-sang"><b>Lặp lại từ năm ${year - 1}.</b> Ghi y như năm trước, cùng tài khoản, cùng số.</p>` : '';
 }
-function tomTatMangSang(list) {
-  const ms = list.filter(gocMangSang), ll = list.filter(laLapLai), nay = list.filter(e => !gocMangSang(e) && !laLapLai(e));
-  if (!ms.length && !ll.length) return '';
-  const ma = l => l.map(e => e.id).join(', ');
-  return `<ul class="why">${ll.length ? `<li><b>Lặp lại từ năm ${year - 1}:</b> ${ma(ll)}.</li>` : ''}${ms.length ? `<li><b>Mang sang từ năm ${year - 1}:</b> ${ma(ms)}.</li>` : ''}${nay.length ? `<li><b>Của năm ${year}:</b> ${ma(nay)}.</li>` : ''}</ul>`;
+// v136 (Ngo Ba Hung 2026-12-22): nam 2027 tach bang 1 (but toan nam truoc mang sang), bang 2 (but toan cua nam nay), bang 3 (tong final)
+const tuNamTruoc = e => laLapLai(e) || !!gocMangSang(e);
+const btNo = (e, tk) => e.dong.reduce((s, l) => s + (l.tk === tk ? l.no - l.co : 0), 0);
+function bangBt(list, cot) {
+  const tong = k => list.reduce((s, e) => s + e.dong.reduce((a, l) => a + l[k], 0), 0);
+  return `${UNIT('triệu VND')}<div class="scroll bang-bt"><table><thead><tr><th class="l">Bút toán, tài khoản</th><th>Nợ</th><th>Có</th></tr></thead><tbody>${list.map(e =>
+    `<tr class="bt-dau"><td class="l" colspan="3"><b>${e.id}. ${e.tieu_de}</b>${cot ? `<small>${cot(e)}</small>` : ''}</td></tr>` + e.dong.map(l => `<tr><td class="l">${l.no ? 'Nợ' : 'Có'} ${l.tk} – ${accName[l.tk]}${CT_BC[l.tk] || ''}</td><td>${fmt(l.no)}</td><td>${fmt(l.co)}</td></tr>`).join('')).join('')}
+    <tr class="total"><td class="l">Cộng</td><td>${fmt(tong('no'))}</td><td>${fmt(tong('co'))}</td></tr></tbody></table></div>`;
+}
+const gocBt = e => { const g = gocMangSang(e); return g ? `Ghi lại từ ${g.id} năm ${year - 1}: ${noCo(g)}` : `Ghi y như năm ${year - 1}`; };
+function bangTongBt(list) {
+  const a = list.filter(tuNamTruoc), b = list.filter(e => !tuNamTruoc(e)), cong = (l, tk) => l.reduce((s, e) => s + btNo(e, tk), 0);
+  const rows = D.tai_khoan.filter(x => list.some(e => e.dong.some(l => l.tk === x.ma && (l.no || l.co)))).map(x => { const p = cong(a, x.ma), q = cong(b, x.ma), v = so6(p + q); return [`${x.ma} – ${x.ten}`, p, q, v > 0 ? v : 0, v < 0 ? -v : 0]; });
+  const s = k => rows.reduce((t, r) => t + r[k], 0);
+  return table(['Tài khoản', `Bảng 1<br><small>từ ${year - 1}</small>`, `Bảng 2<br><small>của ${year}</small>`, 'Final Nợ', 'Final Có'], [...rows, ['Cộng', s(1), s(2), s(3), s(4)]], true).replace('class="scroll"', 'class="scroll bang-final"');
+}
+const KHONG_MS = [
+  [/^E(09|10|18|19)/, () => `Bù trừ công nợ, vay, tiền gửi chỉ xử lý số dư cuối năm. Năm ${year} bù trừ theo số dư 31/12/${year}.`],
+  [/^E(05|11|20|21)/, () => `Doanh thu, chi phí nội bộ có hai vế cùng nằm trong kết quả kinh doanh và bằng nhau, nên không làm đổi lãi năm ${year - 1}.`],
+  [/^E1[234]/, () => `Cổ tức Bảo Tín năm ${year - 1} (E12) làm 421 của Đại An tăng, 421 của Bảo Tín giảm cùng số, cộng ngang lại thì tự hết.`]];
+function haiBangBt(list, chiTiet) {
+  const a = list.filter(tuNamTruoc), b = list.filter(e => !tuNamTruoc(e));
+  const gt = (l, so, mo) => chiTiet && l.length ? `<details class="chon ct-bt"${mo ? ' open' : ''}><summary>Giải thích từng bút toán của bảng ${so} (${l.length})</summary>${l.map(entryHtml).join('')}</details>` : '';
+  const viSao = KHONG_MS.filter(([k]) => list.some(e => k.test(e.id))).map(([, f]) => `<li>${f()}</li>`).join('');
+  return `<h4 class="bt-1">Bảng 1. Bút toán năm ${year - 1} mang sang</h4>${a.length ? bangBt(a, gocBt) + gt(a, 1) : `<p>Bài này không có bút toán mang sang.</p><ul>${viSao}</ul>`}
+    <h4 class="bt-2">Bảng 2. Bút toán của năm ${year}</h4>${b.length ? bangBt(b) + gt(b, 2, true) : '<p>Bài này không có bút toán riêng của năm nay.</p>'}
+    <h4 class="bt-3">Bảng 3. Bút toán tổng final năm ${year}</h4><p>Bảng 1 + Bảng 2, gộp theo tài khoản. Hai cột giữa: ghi Nợ là số dương, ghi Có nằm trong ngoặc.</p>${bangTongBt(list)}`;
 }
 function entryHtml(e) {
   const rows = e.dong.map(l => `<tr><td class="l">${l.no ? 'Nợ' : 'Có'} ${l.tk} – ${accName[l.tk]}${CT_BC[l.tk] || ''}</td><td>${fmt(l.no)}</td><td>${fmt(l.co)}</td></tr>`).join('');
@@ -1704,7 +1732,7 @@ function entryHtml(e) {
 }
 function entriesCard(ids) {
   const list = pick(ids);
-  return `<div class="card"><h3>Bút toán năm ${year}</h3>${tomTatMangSang(list)}${list.length ? list.map(entryHtml).join('') : '<p>Năm này không có bút toán thuộc bài học này.</p>'}</div>`;
+  return `<div class="card"><h3>Bút toán năm ${year}</h3>${list.length ? (D.but_toan_hop_nhat[year - 1] ? haiBangBt(list, true) : list.map(entryHtml).join('')) : '<p>Năm này không có bút toán thuộc bài học này.</p>'}</div>`;
 }
 function quiz(id, question, answer, explain) {
   return `<div class="card quiz"><label for="${id}">${id.startsWith('a-') && BAI_FINAL(lesson) ? TAG_RIENG + ' ' : ''}${question}</label>
@@ -2318,8 +2346,8 @@ Căn cứ: TT202 Điều 62 khoản 8; VAS 07 đoạn 17.`)}` },
       <p>Tắt hoặc bật từng bút toán để xem số hợp nhất thay đổi. Ô được tô màu là số điều chỉnh.</p>
       <h4>Cách đọc các cột</h4><p>Bảng xếp cột như sheet Input Data của RPT-001, bảng hợp nhất tổng trong bộ hồ sơ làm việc.</p><ul><li><strong>Preliminary:</strong> cộng ngang số các đơn vị.</li><li><strong>AJE:</strong> bút toán điều chỉnh lấy từ từng WP khoản mục. Chỉ mục WP ghi cạnh tên bút toán.</li><li><strong>Final</strong> = Preliminary + AJE.</li></ul>
       <button class="btn ghost" data-all="off">Tắt hết</button><button class="btn ghost" data-all="on">Bật hết</button>
-      <details class="chon" ${chonMo ? 'open' : ''}><summary>Chọn từng bút toán (${entries().length})</summary><div class="toggles">${entries().map(e => `<label><input type="checkbox" data-e="${e.id}" ${off.has(year + e.id) ? '' : 'checked'}> <span>${e.id}. ${e.tieu_de}${gocMangSang(e) ? ` <b>(mang sang từ ${year - 1})</b>` : ''}</span></label>`).join('')}</div></details>
-      <div id="wsheet"></div></div>` },
+      <details class="chon" ${chonMo ? 'open' : ''}><summary>Chọn từng bút toán (${entries().length})</summary>${chonBt()}</details>
+      <div id="wsheet"></div>${year === 2027 ? `<h3>Toàn bộ bút toán năm ${year}</h3>${haiBangBt(entries().filter(e => e.dong.some(l => l.no || l.co)))}<p>Hai cột Final là chênh lệch Nợ, Có của từng tài khoản trong cột AJE ở bảng hợp nhất phía trên, khi bật hết bút toán.</p>` : ''}</div>` },
   { t: 'Báo cáo hợp nhất', r: () => {
       const b = D.bao_cao[year], b0 = D.bao_cao[year === 2027 ? 2026 : 2027];
       const nz = l => l.filter(([, v]) => v);
@@ -2926,6 +2954,11 @@ function bankCard() {
     ${quiz('q-bank', 'Năm ' + year + ': tiền gửi của khách hàng trên sổ ' + b + ' là ' + fmt(-D.tb[year][nh.dv]['311TG']) + '. Trên hợp nhất còn bao nhiêu?', so6(-D.tb[year][nh.dv]['311TG'] - g.so_du), '\nBước 1. Lấy tiền gửi của khách hàng trên sổ ' + b + ': ' + fmt(-D.tb[year][nh.dv]['311TG']) + '.\nBước 2. Tìm phần của đơn vị trong tập đoàn: ' + short(g.ben_gui) + ' gửi ' + fmt(g.so_du) + '. Phần này loại với tiền gửi ngân hàng bên gửi.\nBước 3. Còn lại của khách hàng ngoài tập đoàn: ' + fmt(-D.tb[year][nh.dv]['311TG']) + ' − ' + fmt(g.so_du) + ' = ' + fmt(-D.tb[year][nh.dv]['311TG'] - g.so_du) + '.')}
     ${entriesCard(['E18', 'E19', 'E20', 'E21'])}</div>`;
 }
+function chonBt() {
+  const o = l => `<div class="toggles">${l.map(e => `<label><input type="checkbox" data-e="${e.id}" ${off.has(year + e.id) ? '' : 'checked'}> <span>${e.id}. ${e.tieu_de}</span></label>`).join('')}</div>`;
+  const ms = entries().filter(tuNamTruoc);
+  return ms.length ? `<h4>Bút toán năm ${year - 1} mang sang</h4>${o(ms)}<h4>Bút toán của năm ${year}</h4>${o(entries().filter(e => !tuNamTruoc(e)))}` : o(entries());
+}
 function renderSheet() {
   const el = document.getElementById('wsheet');
   if (!el) return;
@@ -2986,7 +3019,7 @@ const quizV = {}, quizDone = new Set();
 let saveOn = true, scrollTimer;
 // Sua boi Ngo Ba Hung - Ngay: 2026-11-16 (v44): danh sach chon but toan (bai 10, 35) thu gon, nho trang thai mo khi ve lai
 let chonMo = false;
-document.addEventListener('toggle', ev => { if (ev.target.classList && ev.target.classList.contains('chon')) chonMo = ev.target.open; }, true);
+document.addEventListener('toggle', ev => { if (ev.target.classList && ev.target.classList.contains('chon') && !ev.target.classList.contains('ct-bt')) chonMo = ev.target.open; }, true);
 //--- Ket thuc sua Ngo Ba Hung 2026-11-16 (v44) ---*
 // Sua boi Ngo Ba Hung - Ngay: 2026-11-11 (V36): ghi chu tung bai, dang nhap va luu tien do theo tai khoan
 const notes = {};
@@ -3338,6 +3371,46 @@ const khoaNam = () => {
   baoKhoa(`Năm 2027 đang khóa. Học hết phần năm 2026 đến bài ${b + 1} "${BASIC_LAST}", rồi bấm "Chốt số 2026" ở cuối bài đó để mở năm 2027.`, b);
 };
 //--- Ket thuc sua Ngo Ba Hung 2026-11-17 (v48) ---*
+// v136 (Ngo Ba Hung 2026-12-22): to noi cau can chu y. Khoa: ten bai > phan dau cua cau (li, p) co san trong bai
+const CHU_Y = {
+  'Tập đoàn mẫu': ['Phân loại xét trên toàn tập đoàn', 'NCI tính theo sở hữu, không theo biểu quyết'],
+  'Cộng ngang': ['Công ty con được cộng 100% số liệu', 'Số cộng ngang chưa phải số hợp nhất', 'Số tổng năm 2027 đã gồm phần mang sang'],
+  'Đầu tư và LTTM': ['Số loại trừ chỉ lấy vốn chủ tại ngày mua', 'So tổn thất với mức phân bổ, không cộng hai số'],
+  'Hàng tồn kho nội bộ': ['Bán lỗ, giá trị thuần nhỏ hơn giá gốc bên bán', 'Bên bán vẫn giữ doanh thu và lãi, lỗ trên sổ riêng', 'Năm sau hàng vẫn chưa bán ra ngoài'],
+  'Công nợ và vay nội bộ': ['Công nợ với bên ngoài tập đoàn: mỗi đơn vị', 'Không được bù trừ cho khớp khi chưa rõ nguyên nhân', 'Mỗi cặp đối chiếu và loại trừ riêng', 'Không lấy 200 phải thu của Cát Tường'],
+  'Ma trận công nợ': ['Tổng phải thu nội bộ bằng tổng phải trả nội bộ', 'Chưa rõ nguyên nhân thì không được'],
+  'Cổ tức nội bộ': ['Phần cổ tức con trả cho cổ đông không kiểm soát', 'Quyết định trước 31/12 nhưng ngày đăng ký', 'Mẹ ghi sớm cổ tức công bố sau 31/12'],
+  'Cổ đông không kiểm soát': ['NCI tính theo tỷ lệ lợi ích', 'Phần lãi của NCI tính trên lãi của con đã điều chỉnh', 'Nếu quên điều chỉnh'],
+  'Công ty liên kết': ['Chỉ năm mua: ghi khoản đầu tư', 'Khi có quyền nhận cổ tức: giảm', 'Khi mua bán có lãi với liên kết', 'LK không phải tài khoản'],
+  'Thực hành bảng hợp nhất': ['Mỗi bút toán điều chỉnh chỉ ghi trên bảng hợp nhất', 'Năm sau phải lập lại các bút toán'],
+  'Báo cáo hợp nhất': ['Vốn chủ sở hữu và lợi nhuận sau thuế đều tách', 'Số tổng năm 2027 đã gồm phần mang sang'],
+  'Phạm vi và tỷ lệ': ['Tỷ lệ biểu quyết là bước đầu', 'Đại An kiểm soát Cát Tường nên quyết định cả 30%', 'Khi nào dừng hợp nhất công ty con'],
+  'Tính tỷ lệ và phân loại lại': ['Xét bằng biểu quyết, không xét bằng lợi ích', 'Nếu đơn vị đã ghi liên kết theo vốn chủ', 'Nếu khoản đầu tư đổi loại vì mua thêm'],
+  'Bảng tách chênh lệch đầu tư': ['Số loại trừ được cố định tại ngày mua', 'Mỗi năm phải so chênh lệch khác'],
+  'Make up và Revert': ['Đơn vị còn ghi giá gốc thì không có gì để Revert', 'Revert chỉ dùng khi hai cấp phân loại khác nhau', 'Khi Make up, chỉ ghi giảm khoản đầu tư đến 0'],
+  'Mua rẻ và mua nhiều lần': ['Trước khi ghi lãi mua rẻ phải xem lại', 'Khi đạt kiểm soát qua nhiều lần mua'],
+  'Vốn công ty con biến động': ['Không tạo lợi thế thương mại mới', 'Tỷ lệ tính theo số cổ phần, không theo số tiền', 'Năm N+1, khi công ty con đã trích trên sổ'],
+  'Đổi trạng thái': ['Bán bớt mà vẫn kiểm soát: lãi, lỗ vào', 'Bán đến mức mất kiểm soát', 'Đừng nhầm với công ty con thành đầu tư khác'],
+  'Chuyển giao trong tập đoàn': ['Số hợp nhất về bản chất không đổi', 'LTTM: phần phát sinh thêm trên báo cáo của cấp 1'],
+  'Sáp nhập công ty con': ['Là hoạt động kinh doanh và dưới kiểm soát chung', 'Sau khi nhận bàn giao tài sản thuần'],
+  'Thu chi khác chỉ tiêu': ['Vấn đề: bên mua có thể ghi giao dịch', 'Phần bên mua đã đưa vào tài sản'],
+  'Dự phòng nội bộ': ['Dự phòng đã được trừ khi tính thuế', 'Khoản đó thuộc KQKD năm trước', 'Dự phòng phải thu mà con nợ là liên doanh'],
+  'Hàng thành TSCĐ, góp vốn, dự phòng hàng': ['Khấu hao trên phần lãi đã loại cũng phải giảm', 'Công ty con là bên bán: phần lãi chưa', 'Đã khấu hao hết mà còn dùng', 'Bán lỗ: chỉ loại khi khoản lỗ thu hồi được'],
+  'Ngân hàng thành viên': ['Xem khách hàng có thuộc tập đoàn không', 'Với khoản phải loại, loại đủ ba thứ'],
+  'Công trình và tài sản nội bộ': ['Nhà thầu lỗ: giữ khoản lỗ', 'Lãi của nhà thầu nằm trong giá trị công trình'],
+  'Chuyển đổi ngoại tệ': ['Tài sản thuần mẹ nắm giữ tại ngày mua', 'Không dùng tỷ giá bình quân hay tỷ giá cuối kỳ', 'Hoàng Mai không có lỗ tương ứng để loại'],
+  'Chuẩn hóa số liệu': ['Khác kỳ kế toán thì lập thêm báo cáo', 'Không đưa được về chính sách chung'],
+  'Khép sổ': ['Kiểm tra sau loại trừ', 'Còn số dư nghĩa là còn giao dịch chưa loại'],
+  'Thuyết minh và bên liên quan': ['Giao dịch với liên doanh, liên kết không bị loại', 'Quan hệ có kiểm soát phải trình bày'],
+  'Thay đổi theo TT99': ['TT99 không thay TT202', 'Đổi mã trong bút toán cuốn chiếu'],
+  'Hợp nhất mở rộng': ['Chỉ có bút toán, không có cột'],
+  'Từ cộng ngang đến hợp nhất': ['Lợi nhuận của chủ sở hữu công ty mẹ =', 'Lãi năm trước ghi qua 421'],
+  'Bắt lỗi bảng hợp nhất': ['Kiểm tra các tài khoản nội bộ đã về 0', 'Kiểm tra số đầu kỳ đã khớp'],
+};
+function ganChuY(main) {
+  const ds = CHU_Y[LESSONS[lesson].t] || [];
+  if (ds.length) main.querySelectorAll('li, p').forEach(x => { const s = x.textContent.trim(); if (ds.some(d => s.startsWith(d))) { x.classList.add('chu-y'); x.insertAdjacentHTML('afterbegin', '<span class="chu-y-n">Chú ý</span> '); } });
+}
 function render(focus) {
   document.getElementById('years').innerHTML = YEARS.map(y => `<button type="button" data-y="${y}" aria-pressed="${y === year}" ${y === 2027 && !moNam27() ? 'aria-disabled="true" title="Chốt số 2026 ở bài Báo cáo hợp nhất để mở năm 2027"' : ''}>${y === 2027 && !moNam27() ? '2027<span class="nam-khoa"> (chưa mở)</span>' : y}</button>`).join(''); // v46 (Ngo Ba Hung): dien thoai an chu "(chua mo)" de khong tran
   // Sua boi Ngo Ba Hung - Ngay: 2026-11-16 (v46): thanh ben chia nhom gap duoc, dau da hoc, thanh tien do; dau bai co vi tri va ten bai
@@ -3362,6 +3435,7 @@ function render(focus) {
   // v46 (Ngo Ba Hung): the dau bai co tieu de trung ten bai thi an, tranh hai tieu de giong nhau
   const h2Dau = main.querySelector('.card > h2');
   if (h2Dau && h2Dau.textContent.trim() === LESSONS[lesson].t) h2Dau.hidden = true;
+  ganChuY(main); // v136 (Ngo Ba Hung)
   wpDauBai(main); // v56 (Ngo Ba Hung)
   lkDauBai(main); // v63 (Ngo Ba Hung)
   ganGhiPhan(main); main.classList.toggle('an-ghi', anGhi); // v47 (Ngo Ba Hung)

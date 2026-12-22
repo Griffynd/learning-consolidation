@@ -363,3 +363,9 @@ button.wp { border: 0; cursor: pointer; font-family: inherit; }
 .n-tach { margin: 0 0 8px; border: 1px solid var(--ke); border-radius: var(--bo); padding: 0 12px; }
 .n-tach > summary { padding: 8px 0; cursor: pointer; }
 @media (max-width: 640px) { .n-ba { min-width: 0; } .n-ba thead { display: none; } .n-ba tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--ke); } .n-ba td, .n-ba td.l { display: block; border: 0; padding: 2px 0; position: static; } .n-ba td:first-child { font-weight: 600; } }
+/* v136 (Ngo Ba Hung 2026-12-22): to noi cau can chu y; bang but toan mang sang, cua nam, tong final */
+.chu-y { padding: 6px 12px; background: var(--vang-nen); border-left: 3px solid #B8860B; border-radius: 0 var(--bo) var(--bo) 0; } li.chu-y { margin: 6px 0; }
+.chu-y-n { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 10px; background: #7A5600; color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.6; vertical-align: 1px; }
+.bt-dau td { background: var(--thong-nhat) !important; } .bt-dau small { display: block; font-weight: 400; color: var(--muc-nhat); } .bang-bt, .bang-bt + .unit { max-width: 720px; }
+.card h4.bt-1, .card h4.bt-2, .card h4.bt-3 { margin-top: 28px; padding: 6px 12px; border-left: 4px solid var(--thong); background: var(--thong-nhat); } .card h4.bt-1 { border-color: #B8860B; background: var(--vang-nen); }
+.bang-final td:nth-child(n+4) { font-weight: 700; background: var(--vang-nen); } .ct-bt { margin-top: 12px; }
