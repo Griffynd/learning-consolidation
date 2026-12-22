@@ -103,7 +103,7 @@ const LY_THUYET = {
       'NCI tính theo tỷ lệ lợi ích, tức nhân theo chuỗi, không theo tỷ lệ biểu quyết.',
       'NCI cuối kỳ = NCI tại ngày mua + phần lãi sau ngày mua − cổ tức đã chia cho NCI ± biến động vốn khác.',
       'Phần lãi của NCI tính trên lãi của con đã điều chỉnh các giao dịch nội bộ mà con là bên bán.',
-      'Khi lỗ vượt phần vốn của NCI, VAS 25 và TT202 xử lý khác nhau; bài này nói rõ cách làm.',
+      'Khi lỗ vượt phần vốn của NCI, VAS 25 và TT202 xử lý khác nhau.',
     ],
     b: ['Tách phần lãi trong kỳ của NCI: Nợ Lợi nhuận sau thuế của cổ đông không kiểm soát (mã 62) / Có 429'],
     c: 'VAS 25 đoạn 12, 23; Thông tư 202/2014/TT-BTC Điều 9, Điều 21, Điều 22.',
@@ -131,7 +131,6 @@ const LY_THUYET = {
     n: [
       'Mỗi bút toán điều chỉnh chỉ ghi trên bảng hợp nhất, không ghi vào sổ của đơn vị nào.',
       'Sau điều chỉnh, các tài khoản nội bộ (đầu tư vào công ty con, phải thu, phải trả, vay nội bộ) phải về 0.',
-      'Báo cáo tình hình tài chính hợp nhất phải cân: tổng tài sản bằng tổng nguồn vốn.',
       'Năm sau phải lập lại các bút toán của năm trước, phần ảnh hưởng tới lãi lỗ năm trước được ghi qua lợi nhuận chưa phân phối đầu kỳ.',
     ],
     c: 'Thông tư 202/2014/TT-BTC Điều 11, Điều 12, Điều 33.',
