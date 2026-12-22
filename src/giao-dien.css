@@ -127,6 +127,7 @@ td.adj, tbody tr:hover td.adj { background: var(--vang-nen); }
 .card > .entry:first-of-type, .card > h3 + .entry { padding-top: 0; margin-top: 0; border-top: 0; }
 .entry h3 { font-size: 1rem; margin-bottom: 4px; color: var(--muc); }
 .entry .why { color: var(--muc-nhat); font-size: .9375rem; }
+.ghi-o { margin: 8px 0 10px; padding: 6px 12px; border-left: 3px solid var(--ke); font-size: .9375rem; } .ghi-o p { margin: 0; max-width: none; } .ghi-o p + p { margin-top: 3px; }  /* v130: noi ghi but toan */
 .entry table, .entry .unit { max-width: 620px; }
 .wp { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: var(--bo); background: var(--thong-nhat); color: var(--thong); font-size: .8125rem; font-weight: 600; white-space: nowrap; vertical-align: 2px; }
 .lv { font-weight: 400; color: var(--muc-nhat); margin: 0 6px 0 4px; font-size: .875em; }

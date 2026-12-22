@@ -4,6 +4,7 @@ Từ v38, mỗi phiên bản là một git tag (`v38`, `v39`, ...). Bài học s
 
 | Bản | Ngày | Thay đổi |
 |---|---|---|
+| v130 | 2026-12-22 | Mọi bút toán của 33 bài có thêm dòng "Ghi ở" (bảng hợp nhất, sổ riêng hay báo cáo của công ty con) và "Sửa số của" (đơn vị nào). Bài Cộng ngang: thêm bảng Điều chỉnh thì ghi ở đâu. Bài Hàng tồn kho nội bộ: bổ sung nơi ghi, sửa số của ai, lãi lỗ tính vào phần của ai khi bán lãi, bán lỗ. Slide ghi rõ bút toán khung nằm trên bảng hợp nhất. Số final không đổi. |
 | v129 | 2026-12-22 | Rà 33 bài theo Phụ lục 3 TT202. Bài Vốn công ty con biến động: thêm bút toán bỏ cổ phiếu quỹ của công ty con (Nợ 429 / Có 419: 300) và bảng đối chiếu NCI. Bài Hàng thành TSCĐ: thêm bút toán khi TSCĐ mua nội bộ đã khấu hao hết mà còn dùng. Bài Chuyển giao trong tập đoàn: thêm ghi chú vì sao số NCI khác ví dụ 20a. Bài Công ty liên kết: gọn lời giải trắc nghiệm về LTTM. WP 27000 hai năm: thêm số dư chi hộ và cổ tức nội bộ đã loại trừ. Số final không đổi. |
 | v128 | 2026-12-21 | Trên điện thoại, bảng toàn chữ từ 3 cột trở lên ở mọi bài xếp thành từng khối dọc, mỗi ô kèm tên cột, không phải vuốt ngang. Máy tính giữ nguyên. |
 | v127 | 2026-12-21 | Bài Vốn công ty con biến động (cả hai năm) và slide: sửa điều kiện ước tính quỹ khen thưởng, phúc lợi thành "chưa trích số phải trích theo điều lệ" cho đúng TT202 Điều 23, 25. Số liệu không đổi. |
