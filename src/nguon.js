@@ -118,7 +118,7 @@ const nMang = () => { const p = nNam - 1, d = (ten, tu, sang) => [ten, tu, sang]
   d('Lợi thế thương mại còn lại', nWp('23700', { tab: 'Summary', tk: '279', nam: p }), `LTTM gốc ${fmt(nGocLTTM())} − E04a ${fmt(nGocLTTM() / 10)}`),
   d('Đầu tư vào công ty liên kết', nWp('23700.T04', { nam: p }), 'Giá gốc ' + fmt(Object.values(D.lien_ket).reduce((s, x) => s + x.gia_goc, 0)) + ' + E16a'),
   d('Lãi chưa thực hiện trong tồn kho', nWp('23400.T01', { bt: 'E07', nam: p }), 'E06a'),
-  d('Thuế hoãn lại của khoản lãi đó', nWp('23400.T01', { bt: 'E08', nam: p }), 'E06b')]) + nMuc('Bút toán mang sang') + nBtId('E04a', 'E06a', 'E06b', 'E15a', 'E16a') + nMuc('Tách số đã chốt') + nTach('421 (chưa cộng lãi)', ['421'], -1, false, p) + nTachLai(false, p); };
+  d('Thuế hoãn lại của khoản lãi đó', nWp('23400.T01', { bt: 'E08', nam: p }), 'E06b')]) + nMuc('Bút toán mang sang') + nBtId('E04a', 'E06a', 'E06b', 'E15a', 'E16a') + nMuc('Kiểm tra 421 đầu kỳ') + `<p>Đầu năm trên sổ = số dư Có 421 trên BCTC riêng năm ${nNam} của Đại An và 11 công ty con, cộng lại cổ tức đã chia trong năm.</p>` + nMuc('Tách số đã chốt') + nTach('421 (chưa cộng lãi)', ['421'], -1, false, p) + nTachLai(false, p); };
 const nSoHuu = wp => nNguon([['b', 'Tỷ lệ từng đơn vị nắm', 'Danh mục đầu tư giả lập của tập đoàn mẫu. Không lấy từ doanh nghiệp thật.', wp ? nWp('23700.T02') : ''],
   ['t', 'Biểu quyết của tập đoàn', 'Cộng tỷ lệ của Đại An và của các công ty con cùng nắm.', wp ? nWp('25100', { tab: 'Control component' }) : ''], ['t', 'Lợi ích của Đại An', 'Nhân theo chuỗi rồi cộng.'],
   ['q', 'Ngưỡng 50% và 20%', 'TT202 Điều 9; VAS 07 (từ 20% là có ảnh hưởng đáng kể).']]);

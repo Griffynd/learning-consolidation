@@ -302,14 +302,34 @@ const gtDayDu = e => {
 };
 // v124 (Ngo Ba Hung 2026-12-21): LK, NCI la chi tieu tren bao cao, khong phai tai khoan so cai; ma so theo TT43/2026
 const CT_BC = { LK: ' (PL, mã số 27)', NCI: ' (PL, mã số 62)' };
+// v133 (Ngo Ba Hung 2026-12-22): nam 2027 ghi ro but toan nao mang sang, but toan nao lap lai tu nam 2026
+const MANG_SANG = { E04a: 'E04', E06a: 'E07', E06b: 'E08', E15a: 'E15', E16a: 'E16' };
+const gocMangSang = e => { const [g, duoi] = e.id.split('.'); return MANG_SANG[g] && D.but_toan_hop_nhat[year - 1] ? D.but_toan_hop_nhat[year - 1].find(b => b.id === MANG_SANG[g] + (duoi ? '.' + duoi : '')) : null; };
+const laLapLai = e => /^E0[0-3](\.|$)/.test(e.id) && !!D.but_toan_hop_nhat[year - 1];
+const noCo = e => `Nợ ${e.dong.filter(l => l.no).map(l => l.tk).join(', ')} / Có ${e.dong.filter(l => l.co).map(l => l.tk).join(', ')}`;
+const soBt = e => e.dong.reduce((s, l) => s + l.no, 0);
+// Dau hien thi: nguon von, von chu ghi Co la duong; tai san, chi phi ghi No la duong
+const dauTk = tk => ['421', '429'].includes(tk) ? -1 : 1;
+const coDau = v => (so6(v) < 0 ? '−' : '+') + soVN(Math.abs(v));
+function nhanMangSang(e) {
+  const g = gocMangSang(e);
+  if (g) return `<p class="mang-sang"><b>Mang sang từ năm ${year - 1}.</b> Gốc là ${g.id} năm ${year - 1}: ${noCo(g)}, số ${soVN(soBt(g))}.<br><b>Trong số tổng năm ${year}:</b> ${e.dong.map(l => { const c = dauTk(l.tk); return `${l.tk} là ${soVN(c * D.hop_nhat[year][l.tk])}${l.tk === '421' ? ' (chưa cộng lãi năm nay)' : ''}, đã gồm ${coDau(c * (l.no - l.co))} của bút toán này`; }).join('; ')}.</p>`;
+  return laLapLai(e) ? `<p class="mang-sang"><b>Lặp lại từ năm ${year - 1}.</b> Ghi y như năm trước, cùng tài khoản, cùng số.</p>` : '';
+}
+function tomTatMangSang(list) {
+  const ms = list.filter(gocMangSang), ll = list.filter(laLapLai), nay = list.filter(e => !gocMangSang(e) && !laLapLai(e));
+  if (!ms.length && !ll.length) return '';
+  const ma = l => l.map(e => e.id).join(', ');
+  return `<ul class="why">${ll.length ? `<li><b>Lặp lại từ năm ${year - 1}:</b> ${ma(ll)}.</li>` : ''}${ms.length ? `<li><b>Mang sang từ năm ${year - 1}:</b> ${ma(ms)}.</li>` : ''}${nay.length ? `<li><b>Của năm ${year}:</b> ${ma(nay)}.</li>` : ''}</ul>`;
+}
 function entryHtml(e) {
   const rows = e.dong.map(l => `<tr><td class="l">${l.no ? 'Nợ' : 'Có'} ${l.tk} – ${accName[l.tk]}${CT_BC[l.tk] || ''}</td><td>${fmt(l.no)}</td><td>${fmt(l.co)}</td></tr>`).join('');
-  return `<div class="entry"><h3>${e.id}. ${e.tieu_de}${e.wp ? ' ' + wpTag(e.wp, e.id) : ''}</h3>${danDat(e.id)}${whyHtml(gtDayDu(e))}${GO(noiGhiE(e.id))}${UNIT('triệu VND')}
+  return `<div class="entry"><h3>${e.id}. ${e.tieu_de}${e.wp ? ' ' + wpTag(e.wp, e.id) : ''}</h3>${nhanMangSang(e)}${danDat(e.id)}${whyHtml(gtDayDu(e))}${GO(noiGhiE(e.id))}${UNIT('triệu VND')}
     <div class="scroll"><table><thead><tr><th class="l">Tài khoản</th><th>Nợ</th><th>Có</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 function entriesCard(ids) {
   const list = pick(ids);
-  return `<div class="card"><h3>Bút toán năm ${year}</h3>${list.length ? list.map(entryHtml).join('') : '<p>Năm này không có bút toán thuộc bài học này.</p>'}</div>`;
+  return `<div class="card"><h3>Bút toán năm ${year}</h3>${tomTatMangSang(list)}${list.length ? list.map(entryHtml).join('') : '<p>Năm này không có bút toán thuộc bài học này.</p>'}</div>`;
 }
 function quiz(id, question, answer, explain) {
   return `<div class="card quiz"><label for="${id}">${id.startsWith('a-') && BAI_FINAL(lesson) ? TAG_RIENG + ' ' : ''}${question}</label>
@@ -651,6 +671,51 @@ function bridgeRows() {
     ['Thuế hoãn lại của khoản lãi đó', -entryAmt(2026, 'E08', '821'), entryAmt(2027, 'E06b', '821'), 'E06b hoàn nhập'],
   ];
 }
+function mangSangHtml() {
+  const bt = entries().filter(gocMangSang);
+  const anh421 = e => e.dong.reduce((s, l) => s + (l.tk === '421' ? l.co - l.no : 0), 0);
+  const tong = bt.reduce((s, e) => s + anh421(e), 0), ct = D.co_tuc[year];
+  // 421 dau nam tren so = so du truoc ket chuyen + co tuc da chia trong nam
+  const dauSo = D.hop_nhat_dv.reduce((s, u) => s - (D.tb[year][u]['421'] || 0) + (ct[u] || 0), 0);
+  const ngayMua = entries().filter(e => /^E0[1-3](\.|$)/.test(e.id)).reduce((s, e) => s + anh421(e), 0);
+  return `<h4>Từng bút toán mang sang</h4><p>Vế năm trước ghi vào kết quả kinh doanh thì năm nay ghi vào 421. Riêng E06a, E06b có vế 632 và 821 thay cho 156 và 243, vì hàng tồn cuối năm ${year - 1} đã bán ra ngoài trong năm ${year}.</p><p>Cột cuối là ảnh hưởng lên 421 đầu kỳ: số trong ngoặc là làm giảm.</p>`
+    + table([`Bút toán năm ${year} và gốc năm ${year - 1}`, 'Ảnh hưởng 421'], [...bt.map(e => { const g = gocMangSang(e), lk = /^E16/.test(e.id) ? ' ' + e.tieu_de.replace(/^Phương pháp vốn chủ (.+): .*/, '($1)') : ''; return [`<b>${e.id}</b>${lk}: ${noCo(e)}<br>Gốc ${g.id}: ${noCo(g)}`, anh421(e)]; }), ['Cộng', tong]], true)
+    + `<h4>Kiểm tra: 421 đầu kỳ có bằng số đã chốt không</h4>`
+    + table(['Bước', 'Số tiền'], [[`421 đầu năm ${year} trên sổ Đại An và 11 công ty con, cộng lại`, dauSo], ['Loại 421 có từ trước ngày mua (E01, E02)', ngayMua], ['Các bút toán mang sang ở bảng trên', tong], [`421 hợp nhất đầu năm ${year}, bằng số chốt 31/12/${year - 1}`, dauSo + ngayMua + tong]], true)
+    + `<h4>Bút toán năm ${year - 1} không cần mang sang</h4><ul><li><b>Doanh thu, chi phí nội bộ (E05, E11, E20, E21):</b> hai vế cùng nằm trong kết quả kinh doanh và bằng nhau, nên lãi năm ${year - 1} không đổi.</li><li><b>Công nợ, vay, tiền gửi nội bộ (E09, E10, E18, E19):</b> chỉ bù trừ số dư cuối năm. Năm ${year} bù trừ theo số dư 31/12/${year}.</li><li><b>Cổ tức Bảo Tín (E12):</b> 421 của Đại An tăng, 421 của Bảo Tín giảm cùng số. Cộng ngang lại thì tự hết.</li></ul>`;
+}
+// Tach tung so tong nam nay: phan mang sang tu nam truoc va phan con lai
+function tachMangSang() {
+  const h = D.hop_nhat[year], bt = entries().filter(gocMangSang), v = D.bien_dong_von[year].LNCPP;
+  const ms = tk => dauTk(tk) * bt.reduce((s, e) => s + e.dong.reduce((a, l) => a + (l.tk === tk ? l.no - l.co : 0), 0), 0);
+  const x = (tk, ...ids) => dauTk(tk) * ids.reduce((s, id) => s + entryAmt(year, id, tk), 0);
+  const cn = tk => dauTk(tk) * D.hop_nhat_dv.reduce((s, u) => s + (D.tb[year][u][tk] || 0), 0);
+  const lnst = v[1] + h.NCI, lai = -(ms('632') + ms('821'));
+  return { ms, x, cn, lai, h, v, tom: [
+    ['Lợi thế thương mại (279)', ms('279'), h['279']],
+    ['Đầu tư vào công ty liên kết (222)', ms('222'), h['222']],
+    ['Lợi ích cổ đông không kiểm soát (429)', ms('429'), -h['429']],
+    ['Lợi nhuận chưa phân phối đầu năm (421)', ms('421'), v[0]],
+    ['Giá vốn hàng bán (632)', ms('632'), h['632']],
+    ['Chi phí thuế (821)', ms('821'), h['821']],
+    ['Lợi nhuận sau thuế', lai, lnst],
+  ] };
+}
+const tomMangSang = () => `<p>Số tổng năm ${year} <b>đã gồm</b> phần mang sang từ ${year - 1}, không cộng thêm lần nữa. Số trong ngoặc là làm giảm.</p>` + table(['Chỉ tiêu', 'Mang sang', `Tổng ${year}`], tachMangSang().tom);
+function chiTietMangSang() {
+  const { ms, x, cn, lai, h, v } = tachMangSang(), p = year - 1, dong = ds => ds.filter(r => so6(r[1]));
+  const bang = (ten, ds, cuoi, tong) => table([ten, 'Số tiền'], [...dong(ds), [cuoi, tong]], true) + '<br>';
+  const M = id => `<b>Mang sang từ ${p}: ${id}</b>`, nciB = 1 - D.so_huu.B.bieu_quyet;
+  return `<h4>Số tổng ${year} đã gồm bao nhiêu phần mang sang</h4>${tomMangSang()}
+  <h4>Cộng từng dòng ra số tổng ${year}</h4>`
+    + bang('Lợi thế thương mại (279)', [['LTTM ngày mua, lặp lại (E02, E03)', x('279', 'E02', 'E03')], [M('E04a'), ms('279')], [`Phân bổ của năm ${year} (E04)`, x('279', 'E04')]], `Số tổng 31/12/${year}`, h['279'])
+    + bang('Đầu tư vào công ty liên kết (222)', [['Giá gốc trên sổ các đơn vị', cn('222')], ['Phân loại lại từ 228, lặp lại (E00)', x('222', 'E00')], [M('E16a'), ms('222')], [`Phần lãi của năm ${year} (E16)`, x('222', 'E16')], [`Cổ tức của năm ${year} (E17)`, x('222', 'E17')]], `Số tổng 31/12/${year}`, h['222'])
+    + bang('Lợi ích cổ đông không kiểm soát (429)', [['NCI ngày mua, lặp lại (E02, E03)', x('429', 'E02', 'E03')], [M('E15a'), ms('429')], [`Phần lãi của năm ${year} (E15)`, x('429', 'E15')], [`Cổ tức của năm ${year} (E13, E14)`, x('429', 'E13', 'E14')]], `Số tổng 31/12/${year}`, -h['429'])
+    + bang('Lợi nhuận chưa phân phối (421)', [['Đầu năm, trước bút toán mang sang', v[0] - ms('421')], [M('E04a, E06a, E06b, E15a, E16a'), ms('421')], [`Lãi năm ${year} của cổ đông công ty mẹ`, v[1]], [`Cổ tức Đại An chia năm ${year}`, v[2]]], `Số trên báo cáo 31/12/${year}`, v[3])
+    + bang('Giá vốn hàng bán (632)', [['Cộng sổ các đơn vị', cn('632')], [M('E06a'), ms('632')], [`Loại giá vốn nội bộ năm ${year} (E05)`, x('632', 'E05')], [`Lãi trong tồn kho cuối năm ${year} (E07)`, x('632', 'E07')], [`Lãi tiền gửi nội bộ năm ${year} (E20)`, x('632', 'E20')]], `Số tổng năm ${year}`, h['632'])
+    + bang('Chi phí thuế (821)', [['Cộng sổ các đơn vị', cn('821')], [M('E06b'), ms('821')], [`Thuế hoãn lại năm ${year} (E08)`, x('821', 'E08')]], `Số tổng năm ${year}`, h['821'])
+    + `<ul><li><b>Lãi năm ${year}:</b> E06a giảm giá vốn ${soVN(-ms('632'))}, E06b tăng thuế ${soVN(ms('821'))}, nên lãi sau thuế tăng ${soVN(lai)}. Trong đó ${pcVN(nciB)} là ${soVN(nciB * lai)} thuộc cổ đông ngoài của Cát Tường, đã nằm trong E15.</li><li><b>Hàng tồn kho (156) và tài sản thuế hoãn lại (243) cuối năm ${year}:</b> không có phần mang sang, vì hàng của năm ${p} đã bán hết. Số giảm trừ ở đây chỉ của E07, E08 năm ${year}.</li></ul>`;
+}
 const bridgeCard = () => `<div class="card"><h2>Mang số chốt 2026 sang 2027</h2>
   <p><b>Vấn đề:</b> bảng hợp nhất không có số dư đầu kỳ để kế thừa, vì mỗi năm lại bắt đầu từ cộng ngang BCTC riêng.</p>
   ${buocTinh([
@@ -658,7 +723,7 @@ const bridgeCard = () => `<div class="card"><h2>Mang số chốt 2026 sang 2027<
     ['Ghi lại các điều chỉnh lãi của năm trước', 'Năm trước ghi vào kết quả kinh doanh, năm nay ghi vào lợi nhuận chưa phân phối (421). Đó là các bút toán E04a, E06a, E06b, E15a, E16a.'],
     ['Đối chiếu', 'Hai cột của bảng dưới phải bằng nhau.', 'Đầu kỳ 2027 = số chốt 31/12/2026'],
   ])}
-  ${table(['Chỉ tiêu', 'Chốt 31/12/2026', 'Đầu kỳ 2027', 'Cách mang sang'], bridgeRows())}</div>`;
+  ${table(['Chỉ tiêu', 'Chốt 31/12/2026', 'Đầu kỳ 2027', 'Cách mang sang'], bridgeRows())}${mangSangHtml()}${chiTietMangSang()}</div>`;
 const LESSONS = [
   { t: 'Tập đoàn mẫu', r: () => `<div class="card"><h2>Tập đoàn mẫu</h2>
       <div class="flow"><strong>Bắt đầu từ đây.</strong><ol class="start-steps"><li>Học bài 1 đến bài 11 với năm 2026, năm đầu tiên sau ngày mua.</li><li>Ở bài 11, xem báo cáo cuối cùng rồi bấm chốt số 2026.</li><li>Học lại từ bài 2 với năm 2027: đầu kỳ chính là số vừa chốt, có thêm các bút toán mang sang.</li><li>Xong hai năm, học phần nâng cao và chuyên đề. Các bài đó dùng tình huống riêng, không phụ thuộc năm.</li></ol></div>
@@ -878,7 +943,7 @@ Căn cứ: TT202 Điều 62 khoản 8; VAS 07 đoạn 17.`)}` },
       <p>Tắt hoặc bật từng bút toán để xem số hợp nhất thay đổi. Ô được tô màu là số điều chỉnh.</p>
       <h4>Cách đọc các cột</h4><p>Bảng xếp cột như sheet Input Data của RPT-001, bảng hợp nhất tổng trong bộ hồ sơ làm việc.</p><ul><li><strong>Preliminary:</strong> cộng ngang số các đơn vị.</li><li><strong>AJE:</strong> bút toán điều chỉnh lấy từ từng WP khoản mục. Chỉ mục WP ghi cạnh tên bút toán.</li><li><strong>Final</strong> = Preliminary + AJE.</li></ul>
       <button class="btn ghost" data-all="off">Tắt hết</button><button class="btn ghost" data-all="on">Bật hết</button>
-      <details class="chon" ${chonMo ? 'open' : ''}><summary>Chọn từng bút toán (${entries().length})</summary><div class="toggles">${entries().map(e => `<label><input type="checkbox" data-e="${e.id}" ${off.has(year + e.id) ? '' : 'checked'}> <span>${e.id}. ${e.tieu_de}</span></label>`).join('')}</div></details>
+      <details class="chon" ${chonMo ? 'open' : ''}><summary>Chọn từng bút toán (${entries().length})</summary><div class="toggles">${entries().map(e => `<label><input type="checkbox" data-e="${e.id}" ${off.has(year + e.id) ? '' : 'checked'}> <span>${e.id}. ${e.tieu_de}${gocMangSang(e) ? ` <b>(mang sang từ ${year - 1})</b>` : ''}</span></label>`).join('')}</div></details>
       <div id="wsheet"></div></div>` },
   { t: 'Báo cáo hợp nhất', r: () => {
       const b = D.bao_cao[year], b0 = D.bao_cao[year === 2027 ? 2026 : 2027];
@@ -886,7 +951,7 @@ Căn cứ: TT202 Điều 62 khoản 8; VAS 07 đoạn 17.`)}` },
       const sum = l => l.reduce((s, [, v]) => s + v, 0);
       return `<div class="card"><h2>Báo cáo tình hình tài chính hợp nhất 31/12/${year}</h2>${table(['Tài sản', 'Số tiền'], [...nz(b.assets), ['Tổng tài sản', sum(b.assets)]], true)}
         <br>${table(['Nguồn vốn', 'Số tiền'], [...nz(b.liab), ['Tổng nguồn vốn', sum(b.liab)]], true)}</div>
-        <div class="card"><h2>Kết quả kinh doanh hợp nhất năm ${year}</h2>${table(['Chỉ tiêu', 'Số tiền'], b.pl)}</div>
+        <div class="card"><h2>Kết quả kinh doanh hợp nhất năm ${year}</h2>${table(['Chỉ tiêu', 'Số tiền'], b.pl)}${year === 2027 ? `<h4>Phần mang sang từ 2026 trong các số của hai báo cáo</h4>${tomMangSang()}<p>Cách cộng từng số: xem thẻ "Mang số chốt 2026 sang 2027" ở bài Cộng ngang.</p>` : ''}</div>
         ${year === 2026 ? `<div class="card"><h2>${chot ? 'Đã chốt số 2026' : 'Chốt số 2026'}</h2><p>Hai báo cáo trên là số cuối cùng của năm 2026. Tổng tài sản bằng tổng nguồn vốn nên có thể chốt. Sau khi chốt, số này là đầu kỳ của năm 2027.</p><button type="button" class="btn" data-chot="1">${chot ? 'Sang năm 2027' : 'Chốt số 2026 và sang năm 2027'}</button></div>` : `<div class="card"><h2>Xong hai năm</h2><p>Bạn đã đi từ cộng ngang đến báo cáo cho cả 2026 và 2027. Bài tiếp theo là phần nâng cao, dùng tình huống riêng.</p></div>`}`; } },
 ];
 
