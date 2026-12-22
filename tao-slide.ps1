@@ -1,4 +1,4 @@
-﻿# Sinh file PowerPoint cho tung bo slide trong slide/bo-slide.json (build.py tao tu src/slide.json + ly-thuyet.js), ghi vao thu muc slide\<id>.pptx
+﻿# Sinh file PowerPoint cho tung bo slide trong slide/bo-slide.json (build.py tao tu src/slide.json), ghi vao thu muc slide\<id>.pptx
 # Tao boi: Ngo Ba Hung - Ngay: 2026-12-03 (v51)
 # Can PowerPoint tren may. Chay:  .\tao-slide.ps1            (chi cac bo co noi dung doi; phat-hanh.ps1 goi lenh nay)
 #                                 .\tao-slide.ps1 -TatCa     (sinh lai tat ca)

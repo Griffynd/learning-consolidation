@@ -8,9 +8,9 @@ Toàn bộ số liệu là **số giả lập** cho một tập đoàn mẫu (c�
 
 | Trang | Nội dung |
 |---|---|
-| `index.html` | Trang chủ, vào học hoặc xem slide |
+| `index.html` | Trang chủ, vào học, xem hướng dẫn hoặc slide tổng quan |
 | `hoc-hop-nhat.html` | 42 bài: phần cơ bản trên bộ số của tập đoàn mẫu (bảng hợp nhất, bút toán E00–E21) và các bài tình huống riêng, bài theo ví dụ Phụ lục 3 TT202. Mỗi bài có lý thuyết, bút toán kèm lời dẫn dắt và căn cứ điều khoản, bảng ảnh hưởng tới báo cáo, câu tính số và trắc nghiệm |
-| `slide.html` | Slide tổng quan và slide từng bài; bản PowerPoint ở thư mục `slide/` |
+| `slide.html` | Slide tổng quan và hướng dẫn học; bản PowerPoint ở thư mục `slide/` |
 
 Tài liệu đi kèm:
 
@@ -29,7 +29,7 @@ Sửa nội dung trong `src/`, không sửa trực tiếp các file HTML ở th�
 | `src/bai-hoc.js` | Nội dung các bài, trắc nghiệm, bảng luyện tập |
 | `src/ly-thuyet.js` | Khung lý thuyết từng bài |
 | `src/dan-dat.json`, `src/dan-dat-bai.json` | Lời dẫn dắt cho từng bút toán |
-| `src/slide.json` | Slide tổng quan |
+| `src/slide.json` | Slide tổng quan và hướng dẫn học |
 | `src/index.html`, `src/trang.html`, `src/slide.html` | Khung các trang |
 
 ## Quy trình
