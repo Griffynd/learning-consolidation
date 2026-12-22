@@ -139,7 +139,7 @@ const LY_THUYET = {
   'Báo cáo hợp nhất': {
     y: 'Từ bảng hợp nhất lập ra bộ báo cáo tài chính hợp nhất, trình bày theo mẫu như báo cáo của một doanh nghiệp.',
     n: [
-      'Khóa học lập Báo cáo tình hình tài chính và Báo cáo kết quả hoạt động kinh doanh hợp nhất.',
+      'Bài lập hai báo cáo: Báo cáo tình hình tài chính và Báo cáo kết quả hoạt động kinh doanh hợp nhất.',
       'Vốn chủ sở hữu và lợi nhuận sau thuế đều tách phần của chủ sở hữu công ty mẹ và phần của cổ đông không kiểm soát.',
       'Lợi thế thương mại và khoản đầu tư vào liên kết theo phương pháp vốn chủ là những dòng chỉ có trên báo cáo hợp nhất.',
       'Số cuối kỳ được chốt làm số đầu kỳ của năm sau.',
