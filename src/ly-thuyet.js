@@ -230,10 +230,10 @@ const LY_THUYET = {
       'Phần của mẹ tăng nhiều hơn số góp: Nợ 429 / Có 421',
       'Phần của mẹ tăng ít hơn số góp, hoặc giảm: Nợ 421 / Có 429',
     ],
-    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 14 khoản 2, Điều 17, Điều 23, Điều 25, Điều 51, Điều 54.',
+    c: 'Thông tư 202/2014/TT-BTC Điều 10 khoản 10, Điều 14 khoản 2, Điều 17, Điều 23, Điều 51, Điều 54.',
   },
   'Đổi trạng thái': {
-    y: 'Khi tỷ lệ thay đổi làm một đơn vị chuyển loại (công ty con thành liên kết, liên kết thành đầu tư khác…), cách ghi trên hợp nhất đổi từ ngày chuyển.',
+    y: 'Khi tỷ lệ thay đổi làm một đơn vị chuyển loại (công ty con thành liên kết, thành đầu tư khác hoặc bán hết), cách ghi trên hợp nhất đổi từ ngày chuyển.',
     n: [
       'Kết quả kinh doanh của đơn vị chỉ được hợp nhất đến ngày mất kiểm soát.',
       'Lãi, lỗ bán khoản đầu tư trên hợp nhất tính theo phần tài sản thuần đã bán và phần LTTM chưa phân bổ, khác với lãi trên báo cáo riêng tính theo giá gốc.',
@@ -241,9 +241,8 @@ const LY_THUYET = {
       'Bán đến mức mất kiểm soát: lãi, lỗ vào kết quả kinh doanh, xóa hết LTTM còn lại.',
       'Công ty con thành liên kết: phần còn lại ghi theo vốn chủ, tính cả thay đổi từ ngày kiểm soát.',
       'Công ty con thành đầu tư khác: phần còn lại ghi theo giá gốc (TT202 Điều 52 khoản 2).',
-      'Liên kết thành đầu tư khác: phần còn lại ghi theo giá trị hợp lý, chênh lệch vào kết quả kinh doanh (TT202 Điều 63).',
     ],
-    c: 'VAS 25 đoạn 20; VAS 07 đoạn 11; Thông tư 202/2014/TT-BTC Điều 10 khoản 6, 12; Điều 48 đến Điều 53; Điều 63.',
+    c: 'VAS 25 đoạn 20; VAS 07 đoạn 11; Thông tư 202/2014/TT-BTC Điều 10 khoản 6, 12; Điều 48 đến Điều 53.',
   },
   'Chuyển giao trong tập đoàn': {
     y: 'Chuyển một công ty con từ đơn vị này sang đơn vị khác trong cùng tập đoàn là giao dịch dưới sự kiểm soát chung, không phải thoái vốn.',
@@ -436,18 +435,7 @@ const GHI_CHU_LT = {
       <li><b>Mẹ ghi sớm cổ tức công bố sau 31/12 vào năm N:</b> sai kỳ. Sửa trên số của mẹ trước khi hợp nhất: Nợ 515 / Có 138.</li>
       <li><b>332 của con khác 138 của mẹ:</b> đối chiếu ngày hai bên ghi nhận rồi mới loại trừ.</li>
       <li><b>Cổ tức cho giai đoạn trước ngày đầu tư:</b> mẹ ghi giảm khoản đầu tư (221), không ghi 515 (cùng khoản 5 nêu trên).</li>
-      <li><b>Trích quỹ khen thưởng, phúc lợi:</b> làm khác cổ tức, xem Lý thuyết cơ bản của bài Vốn công ty con biến động.</li>
     </ul>`,
-  'Vốn công ty con biến động': () => `<h3>Trích quỹ khen thưởng, phúc lợi trước hay sau ngày kết thúc kỳ kế toán</h3>
-    ${table(['Tại 31/12/N, trên BCTC của công ty con', 'BCTC hợp nhất năm N', 'Căn cứ TT202'], [
-      ['Đã trích theo điều lệ', 'Không trích thêm. Chỉ chuyển phần NCI phải chịu: Nợ 429 / Có 421', 'Điều 25 khoản 2, TT43/2026 sửa'],
-      ['Chưa trích số phải trích theo điều lệ', 'Công ty mẹ phải ước tính số công ty con phải trích trong năm N: Nợ 421 phần của mẹ, Nợ 429 phần của NCI / Có 353', 'Điều 23 khoản 2; Điều 25 khoản 1']])}
-    <ul>
-      <li><b>Khác với cổ tức:</b> cổ tức công bố sau 31/12/N thì không ghi vào năm N (VAS 23 đoạn 10). Quỹ khen thưởng, phúc lợi phải trích theo điều lệ mà công ty con chưa trích thì vẫn phải ước tính vào năm N.</li>
-      <li><b>Năm N+1, khi công ty con đã trích trên sổ:</b> làm theo dòng thứ nhất, không lập lại bút toán ước tính, nếu không quỹ bị ghi hai lần.</li>
-      <li><b>Quỹ đầu tư phát triển (414):</b> không thuộc quy định ước tính này. Trích quỹ chỉ chuyển từ 421 sang 414, tổng vốn chủ của công ty con không đổi.</li>
-    </ul>
-    <p>Bút toán có số ở phần Quỹ khen thưởng, phúc lợi của bài.</p>`,
   'Phạm vi và tỷ lệ': () => `<h3>Khi không còn hoạt động liên tục: lập báo cáo thế nào</h3>
     <p><b>Khi nào bị coi là không hoạt động liên tục:</b> trong 12 tháng kể từ ngày kết thúc kỳ kế toán, doanh nghiệp dự kiến giải thể, phá sản, ngừng sản xuất kinh doanh hoặc thu hẹp đáng kể quy mô (TT99 Điều 24 khoản 1).</p>
     <p><b>Vẫn coi là hoạt động liên tục:</b> chuyển đổi loại hình; chia, tách, hợp nhất, sáp nhập; công ty con chuyển thành chi nhánh hoặc ngược lại (khoản 2).</p>
