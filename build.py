@@ -58,7 +58,7 @@ def slide_bai():
             # v124 (Ngo Ba Hung 2026-12-21): tren 5 but toan thi moi slide 3 but toan, dung 4 thi chia 2 va 2, khong tran chu
             bk = x['b']; kb = 3 if len(bk) > 5 else 2 if len(bk) == 4 else len(bk)
             for i in range(0, len(bk), kb):
-                s.append({'t': 'Bút toán khung' + (' (tiếp)' if i else ''), 'bt': [but_toan(b, ten_tk) for b in bk[i:i + kb]]})
+                s.append({'t': 'Bút toán khung, ghi trên bảng hợp nhất' + (' (tiếp)' if i else ''), 'bt': [but_toan(b, ten_tk) for b in bk[i:i + kb]]})
         s += THEM.pop(t, [])  # v121
         q = MCQ.get(t, [])
         if q:

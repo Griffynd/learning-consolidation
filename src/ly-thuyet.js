@@ -482,7 +482,7 @@ function lyThuyet() {
   return `<details class="card ly-thuyet" ${ltMo ? 'open' : ''}><summary>Lý thuyết cơ bản</summary>
     <p class="lt-y">${x.y}</p>
     <h3>Nguyên tắc</h3><ul>${x.n.map(s => `<li>${nhanTN(s)}</li>`).join('')}</ul>
-    ${x.b ? `<h3>Bút toán khung</h3><ul class="lt-bt">${x.b.map(s => `<li>${nhanBT(s)}</li>`).join('')}</ul>` : ''}
+    ${x.b ? `<h3>Bút toán khung</h3>${GO()}<ul class="lt-bt">${x.b.map(s => `<li>${nhanBT(s)}</li>`).join('')}</ul>` : ''}
     ${GHI_CHU_LT[LESSONS[lesson].t] ? GHI_CHU_LT[LESSONS[lesson].t]() : ''}
     <p class="lt-c">Căn cứ: ${x.c}</p></details>`;
 }
