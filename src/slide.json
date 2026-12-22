@@ -19,7 +19,7 @@
                     "y": [
                         "Công ty mẹ: Đại An. Ngày mua các khoản đầu tư: 31/12/2025.",
                         "11 công ty con và cháu được hợp nhất, trong đó có ngân hàng Ngọc Ánh (51%).",
-                        "6 công ty liên kết (biểu quyết 23% đến 36%) dùng phương pháp vốn chủ, không cộng ngang."
+                        "6 công ty liên kết (biểu quyết 23% đến 36%)."
                     ],
                     "bang": {
                         "cot": [
@@ -64,8 +64,7 @@
                     ],
                     "y": [
                         "Bút toán hợp nhất chỉ ghi trên bảng hợp nhất, không ghi vào sổ của công ty mẹ hay công ty con.",
-                        "Làm năm 2026 (năm đầu sau ngày mua) trước, chốt số.",
-                        "Năm 2027 bắt đầu lại từ cộng ngang, ghi lại các điều chỉnh năm trước để đầu kỳ khớp số đã chốt."
+                        "Làm năm 2026 (năm đầu sau ngày mua) trước, chốt số rồi sang năm 2027."
                     ]
                 },
                 {
@@ -306,7 +305,7 @@
                 {
                     "t": "Công ty liên kết: phương pháp vốn chủ",
                     "y": [
-                        "Không cộng ngang. Khoản đầu tư ghi giá gốc, tăng theo phần lãi, giảm theo cổ tức được chia.",
+                        "Khoản đầu tư ghi giá gốc, tăng theo phần lãi, giảm theo cổ tức được chia.",
                         "LTTM của liên kết nằm trong giá trị đầu tư, không phân bổ (TT202 Điều 62, Điều 65).",
                         "Lỗ vượt giá trị đầu tư: ghi đến 0 rồi dừng, không ghi số âm (TT202 Điều 62 khoản 8).",
                         "Trả nợ thay cho liên kết thì ghi riêng: vào chi phí nếu đã cam kết gánh lỗ hoặc không đòi lại; vào phải thu nếu liên kết cam kết hoàn trả (TT202 Điều 66, TT43/2026 sửa)."
@@ -412,7 +411,7 @@
                 {
                     "t": "Kết quả của tập đoàn mẫu",
                     "y": [
-                        "Đơn vị: triệu VND. Làm đúng hết các bút toán thì ra các số này."
+                        "Đơn vị: triệu VND."
                     ],
                     "bang": {
                         "cot": [
@@ -464,8 +463,7 @@
                     "y": [
                         "Nhìn tập đoàn như một doanh nghiệp: giao dịch nội bộ không tạo ra lãi hay công nợ.",
                         "Mọi chênh lệch phải có nguyên nhân, không bù trừ cho khớp.",
-                        "Mỗi năm làm lại từ đầu, nhưng đầu kỳ phải khớp số đã chốt.",
-                        "Học tiếp trên web: bài 1 đến 11 với năm 2026, rồi năm 2027, rồi phần nâng cao."
+                        "Mỗi năm làm lại từ đầu, nhưng đầu kỳ phải khớp số đã chốt."
                     ]
                 }
             ]
@@ -479,8 +477,7 @@
                     "t": "Học trên web này thế nào",
                     "y": [
                         "Website học hợp nhất BCTC bằng một tập đoàn mẫu giả lập: công ty mẹ Đại An, 11 công ty con và cháu, 6 công ty liên kết.",
-                        "Học theo hai năm liên tiếp 2026 và 2027 theo TT99, TT202 và VAS 25. Số liệu giả lập, đơn vị triệu VND.",
-                        "Mỗi bài: đọc lý thuyết, xem bảng số, tự làm câu hỏi, đối chiếu WP mẫu."
+                        "Học theo hai năm liên tiếp 2026 và 2027 theo TT99, TT202 và VAS 25. Đơn vị triệu VND."
                     ]
                 },
                 {
@@ -560,8 +557,7 @@
                     "t": "Bắt đầu",
                     "y": [
                         "Trang đầu: Bắt đầu học, Hướng dẫn học hoặc Slide tổng quan.",
-                        "Đăng nhập bằng tài khoản được cấp. Tiến độ, câu trả lời và ghi chú lưu theo tài khoản, học tiếp được trên máy khác.",
-                        "Chưa đăng nhập được thì tiến độ chỉ lưu trên trình duyệt đang dùng."
+                        "Đăng nhập bằng tài khoản được cấp. Tiến độ, câu trả lời và ghi chú lưu theo tài khoản, học tiếp được trên máy khác."
                     ]
                 },
                 {
@@ -584,8 +580,7 @@
                     "t": "Chốt số 2026",
                     "y": [
                         "Cuối bài 11 Báo cáo hợp nhất có nút Chốt số 2026 và sang năm 2027.",
-                        "Chốt xong, báo cáo năm 2026 là số so sánh của năm 2027.",
-                        "Bài 1 đến 11 năm 2027 mở lại từ đầu để học tiếp."
+                        "Chốt xong, báo cáo năm 2026 là số so sánh của năm 2027."
                     ]
                 },
                 {
@@ -605,8 +600,12 @@
                                 "Ghi chú riêng cho từng phần của bài (xem slide sau)"
                             ],
                             [
-                                "Ẩn ghi chú",
-                                "Ẩn, hiện toàn bộ ghi chú"
+                                "🔍 Nguồn số liệu",
+                                "Xem từng số trong phần đó lấy từ đâu, tính thế nào, đối chiếu ở WP nào"
+                            ],
+                            [
+                                "▾ Thu gọn",
+                                "Thu nhỏ khung Nguồn số liệu, WP hoặc Ghim thành một thanh để đọc bài; bấm ▴ Hiện để mở lại, ✕ để đóng hẳn"
                             ],
                             [
                                 "Chọn từng bút toán",
@@ -660,8 +659,7 @@
                         ]
                     },
                     "y": [
-                        "Bài 1 đến 11: ghi chú năm 2026 và 2027 riêng. Phần Lý thuyết đang gập vẫn báo “📝 có ghi chú”.",
-                        "Đã đăng nhập: ghi chú lưu theo tài khoản, mở máy khác vẫn thấy. Chưa đăng nhập: chỉ lưu trên trình duyệt này.",
+                        "Bài 2 đến 11: ghi chú năm 2026 và 2027 riêng. Phần Lý thuyết đang gập vẫn báo “📝 có ghi chú”.",
                         "Xóa tiến độ đã lưu cũng xóa luôn ghi chú."
                     ]
                 },
@@ -670,7 +668,7 @@
                     "y": [
                         "Mỗi bút toán ghi mã WP, ví dụ 23700.T03. Bấm để xem nhanh hoặc tải file Excel.",
                         "WP năm 2026 và 2027 là hai bộ riêng; bấm danh mục WP để xem toàn bộ.",
-                        "Ô nền vàng là ô nhập; số mẫu lấy từ bộ số giả lập."
+                        "Ô nền vàng là ô nhập."
                     ]
                 },
                 {
@@ -678,13 +676,12 @@
                     "y": [
                         "Phần cơ bản: tự ghi bút toán năm 2026, 2027 ở sheet BT, bảng hợp nhất tự cộng ở sheet Tu lam; so với sheet Dap an.",
                         "Phần hợp nhất: tình huống, năm đầu áp dụng TT99, đổi mã TT99.",
-                        "Link tải nằm trong bài tương ứng."
+                        "Phần cơ bản: tải ở bài 1 hoặc bài 33, mở khi học xong tất cả bài và làm đủ hai năm. Phần hợp nhất: tải ở bài 30, 31."
                     ]
                 },
                 {
                     "t": "Cách học hiệu quả",
                     "y": [
-                        "Học đúng thứ tự: năm 2026 hết bài 11 rồi mới sang 2027.",
                         "Tự tính trước khi bấm Kiểm tra; sai thì đọc cách tính rồi làm lại.",
                         "Đối chiếu số trên web với WP mẫu và file Excel; cuối cùng làm bài 33 Bắt lỗi bảng hợp nhất."
                     ]
