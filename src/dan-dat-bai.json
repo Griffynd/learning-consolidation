@@ -85,6 +85,12 @@
    "c": "Phần của mẹ trước 60% × 1.000 = 600, sau 64% × 1.500 = 960, tăng 360, nhỏ hơn 400 góp thêm 40. Ghi Nợ 421 số 40 (phần của mẹ giảm), Có 429 số 40 (NCI tăng về đúng 540).",
    "n": "NCI thấp hơn phần tài sản thuần thật sự của cổ đông ngoài; phần của mẹ cao hơn."
   },
+  "Bỏ cổ phiếu quỹ của công ty con": {
+   "t": "Ưu Việt trả 300 mua lại cổ phiếu từ cổ đông ngoài và ghi Nợ 419 trên sổ riêng. Cộng ngang thì 419 của Ưu Việt nằm trong vốn chủ hợp nhất.",
+   "v": "Đây là cổ phiếu quỹ của Ưu Việt, không phải của công ty mẹ. Số 300 đã trả cho cổ đông ngoài làm giảm phần của họ, nên trừ vào NCI (TT202 Phụ lục 3, ví dụ 3, bút toán c).",
+   "c": "Ghi Nợ 429 số 300, Có 419 số 300. Sau đó mới ghi phần chênh lệch 75 ở bút toán dưới.",
+   "n": "Vốn chủ hợp nhất còn 419 của công ty con; NCI cao hơn 300."
+  },
   "Phần của mẹ giảm": {
    "t": "Công ty con mua lại cổ phiếu quỹ từ cổ đông ngoài với giá cao hơn phần tài sản thuần của số cổ phiếu đó.",
    "v": "Tiền trả ra lấy từ tài sản chung của công ty con, nên phần của mẹ trong tài sản thuần bị giảm, dù tỷ lệ của mẹ tăng. Đây vẫn là giao dịch giữa các chủ sở hữu, không qua kết quả kinh doanh (TT202 Điều 17 khoản 1 điểm b).",
