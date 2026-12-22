@@ -56,6 +56,12 @@
    "v": "Đây là bước Revert. Công ty con sẽ được hợp nhất từng dòng, còn đầu tư khác thì giữ ở giá gốc, nên phần vốn chủ đơn vị đã ghi phải đảo hết, nếu không lãi bị tính hai lần (TT202 Điều 46 khoản 1 điểm c, khoản 2 điểm d).",
    "c": "Đảo đúng từng phần: Nợ 421 số 30 (các năm trước), Nợ LK (PL, mã số 27) số 20 (năm nay); Có 222 số 50.",
    "n": "Lãi của đơn vị bị đầu tư được tính hai lần: một lần qua cộng từng dòng (nếu là con), một lần qua phần lãi liên kết."
+  },
+  "Loại NCI trùng sau Revert": {
+   "t": "Quang Minh là con của Cát Tường, Bảo Tín cũng nắm một phần. Cát Tường nộp báo cáo đã hợp nhất Quang Minh. Trên báo cáo đó, phần của Bảo Tín được xếp vào NCI, trong đó có 50 lãi sau ngày đầu tư.",
+   "v": "Trên tập đoàn, Bảo Tín là đơn vị nội bộ chứ không phải cổ đông ngoài. Tỷ lệ của mẹ là tổng phần trực tiếp và gián tiếp, nên phần qua Bảo Tín phải thuộc về mẹ (TT202 Điều 46 khoản 1 điểm a).",
+   "c": "Giảm NCI: Nợ 429 số 50. Lãi các năm trước về mẹ: Có 421 số 30. Lãi năm nay: Có NCI (PL, mã số 62) số 20, để giảm phần lãi đã chia cho NCI.",
+   "n": "Phần của mẹ thiếu 50, NCI thừa 50. Tổng vốn chủ vẫn đúng nên nhìn tổng không thấy sai."
   }
  },
  "Mua rẻ và mua nhiều lần": {
