@@ -4,6 +4,7 @@ Từ v38, mỗi phiên bản là một git tag (`v38`, `v39`, ...). Bài học s
 
 | Bản | Ngày | Thay đổi |
 |---|---|---|
+| v140 | 2026-12-24 | Bài 15: thêm định nghĩa Make up (ghi bổ sung) và Revert (ghi đảo), bảng so sánh hai bút toán, ở thẻ đầu và phần Lý thuyết cơ bản. Số và bút toán không đổi. |
 | v139 | 2026-12-22 | Bài 17, 18, 19 rà lại theo Phụ lục 3 TT202. Bài 17: bỏ hai thẻ Công ty con đầu tư ngược công ty mẹ và Quỹ khen thưởng, phúc lợi, bỏ đoạn Luật Doanh nghiệp và cổ tức ưu đãi lũy kế; ghi chú cũ của hai thẻ chuyển vào ghi chú chung của bài. Bài 18: bỏ liên kết thành đầu tư khác, kết chuyển lãi lần bán trước, điều chỉnh từ BCTC quý; thêm ví dụ bán hết theo ví dụ 18d. Bài 19: sửa ngược chiều bút toán NCI khi con cấp 1 thành con cấp 2, thêm ví dụ theo ví dụ 20b. Bài 20: ví dụ hàng nội bộ đổi bên bán thành Đại An. Số final và đáp án không đổi. |
 | v138 | 2026-12-22 | Bảng: ô chữ có phần in đậm ở đầu, và cột ghi tên đơn vị nắm giữ, căn trái thay vì căn phải (bài 3, 6, 7, 8, 9, 15). Bài 15 bổ sung: bút toán loại NCI trùng sau Revert, Revert khi đơn vị đã nhận cổ tức, trích dự phòng khi Revert về đầu tư khác, dòng công ty con ở đơn vị nhưng là liên kết trên tập đoàn (TT202 Điều 9, 46; TT99 TK 2292). Không thêm bớt thẻ, số final và đáp án không đổi. |
 | v137 | 2026-12-22 | Bài 14: tình huống tăng vốn từ thặng dư đổi thành phát hành cổ phiếu thưởng sau ngày mua, thêm bảng cho thấy loại theo cơ cấu cũ sai chỗ nào; bảng so sánh phân biệt theo nguồn có từ khi nào. Số giữ nguyên. |
