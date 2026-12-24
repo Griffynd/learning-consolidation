@@ -184,8 +184,8 @@ const LY_THUYET = {
   'Make up và Revert': {
     y: 'Mỗi đơn vị ghi khoản đầu tư theo phân loại của riêng mình. Khi phân loại trên tập đoàn khác, phải bổ sung hoặc đảo số đơn vị đã ghi.',
     n: [
-      'Make up: đơn vị ghi đầu tư khác theo giá gốc nhưng trên tập đoàn là liên kết. Chuyển 228 sang 222, rồi tính vốn chủ từ ngày tập đoàn có ảnh hưởng đáng kể.',
-      'Revert: đơn vị đã ghi theo vốn chủ nhưng trên tập đoàn là công ty con hoặc đầu tư khác. Đảo hết phần vốn chủ để về giá gốc, rồi chuyển 222 sang 221 hoặc 228.',
+      'Make up (ghi bổ sung) là bút toán hợp nhất tính thêm phần vốn chủ mà đơn vị chưa ghi: đơn vị ghi đầu tư khác theo giá gốc nhưng trên tập đoàn là liên kết. Chuyển 228 sang 222, rồi tính vốn chủ từ ngày tập đoàn có ảnh hưởng đáng kể.',
+      'Revert (ghi đảo) là bút toán hợp nhất đảo phần vốn chủ mà đơn vị đã ghi: đơn vị đã ghi theo vốn chủ nhưng trên tập đoàn là công ty con hoặc đầu tư khác. Đảo hết phần vốn chủ để về giá gốc, rồi chuyển 222 sang 221 hoặc 228.',
       'Đơn vị còn ghi giá gốc thì không có gì để Revert, chỉ phân loại lại.',
       'Revert chỉ dùng khi hai cấp phân loại khác nhau ở cùng thời điểm. Liên kết thành công ty con do mua thêm thì không Revert mà đánh giá lại khoản cũ theo giá trị hợp lý (TT202 Điều 16 khoản 1 điểm b).',
       'Cùng là liên kết ở cả hai cấp: đơn vị đã ghi vốn chủ thì không điều chỉnh, còn ghi giá gốc thì vẫn phải tính vốn chủ (TT202 Điều 60 khoản 1).',
